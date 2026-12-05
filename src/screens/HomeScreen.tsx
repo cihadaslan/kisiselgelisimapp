@@ -5,7 +5,7 @@ import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentCard } from '../components/ContentCard';
 import { activeCategories } from '../lib/data';
-import { builtInItems } from '../lib/defaults';
+import { baseItems } from '../lib/remote';
 import { shareText, todayIntention } from '../lib/journal';
 import { pickRandom, type Pick } from '../lib/random';
 import type { AppData } from '../types';
@@ -46,7 +46,7 @@ export function HomeScreen({ data, onOpenMenu, onOpenIntention, onToggleFavorite
   const [seenAt, setSeenAt] = useState(0);
   if (openRequest && openRequest.at !== seenAt) {
     setSeenAt(openRequest.at);
-    const item = [...builtInItems, ...data.userItems].find((i) => i.id === openRequest.itemId);
+    const item = [...baseItems(data), ...data.userItems].find((i) => i.id === openRequest.itemId);
     const category = item && data.categories.find((c) => c.id === item.categoryId);
     if (item && category) setCurrent({ category, item });
   }
@@ -55,7 +55,7 @@ export function HomeScreen({ data, onOpenMenu, onOpenIntention, onToggleFavorite
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
     const next = pickRandom({
       categories: data.categories,
-      builtInItems,
+      builtInItems: baseItems(data),
       userItems: data.userItems,
       focusId: focusId && categories.some((c) => c.id === focusId) ? focusId : null,
       previousId: current?.item.id,

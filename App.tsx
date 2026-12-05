@@ -6,6 +6,7 @@ import { toggleFavorite } from './src/lib/journal';
 import { onNotificationTap, rescheduleReminders } from './src/lib/notifications';
 import { useAppData } from './src/lib/useAppData';
 import { refreshWidget } from './src/widget/updateWidget';
+import { applyRemote, fetchRemote, needsRefresh } from './src/lib/remote';
 import { BackupScreen } from './src/screens/BackupScreen';
 import { BreathScreen } from './src/screens/BreathScreen';
 import { DreamsScreen } from './src/screens/DreamsScreen';
@@ -36,7 +37,7 @@ export default function App() {
 
   // Ayarlar ya da içerikler değişince hatırlatıcıları yeniden planla (kısa gecikmeyle).
   const planKey = data
-    ? JSON.stringify([data.reminders, data.categories.map((c) => [c.id, c.enabled, c.name, c.emoji]), data.userItems.length])
+    ? JSON.stringify([data.reminders, data.categories.map((c) => [c.id, c.enabled, c.name, c.emoji]), data.userItems.length, data.remote?.fetchedAt])
     : '';
   useEffect(() => {
     if (!data) return;
@@ -48,12 +49,35 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planKey]);
 
-  // Uygulama öne geldiğinde planı ileriye doğru tazele.
+  // İçerik tablosunu (Google E-Tablolar) arka planda indir; internet yoksa son veriyle devam et.
+  const syncing = useRef(false);
+  const syncRemote = () => {
+    const d = dataRef.current;
+    if (!d || syncing.current || !needsRefresh(d)) return;
+    syncing.current = true;
+    fetchRemote()
+      .then((remote) => {
+        if (remote) update((prev) => applyRemote(prev, remote));
+      })
+      .finally(() => {
+        syncing.current = false;
+      });
+  };
+  const loaded = data !== null;
+  useEffect(() => {
+    if (loaded) syncRemote();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded]);
+
+  // Uygulama öne geldiğinde planı ileriye doğru tazele ve içerikleri güncelle.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active' && dataRef.current) rescheduleReminders(dataRef.current).catch(() => undefined);
+      if (s !== 'active' || !dataRef.current) return;
+      rescheduleReminders(dataRef.current).catch(() => undefined);
+      syncRemote();
     });
     return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const close = () => setSheet(null);

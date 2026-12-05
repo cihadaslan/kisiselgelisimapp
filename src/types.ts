@@ -60,6 +60,8 @@ export type AppData = {
   dreams: Dream[];
   /** 21 günlük yolculuklar: kategori kimliği → ilerleme. */
   journeys: Record<string, JourneyProgress>;
+  /** Google E-Tablolar'dan indirilen içerik (son başarılı indirme). */
+  remote?: { fetchedAt: string; items: ContentItem[]; categories: Omit<Category, 'enabled' | 'builtIn'>[] };
 };
 
 export type JourneyProgress = { start: string; done: number[] };

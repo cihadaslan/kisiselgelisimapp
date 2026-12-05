@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { AppData } from '../types';
-import { builtInItems } from './defaults';
+import { baseItems } from './remote';
 import { notifiableItems, notificationText, rotation, upcomingDates } from './reminders';
 
 const CHANNEL = 'ilham-hatirlatici';
@@ -48,7 +48,7 @@ export async function rescheduleReminders(data: AppData): Promise<number> {
   const perm = await Notifications.getPermissionsAsync();
   if (!perm.granted) return 0;
   await ensureChannel();
-  const items = rotation(notifiableItems(data.categories, builtInItems, data.userItems), dates.length);
+  const items = rotation(notifiableItems(data.categories, baseItems(data), data.userItems), dates.length);
   if (items.length === 0) return 0;
   const cats = new Map(data.categories.map((c) => [c.id, c]));
   for (let i = 0; i < dates.length; i++) {
@@ -65,7 +65,7 @@ export async function rescheduleReminders(data: AppData): Promise<number> {
 /** Hemen (birkaç saniye içinde) bir deneme bildirimi gönderir. */
 export async function sendTestNotification(data: AppData): Promise<boolean> {
   if (!(await ensurePermission())) return false;
-  const [item] = rotation(notifiableItems(data.categories, builtInItems, data.userItems), 1);
+  const [item] = rotation(notifiableItems(data.categories, baseItems(data), data.userItems), 1);
   if (!item) return false;
   const { title, body } = notificationText(item, data.categories.find((c) => c.id === item.categoryId));
   await Notifications.scheduleNotificationAsync({

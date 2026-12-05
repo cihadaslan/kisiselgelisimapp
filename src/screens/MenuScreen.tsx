@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
 import { todayIntention } from '../lib/journal';
+import { baseItems } from '../lib/remote';
 import type { AppData } from '../types';
 
 export type SheetName =
@@ -40,6 +41,12 @@ export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: Sheet
           <Text style={[ui.hint, { fontSize: 22 }]}>›</Text>
         </Pressable>
       ))}
+      <Text style={[ui.hint, { textAlign: 'center', marginTop: 16, fontSize: 12 }]}>
+        {`${baseItems(data).length} hazır içerik · `}
+        {data.remote
+          ? `içerikler güncellendi: ${new Date(data.remote.fetchedAt).toLocaleDateString('tr-TR')}`
+          : 'içerik tablosuna henüz bağlanılmadı'}
+      </Text>
     </Sheet>
   );
 }

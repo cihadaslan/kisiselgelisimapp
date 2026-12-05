@@ -3,6 +3,22 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Kendiliğinden büyüyen içerik:** Uygulama artık içerikleri bir Google E-Tablolar tablosundan alıyor. Tabloya eklenen her yeni söz, yazı, olumlama ya da video, yeni APK gerekmeden uygulamada görünür. Yeni kategoriler de otomatik eklenir.
+- Tablo her 2 günde bir otomatik olarak yeni özgün içerikler ve resmi kanallardan (TED, TEDx, TED-Ed) doğrulanmış videolarla büyür.
+- İnternet yoksa son indirilen içerikle, hiç indirilmediyse uygulamayla gelen içerikle çalışır. Menü'nün altında son güncelleme tarihi görünür.
+
+### 🇬🇧 English
+
+**Added**
+- **Self-growing content:** the app now loads its content from a Google Sheets table. Every new quote, text, affirmation or video added there shows up in the app without a new APK. New categories are added automatically too.
+- The table grows automatically every 2 days with new original content and verified videos from official channels (TED, TEDx, TED-Ed).
+- Offline, the app uses the last downloaded content, or the built-in content if nothing was downloaded yet. The last update date is shown at the bottom of the Menu.
+
 ## [0.5.1] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -149,6 +165,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.6.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.6.0
 [0.5.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.1
 [0.5.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.0
 [0.4.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.4.0
