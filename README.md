@@ -23,6 +23,7 @@ short text, affirmation image or YouTube video from personal-growth categories y
 - **Hayal panosu:** Galeriden görsel ekle, hayalini gerçekleşmiş gibi yaz.
 - **21 günlük yolculuklar:** Her kategori için 21 gün; her gün küçük bir görev ve bir düşünce. Her gün yeni gün açılır.
 - **Günün sözü widget'ı (Android):** Ana ekrana ekle; her gün yeni bir söz, “↻ Yenile” ile başkası.
+- **Kendiliğinden büyüyen içerik:** İçerikler [Google E-Tablolar tablosundan](https://docs.google.com/spreadsheets/d/142MZwj20p5d3y-HhYA8HTxdBejbPbM8UeWZ-X2FuBqE/edit) gelir; tabloya eklenen satırlar yeni APK gerekmeden uygulamada görünür. Tablo her 2 günde bir otomatik büyür.
 - **Yedekleme:** Tüm verini tek dosya olarak dışa aktar, yeni telefonda geri yükle.
 - Tüm değişiklikler telefonda saklanır. İnternet gerekir (görseller ve videolar için).
 
@@ -51,9 +52,10 @@ APK, `main` dalına her gönderimde GitHub Actions tarafından otomatik derlenir
 
 ## İçerikleri ve kategorileri düzenleme
 
-İki yol var:
+Üç yol var:
 
-1. **Uygulama içinden (kolay):** ☰ Kategoriler → bir kategoriye dokun → düzenle ya da “Kendi içeriğini ekle”. Bu değişiklikler yalnızca o telefonda saklanır.
+0. **Google E-Tablolar (önerilen, yeni APK gerekmez):** [İlham – İçerikler](https://docs.google.com/spreadsheets/d/142MZwj20p5d3y-HhYA8HTxdBejbPbM8UeWZ-X2FuBqE/edit) tablosunun `Icerikler` sekmesine satır ekle (sütunların açıklaması `Nasil` sekmesinde). Uygulama açılışta (en çok 3 saatte bir) tabloyu indirir. Tablodaki içerik, uygulamayla gelen `items.json` yerine geçer; tablo okunamazsa `items.json` kullanılır.
+1. **Uygulama içinden (kolay):** ☰ Menü → Kategoriler → bir kategoriye dokun → düzenle ya da “Kendi içeriğini ekle”. Bu değişiklikler yalnızca o telefonda saklanır.
 2. **Dosyadan (herkes için varsayılan içerik):**
    - Kategoriler: [`src/content/categories.json`](src/content/categories.json)
    - İçerikler: [`src/content/items.json`](src/content/items.json)

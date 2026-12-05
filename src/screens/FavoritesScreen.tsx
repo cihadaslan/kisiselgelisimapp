@@ -1,6 +1,6 @@
 import { Pressable, Share, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
-import { builtInItems } from '../lib/defaults';
+import { baseItems } from '../lib/remote';
 import { shareText, toggleFavorite } from '../lib/journal';
 import type { AppData, ContentItem } from '../types';
 
@@ -28,7 +28,7 @@ function summary(i: ContentItem): string {
 }
 
 export function FavoritesScreen({ data, update, onClose, onBack, onOpen }: Props) {
-  const all = [...builtInItems, ...data.userItems];
+  const all = [...baseItems(data), ...data.userItems];
   const favs = data.favorites.map((id) => all.find((i) => i.id === id)).filter((i): i is ContentItem => !!i);
   return (
     <Sheet title="Favorilerim" onClose={onClose} onBack={onBack}>

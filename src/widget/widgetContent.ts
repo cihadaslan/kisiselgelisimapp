@@ -1,5 +1,5 @@
 import type { AppData, ContentItem } from '../types';
-import { builtInItems } from '../lib/defaults';
+import { baseItems } from '../lib/remote';
 import { dayKey } from '../lib/journal';
 import { notifiableItems } from '../lib/reminders';
 import type { QuoteWidgetProps } from './QuoteWidget';
@@ -12,7 +12,7 @@ function hash(s: string): number {
 
 /** Günün sözü: aynı gün içinde hep aynı, ertesi gün farklı. `offset` ile sıradaki seçilir. */
 export function dailyItem(data: AppData, now = new Date(), offset = 0): ContentItem | null {
-  const items = notifiableItems(data.categories, builtInItems, data.userItems).filter((i) => i.type === 'quote' || i.type === 'image');
+  const items = notifiableItems(data.categories, baseItems(data), data.userItems).filter((i) => i.type === 'quote' || i.type === 'image');
   if (items.length === 0) return null;
   return items[(hash(dayKey(now)) + offset) % items.length];
 }

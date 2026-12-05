@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
-import { builtInItems } from '../lib/defaults';
+import { baseItems } from '../lib/remote';
 import { LEVELS, levelOf, nextLevel } from '../lib/frequency';
 import { notifiableItems, rotation } from '../lib/reminders';
 import type { AppData } from '../types';
@@ -27,8 +27,8 @@ export function FrequencyScreen({ data, update, onClose, onBack, onOpen, onBreat
   if (chosen !== null) {
     const now = levelOf(chosen)!;
     const up = nextLevel(chosen);
-    const pool = notifiableItems(data.categories, builtInItems, data.userItems).filter((i) => i.categoryId === up.categoryId);
-    const [suggest] = rotation(pool.length ? pool : notifiableItems(data.categories, builtInItems, data.userItems), 1);
+    const pool = notifiableItems(data.categories, baseItems(data), data.userItems).filter((i) => i.categoryId === up.categoryId);
+    const [suggest] = rotation(pool.length ? pool : notifiableItems(data.categories, baseItems(data), data.userItems), 1);
     return (
       <Sheet title="Bir basamak yukarı" onClose={onClose} onBack={onBack}>
         <View style={ui.card}>

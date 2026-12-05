@@ -24,6 +24,7 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     moods: Array.isArray(saved.moods) ? saved.moods : [],
     dreams: Array.isArray(saved.dreams) ? saved.dreams : [],
     journeys: saved.journeys && typeof saved.journeys === 'object' ? saved.journeys : {},
+    ...(saved.remote && Array.isArray(saved.remote.items) ? { remote: saved.remote } : {}),
   };
 }
 

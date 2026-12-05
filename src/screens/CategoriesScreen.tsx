@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { extractYouTubeId, parseKeywords, slugify, uniqueId } from '../lib/data';
-import { builtInItems } from '../lib/defaults';
+import { baseItems } from '../lib/remote';
 import type { AppData, Category, ContentItem } from '../types';
 
 const COLORS = ['#7C5CFF', '#0EA5A4', '#D97706', '#2563EB', '#DB2777', '#E11D48', '#EA580C', '#9333EA', '#16A34A', '#475569'];
@@ -60,7 +60,7 @@ export function CategoriesScreen({ data, update, reset, onClose }: Props) {
         </Text>
         {data.categories.map((c) => {
           const count =
-            builtInItems.filter((i) => i.categoryId === c.id).length +
+            baseItems(data).filter((i) => i.categoryId === c.id).length +
             data.userItems.filter((i) => i.categoryId === c.id).length;
           return (
             <Pressable
