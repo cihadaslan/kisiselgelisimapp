@@ -48,7 +48,16 @@ export type AppData = {
   deletedBuiltInIds: string[];
   /** Hatırlatıcı bildirim ayarları. */
   reminders: ReminderSettings;
+  /** Favori içerik kimlikleri (en yeni başta). */
+  favorites: string[];
+  /** Günün niyetleri (tarih başına bir tane). */
+  intentions: Intention[];
+  /** Kanıt defteri: gerçekleşen güzel şeyler. */
+  evidence: Evidence[];
 };
+
+export type Intention = { date: string; text: string; done: boolean };
+export type Evidence = { id: string; at: string; text: string };
 
 export type ReminderSettings = {
   enabled: boolean;

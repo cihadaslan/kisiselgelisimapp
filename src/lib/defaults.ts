@@ -17,6 +17,9 @@ export function defaultAppData(): AppData {
     userItems: [],
     deletedBuiltInIds: [],
     reminders: defaultReminders(),
+    favorites: [],
+    intentions: [],
+    evidence: [],
   };
 }
 

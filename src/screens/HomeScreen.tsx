@@ -1,15 +1,16 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentCard } from '../components/ContentCard';
 import { activeCategories } from '../lib/data';
 import { builtInItems } from '../lib/defaults';
+import { shareText, todayIntention } from '../lib/journal';
 import { pickRandom, type Pick } from '../lib/random';
 import type { AppData } from '../types';
 
-const DEFAULT_COLOR = '#6D28D9';
+const DEFAULT_COLOR = '#0284C7';
 
 /** Rengi koyulaştırarak gradyanın ikinci tonunu üretir. */
 function darken(hex: string, amount = 0.45): string {
@@ -24,19 +25,22 @@ function darken(hex: string, amount = 0.45): string {
 
 type Props = {
   data: AppData;
-  onOpenCategories: () => void;
-  onOpenReminders: () => void;
+  onOpenMenu: () => void;
+  onOpenIntention: () => void;
+  onToggleFavorite: (itemId: string) => void;
   /** Bildirimden gelen içerik isteği; değiştiğinde o içerik gösterilir. */
   openRequest?: { itemId: string; at: number } | null;
 };
 
-export function HomeScreen({ data, onOpenCategories, onOpenReminders, openRequest }: Props) {
+export function HomeScreen({ data, onOpenMenu, onOpenIntention, onToggleFavorite, openRequest }: Props) {
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState<Pick | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [empty, setEmpty] = useState(false);
   const categories = activeCategories(data.categories);
   const color = current?.category.color ?? DEFAULT_COLOR;
+  const intention = todayIntention(data);
+  const isFav = !!current && data.favorites.includes(current.item.id);
 
   // Bildirimden yeni bir içerik isteği geldiyse onu göster (render sırasında durum ayarlama kalıbı).
   const [seenAt, setSeenAt] = useState(0);
@@ -64,24 +68,14 @@ export function HomeScreen({ data, onOpenCategories, onOpenReminders, openReques
     <LinearGradient colors={[color, darken(color)]} style={styles.flex}>
       <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
         <Text style={styles.appTitle}>✨ İlham</Text>
-        <View style={styles.topBtns}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Hatırlatıcılar"
-          onPress={onOpenReminders}
+          accessibilityLabel="Menü"
+          onPress={onOpenMenu}
           style={({ pressed }) => [styles.manageBtn, pressed && { opacity: 0.6 }]}
         >
-          <Text style={styles.manageText}>🔔</Text>
+          <Text style={styles.manageText}>☰ Menü</Text>
         </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Kategorileri yönet"
-          onPress={onOpenCategories}
-          style={({ pressed }) => [styles.manageBtn, pressed && { opacity: 0.6 }]}
-        >
-          <Text style={styles.manageText}>☰ Kategoriler</Text>
-        </Pressable>
-        </View>
       </View>
 
       <ScrollView
@@ -101,9 +95,34 @@ export function HomeScreen({ data, onOpenCategories, onOpenReminders, openReques
         ))}
       </ScrollView>
 
+      <Pressable onPress={onOpenIntention} style={styles.intention} accessibilityRole="button">
+        <Text style={styles.intentionText} numberOfLines={2}>
+          {intention ? `🎯 ${intention.done ? '✓ ' : ''}${intention.text}` : '🎯 Bugün için bir niyet belirle'}
+        </Text>
+      </Pressable>
+
       <ScrollView style={styles.flex} contentContainerStyle={styles.content}>
         {current ? (
-          <ContentCard key={current.item.id} category={current.category} item={current.item} />
+          <>
+            <ContentCard key={current.item.id} category={current.category} item={current.item} />
+            <View style={styles.actions}>
+              <Pressable
+                onPress={() => onToggleFavorite(current.item.id)}
+                style={styles.actionBtn}
+                accessibilityRole="button"
+                accessibilityLabel={isFav ? 'Favoriden çıkar' : 'Favorilere ekle'}
+              >
+                <Text style={styles.actionText}>{isFav ? '♥ Favoride' : '♡ Favori'}</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => Share.share({ message: shareText(current.item, current.category) }).catch(() => undefined)}
+                style={styles.actionBtn}
+                accessibilityRole="button"
+              >
+                <Text style={styles.actionText}>↗ Paylaş</Text>
+              </Pressable>
+            </View>
+          </>
         ) : (
           <View style={styles.welcome}>
             <Text style={styles.welcomeTitle}>Bugün sana iyi gelecek bir şey var.</Text>
@@ -155,7 +174,24 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   appTitle: { color: '#fff', fontSize: 26, fontWeight: '800' },
-  topBtns: { flexDirection: 'row', gap: 8 },
+  intention: {
+    marginHorizontal: 16,
+    marginBottom: 4,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  intentionText: { color: '#fff', fontWeight: '700', fontSize: 15 },
+  actions: { flexDirection: 'row', gap: 10, marginTop: 14, justifyContent: 'center' },
+  actionBtn: {
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    borderRadius: 999,
+    paddingHorizontal: 18,
+    paddingVertical: 11,
+    minHeight: 44,
+  },
+  actionText: { color: '#fff', fontWeight: '800', fontSize: 15 },
   manageBtn: {
     backgroundColor: 'rgba(255,255,255,0.2)',
     paddingHorizontal: 14,

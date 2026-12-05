@@ -2,21 +2,32 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Modal, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { toggleFavorite } from './src/lib/journal';
 import { onNotificationTap, rescheduleReminders } from './src/lib/notifications';
 import { useAppData } from './src/lib/useAppData';
+import { BackupScreen } from './src/screens/BackupScreen';
 import { CategoriesScreen } from './src/screens/CategoriesScreen';
+import { EvidenceScreen } from './src/screens/EvidenceScreen';
+import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { IntentionScreen } from './src/screens/IntentionScreen';
+import { MenuScreen, type SheetName } from './src/screens/MenuScreen';
 import { RemindersScreen } from './src/screens/RemindersScreen';
 
 export default function App() {
   const { data, update, reset } = useAppData();
-  const [sheet, setSheet] = useState<'categories' | 'reminders' | null>(null);
+  const [sheet, setSheet] = useState<SheetName | null>(null);
   const [openRequest, setOpenRequest] = useState<{ itemId: string; at: number } | null>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
 
+  const openItem = (itemId: string) => {
+    setSheet(null);
+    setOpenRequest({ itemId, at: Date.now() });
+  };
+
   // Bildirime dokunulunca o içeriği göster.
-  useEffect(() => onNotificationTap((itemId) => setOpenRequest({ itemId, at: Date.now() })), []);
+  useEffect(() => onNotificationTap(openItem), []);
 
   // Ayarlar ya da içerikler değişince hatırlatıcıları yeniden planla (kısa gecikmeyle).
   const planKey = data
@@ -37,6 +48,29 @@ export default function App() {
     return () => sub.remove();
   }, []);
 
+  const close = () => setSheet(null);
+  const back = () => setSheet('menu');
+
+  const renderSheet = () => {
+    if (!data) return null;
+    switch (sheet) {
+      case 'categories':
+        return <CategoriesScreen data={data} update={update} reset={reset} onClose={close} />;
+      case 'reminders':
+        return <RemindersScreen data={data} update={update} onClose={close} />;
+      case 'favorites':
+        return <FavoritesScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} />;
+      case 'intention':
+        return <IntentionScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'evidence':
+        return <EvidenceScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'backup':
+        return <BackupScreen data={data} replace={(d) => update(() => d)} onClose={close} onBack={back} />;
+      default:
+        return <MenuScreen data={data} go={setSheet} onClose={close} />;
+    }
+  };
+
   return (
     <SafeAreaProvider>
       <StatusBar style={sheet ? 'dark' : 'light'} />
@@ -44,18 +78,13 @@ export default function App() {
         <>
           <HomeScreen
             data={data}
-            onOpenCategories={() => setSheet('categories')}
-            onOpenReminders={() => setSheet('reminders')}
+            onOpenMenu={() => setSheet('menu')}
+            onOpenIntention={() => setSheet('intention')}
+            onToggleFavorite={(id) => update((d) => toggleFavorite(d, id))}
             openRequest={openRequest}
           />
-          <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(null)}>
-            <SafeAreaProvider>
-              {sheet === 'reminders' ? (
-                <RemindersScreen data={data} update={update} onClose={() => setSheet(null)} />
-              ) : (
-                <CategoriesScreen data={data} update={update} reset={reset} onClose={() => setSheet(null)} />
-              )}
-            </SafeAreaProvider>
+          <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(sheet === 'menu' ? null : 'menu')}>
+            <SafeAreaProvider>{renderSheet()}</SafeAreaProvider>
           </Modal>
         </>
       ) : (

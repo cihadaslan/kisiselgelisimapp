@@ -3,6 +3,34 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Menü** (☰): tüm bölümlere tek yerden ulaşım.
+- **Favoriler:** İçeriğin altındaki ♡ ile kaydet, Menü → Favorilerim'den tekrar aç.
+- **Paylaş:** Söz, yazı, olumlama ya da videoyu WhatsApp, Instagram vb. ile paylaş.
+- **Günün niyeti:** Güne tek cümlelik bir niyetle başla; ana ekranın üstünde görünür, gün sonunda “gerçekleştirdim” olarak işaretle, geçmiş niyetlerini gör.
+- **Kanıt defteri:** Gerçekleşen güzel anları not et; tarihlere göre listelenir.
+- **Yedekleme:** Tüm verilerini bir dosyaya kaydet (Drive, WhatsApp, Dosyalar) ve istediğinde geri yükle.
+
+**Değişenler**
+- Ekran renkleri yeni açık mavi logoyla uyumlu hale getirildi.
+
+### 🇬🇧 English
+
+**Added**
+- **Menu** (☰): one place to reach every section.
+- **Favourites:** save with ♡ under any content, reopen from Menu → Favourites.
+- **Share:** share a quote, text, affirmation or video via WhatsApp, Instagram, etc.
+- **Intention of the day:** start the day with a one-sentence intention; shown on the home screen, mark it “done” in the evening, see past intentions.
+- **Evidence journal:** note the good things that happened; listed by date.
+- **Backup:** save all your data to a file (Drive, WhatsApp, Files) and restore it any time.
+
+**Changed**
+- Screen colours now match the new light-blue logo.
+
 ## [0.2.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -77,6 +105,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.3.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.2.0
 [0.1.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.0

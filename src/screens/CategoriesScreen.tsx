@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   headerBtn: { paddingVertical: 8, paddingHorizontal: 4 },
-  headerBtnText: { color: '#6D28D9', fontSize: 17, fontWeight: '600' },
+  headerBtnText: { color: '#0284C7', fontSize: 17, fontWeight: '600' },
   h1: { fontSize: 28, fontWeight: '800', color: '#111827' },
   h2: { fontSize: 17, fontWeight: '700', color: '#111827' },
   h3: { fontSize: 18, fontWeight: '700', color: '#111827', marginBottom: 10 },
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   rowTitle: { fontSize: 16, fontWeight: '700', color: '#111827' },
   rowSub: { fontSize: 13, color: '#6B7280', marginTop: 2 },
   primaryBtn: {
-    backgroundColor: '#6D28D9',
+    backgroundColor: '#0284C7',
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   swatchActive: { borderWidth: 3, borderColor: '#111827' },
   segment: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
   segBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: '#E5E7EB' },
-  segBtnActive: { backgroundColor: '#6D28D9' },
+  segBtnActive: { backgroundColor: '#0284C7' },
   segText: { color: '#374151', fontWeight: '600' },
   segTextActive: { color: '#fff' },
   itemRow: {
