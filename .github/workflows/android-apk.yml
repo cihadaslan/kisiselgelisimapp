@@ -60,7 +60,7 @@ jobs:
 
       - name: APK derle / Build APK
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a -Pexpo.useLegacyPackaging=true
 
       - name: APK'yı adlandır / Rename APK
         run: cp android/app/build/outputs/apk/release/app-release.apk "Ilham-v${{ steps.ver.outputs.version }}.apk"

@@ -3,6 +3,18 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Değişenler**
+- APK dosyası yaklaşık 34 MB'tan çok daha küçük boyuta indirildi (yalnızca 64 bit telefonlar için derleniyor, yerel kütüphaneler sıkıştırılıyor). Sohbetten indirme kolaylaştı.
+
+### 🇬🇧 English
+
+**Changed**
+- The APK is now much smaller than the previous ~34 MB (built for 64-bit phones only, native libraries compressed), making it easier to download.
+
 ## [0.5.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -137,6 +149,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.5.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.1
 [0.5.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.0
 [0.4.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.4.0
 [0.3.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.3.0
