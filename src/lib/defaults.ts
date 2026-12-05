@@ -1,6 +1,6 @@
 import categoriesJson from '../content/categories.json';
 import itemsJson from '../content/items.json';
-import type { AppData, Category, ContentItem } from '../types';
+import type { AppData, Category, ContentItem, ReminderSettings } from '../types';
 
 type RawCategory = Omit<Category, 'enabled' | 'builtIn'>;
 
@@ -16,5 +16,10 @@ export function defaultAppData(): AppData {
     categories: builtInCategories.map((c) => ({ ...c, keywords: [...c.keywords] })),
     userItems: [],
     deletedBuiltInIds: [],
+    reminders: defaultReminders(),
   };
+}
+
+export function defaultReminders(): ReminderSettings {
+  return { enabled: false, times: ['09:00', '21:00'], intervalHours: 0, windowStart: '09:00', windowEnd: '22:00' };
 }

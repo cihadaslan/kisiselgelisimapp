@@ -1,12 +1,13 @@
 {
   "name": "kisisel-gelisim-ilham",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "main": "index.ts",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.1",
     "expo-haptics": "~58.0.8",
     "expo-linear-gradient": "~58.0.4",
+    "expo-notifications": "~58.1.11",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "react": "19.3.0",
