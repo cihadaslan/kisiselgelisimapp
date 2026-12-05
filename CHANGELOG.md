@@ -3,6 +3,66 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **21 günlük yolculuklar:** 8 kategorinin her biri için 21 günlük program. Her gün küçük bir görev ve bir düşünce; her takvim günü yeni gün açılır, tamamladığın günleri işaretlersin, ilerlemen görünür. Aynı anda birden çok yolculuk yürütülebilir.
+- **Günün sözü widget'ı (Android):** Ana ekrana eklenebilen açık mavi widget. Her gün yeni bir söz ya da olumlama gösterir; “↻ Yenile” ile başka bir söz getirir, dokununca uygulamayı açar. Kendi eklediğin sözler de gelir.
+- Widget ekleme: ana ekranda boş bir yere basılı tut → Widget'lar → İlham.
+
+### 🇬🇧 English
+
+**Added**
+- **21-day journeys:** a 21-day program for each of the 8 categories. Each day has a small task and a thought; a new day unlocks every calendar day, you tick off completed days and see your progress. Several journeys can run at once.
+- **Quote of the day widget (Android):** a light-blue home-screen widget showing a new quote or affirmation every day; “↻ Yenile” (refresh) shows another one, tapping opens the app. Your own quotes are included.
+- Add it via: long-press the home screen → Widgets → İlham.
+
+## [0.4.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Frekans kontrolü:** “Şu an nasıl hissediyorsun?” sorusuna 9 basamaklı duygu ölçeğinden cevap ver; bir üst basamağa taşıyan bir düşünce, hemen yapılabilecek küçük bir adım ve sana iyi gelecek bir içerik önerisi al. Son kayıtların görünür.
+- **Nefes molası:** Kutu nefesi, 4-7-8 ve sakin nefes; 1, 3 ya da 5 dakika. Büyüyüp küçülen daire ve hafif titreşimle rehberlik, sonunda bir olumlama.
+- **Hayal panosu:** Galeriden görsel seç, hayalini gerçekleşmiş gibi yaz; ızgara görünümünde panon, dokununca büyük görünüm.
+
+### 🇬🇧 English
+
+**Added**
+- **Frequency check:** answer “How do you feel right now?” on a 9-step emotional scale; get a thought that lifts you one step, a small action to take now, and a suggested piece of content. Recent entries are shown.
+- **Breathing break:** box breathing, 4-7-8 and calm breathing; 1, 3 or 5 minutes, guided by a growing/shrinking circle and gentle haptics, ending with an affirmation.
+- **Vision board:** pick an image from your gallery and write your dream as if it has already come true; grid view, tap for a large view.
+
+## [0.3.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Menü** (☰): tüm bölümlere tek yerden ulaşım.
+- **Favoriler:** İçeriğin altındaki ♡ ile kaydet, Menü → Favorilerim'den tekrar aç.
+- **Paylaş:** Söz, yazı, olumlama ya da videoyu WhatsApp, Instagram vb. ile paylaş.
+- **Günün niyeti:** Güne tek cümlelik bir niyetle başla; ana ekranın üstünde görünür, gün sonunda “gerçekleştirdim” olarak işaretle, geçmiş niyetlerini gör.
+- **Kanıt defteri:** Gerçekleşen güzel anları not et; tarihlere göre listelenir.
+- **Yedekleme:** Tüm verilerini bir dosyaya kaydet (Drive, WhatsApp, Dosyalar) ve istediğinde geri yükle.
+
+**Değişenler**
+- Ekran renkleri yeni açık mavi logoyla uyumlu hale getirildi.
+
+### 🇬🇧 English
+
+**Added**
+- **Menu** (☰): one place to reach every section.
+- **Favourites:** save with ♡ under any content, reopen from Menu → Favourites.
+- **Share:** share a quote, text, affirmation or video via WhatsApp, Instagram, etc.
+- **Intention of the day:** start the day with a one-sentence intention; shown on the home screen, mark it “done” in the evening, see past intentions.
+- **Evidence journal:** note the good things that happened; listed by date.
+- **Backup:** save all your data to a file (Drive, WhatsApp, Files) and restore it any time.
+
+**Changed**
+- Screen colours now match the new light-blue logo.
+
 ## [0.2.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -77,6 +137,9 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.5.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.0
+[0.4.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.4.0
+[0.3.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.2.0
 [0.1.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.0

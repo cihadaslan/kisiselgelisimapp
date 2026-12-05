@@ -14,8 +14,16 @@ short text, affirmation image or YouTube video from personal-growth categories y
 - **Tek buton, rastgele ilham:** Her basışta açık kategorilerden biri ve içinden bir içerik seçilir. Aynı içerik arka arkaya gelmez.
 - **8 varsayılan kategori:** Rezonans kanunu, Varoluş seçimi, Bereket bilinci, Bolluk bilinci, Öz değer, Öz sevgi, Öz güven, Çekim yasası.
 - **İçerik türleri:** Alıntı · Yazı · Olumlama görseli · Video · Kısa video · Keşfet (anahtar kelimeyle YouTube/web araması).
-- **Kategori yönetimi (uygulama içinden):** Sağ üstteki **☰ Kategoriler** ile kategori ekle, düzenle, kapat/aç, sil; anahtar kelimeleri değiştir; kendi alıntını, yazını, görselini ya da YouTube bağlantını ekle.
-- **Hatırlatıcılar:** 🔔 butonuyla her gün belirli saatlerde ya da her N saatte bir bildirim; her bildirimde farklı bir söz, yazı ya da olumlama.
+- **Kategori yönetimi:** **☰ Menü → Kategoriler** ile kategori ekle, düzenle, kapat/aç, sil; anahtar kelimeleri değiştir; kendi alıntını, yazını, görselini ya da YouTube bağlantını ekle.
+- **Hatırlatıcılar:** Her gün belirli saatlerde ya da her N saatte bir bildirim; her bildirimde farklı bir söz, yazı ya da olumlama.
+- **Favoriler ve Paylaş:** ♡ ile kaydet, ↗ ile WhatsApp/Instagram vb. üzerinden paylaş.
+- **Günün niyeti** ve **Kanıt defteri:** Güne bir niyetle başla; hayatındaki küçük kanıtları (tesadüfler, güzel anlar) kaydet.
+- **Frekans kontrolü:** Nasıl hissettiğini seç; bir üst basamağa çıkaran düşünce, küçük bir adım ve içerik önerisi al.
+- **Nefes molası:** Kutu nefesi, 4-7-8, sakin nefes (1/3/5 dk).
+- **Hayal panosu:** Galeriden görsel ekle, hayalini gerçekleşmiş gibi yaz.
+- **21 günlük yolculuklar:** Her kategori için 21 gün; her gün küçük bir görev ve bir düşünce. Her gün yeni gün açılır.
+- **Günün sözü widget'ı (Android):** Ana ekrana ekle; her gün yeni bir söz, “↻ Yenile” ile başkası.
+- **Yedekleme:** Tüm verini tek dosya olarak dışa aktar, yeni telefonda geri yükle.
 - Tüm değişiklikler telefonda saklanır. İnternet gerekir (görseller ve videolar için).
 
 ## Android telefona kurulum

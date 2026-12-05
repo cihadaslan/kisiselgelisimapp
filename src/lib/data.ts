@@ -18,6 +18,12 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     userItems: Array.isArray(saved.userItems) ? saved.userItems : [],
     deletedBuiltInIds: [...deleted],
     reminders: { ...defaults.reminders, ...(saved.reminders ?? {}) },
+    favorites: Array.isArray(saved.favorites) ? saved.favorites : [],
+    intentions: Array.isArray(saved.intentions) ? saved.intentions : [],
+    evidence: Array.isArray(saved.evidence) ? saved.evidence : [],
+    moods: Array.isArray(saved.moods) ? saved.moods : [],
+    dreams: Array.isArray(saved.dreams) ? saved.dreams : [],
+    journeys: saved.journeys && typeof saved.journeys === 'object' ? saved.journeys : {},
   };
 }
 

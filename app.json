@@ -2,7 +2,7 @@
   "expo": {
     "name": "İlham",
     "slug": "kisisel-gelisim-ilham",
-    "version": "0.2.0",
+    "version": "0.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.cihadaslan.ilham",
-      "versionCode": 3
+      "versionCode": 6
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -30,6 +30,26 @@
         {
           "icon": "./assets/notification-icon.png",
           "color": "#0EA5E9"
+        }
+      ],
+      "expo-sharing",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "GununSozu",
+              "label": "İlham · Günün sözü",
+              "description": "Her gün yeni bir söz ya da olumlama",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget-preview.png",
+              "updatePeriodMillis": 1800000
+            }
+          ]
         }
       ]
     ]

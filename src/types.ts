@@ -48,7 +48,27 @@ export type AppData = {
   deletedBuiltInIds: string[];
   /** Hatırlatıcı bildirim ayarları. */
   reminders: ReminderSettings;
+  /** Favori içerik kimlikleri (en yeni başta). */
+  favorites: string[];
+  /** Günün niyetleri (tarih başına bir tane). */
+  intentions: Intention[];
+  /** Kanıt defteri: gerçekleşen güzel şeyler. */
+  evidence: Evidence[];
+  /** Frekans kontrolü geçmişi. */
+  moods: MoodEntry[];
+  /** Hayal panosu. */
+  dreams: Dream[];
+  /** 21 günlük yolculuklar: kategori kimliği → ilerleme. */
+  journeys: Record<string, JourneyProgress>;
 };
+
+export type JourneyProgress = { start: string; done: number[] };
+
+export type MoodEntry = { at: string; level: number };
+export type Dream = { id: string; text: string; imageUri?: string; createdAt: string };
+
+export type Intention = { date: string; text: string; done: boolean };
+export type Evidence = { id: string; at: string; text: string };
 
 export type ReminderSettings = {
   enabled: boolean;
