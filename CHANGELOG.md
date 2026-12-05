@@ -3,6 +3,20 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Değişenler**
+- Uygulamaya özel yeni logo: **“Yükselen ışık”**, yani mor zemin üzerinde yukarı yükselen bir şekil ve tepesinde parlayan bir yıldız. Kişisel gelişimi ve ilhamı simgeler.
+- Android uyarlanabilir simge ve tek renkli (temalı) simge de yeni logoyla güncellendi.
+
+### 🇬🇧 English
+
+**Changed**
+- New app-specific logo: **“Rising light”**, an upward shape with a glowing star on top on a purple background, symbolising personal growth and inspiration.
+- Android adaptive icon and monochrome (themed) icon updated with the new logo.
+
 ## [0.1.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -39,4 +53,5 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.1.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.0
