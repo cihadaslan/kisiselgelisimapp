@@ -1,4 +1,4 @@
-import type { AppData, Category, ContentItem } from '../types';
+import type { AppData, Category, ContentItem, Dream } from '../types';
 import { mergeWithDefaults } from './data';
 import { defaultAppData } from './defaults';
 
@@ -83,4 +83,15 @@ export function parseBackup(text: string): AppData {
     throw new Error('Bu dosya bir İlham yedeği değil.');
   }
   return mergeWithDefaults({ ...b.data, schemaVersion: 1 } as AppData, defaultAppData());
+}
+
+export function addDream(data: AppData, text: string, imageUri: string | undefined, now = new Date()): AppData {
+  const t = text.trim();
+  if (!t && !imageUri) return data;
+  const dream: Dream = { id: `dr-${now.getTime().toString(36)}`, text: t, imageUri, createdAt: now.toISOString() };
+  return { ...data, dreams: [dream, ...data.dreams] };
+}
+
+export function removeDream(data: AppData, id: string): AppData {
+  return { ...data, dreams: data.dreams.filter((d) => d.id !== id) };
 }

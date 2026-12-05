@@ -3,12 +3,17 @@ import { Sheet, ui } from '../components/Sheet';
 import { todayIntention } from '../lib/journal';
 import type { AppData } from '../types';
 
-export type SheetName = 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup';
+export type SheetName =
+  | 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup'
+  | 'breath' | 'frequency' | 'dreams' | 'journeys';
 
 export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: SheetName) => void; onClose: () => void }) {
   const intention = todayIntention(data);
   const items: { key: SheetName; icon: string; title: string; sub: string }[] = [
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
+    { key: 'frequency', icon: '🎚️', title: 'Frekans kontrolü', sub: 'Şu an nasıl hissediyorsun? Bir basamak yüksel' },
+    { key: 'breath', icon: '🌬️', title: 'Nefes molası', sub: '1, 3 ya da 5 dakikalık sakinleşme' },
+    { key: 'dreams', icon: '🌠', title: 'Hayal panosu', sub: `${data.dreams.length} hayal` },
     { key: 'evidence', icon: '📔', title: 'Kanıt defteri', sub: `${data.evidence.length} güzel an biriktirdin` },
     { key: 'favorites', icon: '♥', title: 'Favorilerim', sub: `${data.favorites.length} içerik` },
     { key: 'reminders', icon: '🔔', title: 'Hatırlatıcılar', sub: data.reminders.enabled ? 'Açık' : 'Kapalı' },

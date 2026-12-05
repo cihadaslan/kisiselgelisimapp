@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { builtInItems, defaultAppData } from '../defaults';
 import {
-  addEvidence, dayKey, formatDay, makeBackup, parseBackup, removeEvidence, setIntention, shareText,
+  addDream, addEvidence, dayKey, removeDream, formatDay, makeBackup, parseBackup, removeEvidence, setIntention, shareText,
   todayIntention, toggleFavorite, toggleIntentionDone,
 } from '../journal';
 
@@ -66,5 +66,14 @@ describe('yedekleme', () => {
     const back = parseBackup(JSON.stringify({ app: 'ilham', format: 1, exportedAt: '', data: old }));
     expect(back.favorites).toEqual([]);
     expect(back.evidence).toEqual([]);
+  });
+});
+
+describe('hayal panosu', () => {
+  it('ekler ve siler; boş hayal eklemez', () => {
+    let d = addDream(defaultAppData(), 'Deniz kenarında evim', undefined, now);
+    d = addDream(d, '  ', undefined, now);
+    expect(d.dreams).toHaveLength(1);
+    expect(removeDream(d, d.dreams[0].id).dreams).toHaveLength(0);
   });
 });

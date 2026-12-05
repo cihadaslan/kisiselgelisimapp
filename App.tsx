@@ -6,6 +6,9 @@ import { toggleFavorite } from './src/lib/journal';
 import { onNotificationTap, rescheduleReminders } from './src/lib/notifications';
 import { useAppData } from './src/lib/useAppData';
 import { BackupScreen } from './src/screens/BackupScreen';
+import { BreathScreen } from './src/screens/BreathScreen';
+import { DreamsScreen } from './src/screens/DreamsScreen';
+import { FrequencyScreen } from './src/screens/FrequencyScreen';
 import { CategoriesScreen } from './src/screens/CategoriesScreen';
 import { EvidenceScreen } from './src/screens/EvidenceScreen';
 import { FavoritesScreen } from './src/screens/FavoritesScreen';
@@ -66,6 +69,14 @@ export default function App() {
         return <EvidenceScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'backup':
         return <BackupScreen data={data} replace={(d) => update(() => d)} onClose={close} onBack={back} />;
+      case 'breath':
+        return <BreathScreen onClose={close} onBack={back} />;
+      case 'frequency':
+        return (
+          <FrequencyScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} onBreath={() => setSheet('breath')} />
+        );
+      case 'dreams':
+        return <DreamsScreen data={data} update={update} onClose={close} onBack={back} />;
       default:
         return <MenuScreen data={data} go={setSheet} onClose={close} />;
     }
@@ -73,7 +84,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={sheet ? 'dark' : 'light'} />
+      <StatusBar style={sheet && sheet !== 'breath' ? 'dark' : 'light'} />
       {data ? (
         <>
           <HomeScreen

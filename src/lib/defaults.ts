@@ -20,6 +20,8 @@ export function defaultAppData(): AppData {
     favorites: [],
     intentions: [],
     evidence: [],
+    moods: [],
+    dreams: [],
   };
 }
 

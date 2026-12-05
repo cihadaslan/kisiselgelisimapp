@@ -3,6 +3,22 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Frekans kontrolü:** “Şu an nasıl hissediyorsun?” sorusuna 9 basamaklı duygu ölçeğinden cevap ver; bir üst basamağa taşıyan bir düşünce, hemen yapılabilecek küçük bir adım ve sana iyi gelecek bir içerik önerisi al. Son kayıtların görünür.
+- **Nefes molası:** Kutu nefesi, 4-7-8 ve sakin nefes; 1, 3 ya da 5 dakika. Büyüyüp küçülen daire ve hafif titreşimle rehberlik, sonunda bir olumlama.
+- **Hayal panosu:** Galeriden görsel seç, hayalini gerçekleşmiş gibi yaz; ızgara görünümünde panon, dokununca büyük görünüm.
+
+### 🇬🇧 English
+
+**Added**
+- **Frequency check:** answer “How do you feel right now?” on a 9-step emotional scale; get a thought that lifts you one step, a small action to take now, and a suggested piece of content. Recent entries are shown.
+- **Breathing break:** box breathing, 4-7-8 and calm breathing; 1, 3 or 5 minutes, guided by a growing/shrinking circle and gentle haptics, ending with an affirmation.
+- **Vision board:** pick an image from your gallery and write your dream as if it has already come true; grid view, tap for a large view.
+
 ## [0.3.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -105,6 +121,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.4.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.4.0
 [0.3.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.2.0
 [0.1.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.1

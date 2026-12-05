@@ -54,7 +54,14 @@ export type AppData = {
   intentions: Intention[];
   /** Kanıt defteri: gerçekleşen güzel şeyler. */
   evidence: Evidence[];
+  /** Frekans kontrolü geçmişi. */
+  moods: MoodEntry[];
+  /** Hayal panosu. */
+  dreams: Dream[];
 };
+
+export type MoodEntry = { at: string; level: number };
+export type Dream = { id: string; text: string; imageUri?: string; createdAt: string };
 
 export type Intention = { date: string; text: string; done: boolean };
 export type Evidence = { id: string; at: string; text: string };
