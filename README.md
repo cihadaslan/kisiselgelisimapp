@@ -15,6 +15,7 @@ short text, affirmation image or YouTube video from personal-growth categories y
 - **8 varsayılan kategori:** Rezonans kanunu, Varoluş seçimi, Bereket bilinci, Bolluk bilinci, Öz değer, Öz sevgi, Öz güven, Çekim yasası.
 - **İçerik türleri:** Alıntı · Yazı · Olumlama görseli · Video · Kısa video · Keşfet (anahtar kelimeyle YouTube/web araması).
 - **Kategori yönetimi (uygulama içinden):** Sağ üstteki **☰ Kategoriler** ile kategori ekle, düzenle, kapat/aç, sil; anahtar kelimeleri değiştir; kendi alıntını, yazını, görselini ya da YouTube bağlantını ekle.
+- **Hatırlatıcılar:** 🔔 butonuyla her gün belirli saatlerde ya da her N saatte bir bildirim; her bildirimde farklı bir söz, yazı ya da olumlama.
 - Tüm değişiklikler telefonda saklanır. İnternet gerekir (görseller ve videolar için).
 
 ## Android telefona kurulum

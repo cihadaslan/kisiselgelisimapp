@@ -3,6 +3,30 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Hatırlatıcı bildirimler** (ana ekrandaki 🔔 butonu):
+  - Her gün istediğin saatlerde (ör. 09:00 ve 21:00) bildirim.
+  - Ya da belirli aralıklarla (1, 2, 3, 4 veya 6 saatte bir), seçtiğin saat penceresi içinde (ör. 09:00–22:00).
+  - Her bildirimde açık kategorilerden **farklı** bir söz, yazı ya da olumlama gelir; hepsi gösterilmeden aynısı tekrar etmez.
+  - Bildirime dokununca uygulama o içerikle açılır.
+  - “Deneme bildirimi gönder” butonu.
+- Android 13 ve üzeri için bildirim izni isteği; izin kapalıysa telefon ayarlarına kısayol.
+
+### 🇬🇧 English
+
+**Added**
+- **Reminder notifications** (🔔 button on the home screen):
+  - Daily at chosen times (e.g. 09:00 and 21:00).
+  - Or at intervals (every 1, 2, 3, 4 or 6 hours) within a chosen time window (e.g. 09:00–22:00).
+  - Each notification shows a **different** quote, text or affirmation from the enabled categories; nothing repeats until all have been shown.
+  - Tapping a notification opens the app on that content.
+  - “Send test notification” button.
+- Notification permission request for Android 13+, with a shortcut to phone settings if it is turned off.
+
 ## [0.1.1] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -53,5 +77,6 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.2.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.2.0
 [0.1.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.0

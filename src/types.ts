@@ -46,4 +46,17 @@ export type AppData = {
   userItems: ContentItem[];
   /** Kullanıcının sildiği varsayılan kategoriler (güncellemede geri gelmesin diye). */
   deletedBuiltInIds: string[];
+  /** Hatırlatıcı bildirim ayarları. */
+  reminders: ReminderSettings;
+};
+
+export type ReminderSettings = {
+  enabled: boolean;
+  /** Her gün bu saatlerde ("HH:MM"). */
+  times: string[];
+  /** 0 = kapalı; aksi halde aralık penceresi içinde her N saatte bir. */
+  intervalHours: number;
+  /** Aralıklı bildirimlerin gönderileceği saat penceresi ("HH:MM"). */
+  windowStart: string;
+  windowEnd: string;
 };

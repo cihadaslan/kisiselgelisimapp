@@ -22,13 +22,30 @@ function darken(hex: string, amount = 0.45): string {
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }
 
-export function HomeScreen({ data, onOpenCategories }: { data: AppData; onOpenCategories: () => void }) {
+type Props = {
+  data: AppData;
+  onOpenCategories: () => void;
+  onOpenReminders: () => void;
+  /** Bildirimden gelen içerik isteği; değiştiğinde o içerik gösterilir. */
+  openRequest?: { itemId: string; at: number } | null;
+};
+
+export function HomeScreen({ data, onOpenCategories, onOpenReminders, openRequest }: Props) {
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState<Pick | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [empty, setEmpty] = useState(false);
   const categories = activeCategories(data.categories);
   const color = current?.category.color ?? DEFAULT_COLOR;
+
+  // Bildirimden yeni bir içerik isteği geldiyse onu göster (render sırasında durum ayarlama kalıbı).
+  const [seenAt, setSeenAt] = useState(0);
+  if (openRequest && openRequest.at !== seenAt) {
+    setSeenAt(openRequest.at);
+    const item = [...builtInItems, ...data.userItems].find((i) => i.id === openRequest.itemId);
+    const category = item && data.categories.find((c) => c.id === item.categoryId);
+    if (item && category) setCurrent({ category, item });
+  }
 
   const inspire = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
@@ -47,6 +64,15 @@ export function HomeScreen({ data, onOpenCategories }: { data: AppData; onOpenCa
     <LinearGradient colors={[color, darken(color)]} style={styles.flex}>
       <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
         <Text style={styles.appTitle}>✨ İlham</Text>
+        <View style={styles.topBtns}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Hatırlatıcılar"
+          onPress={onOpenReminders}
+          style={({ pressed }) => [styles.manageBtn, pressed && { opacity: 0.6 }]}
+        >
+          <Text style={styles.manageText}>🔔</Text>
+        </Pressable>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Kategorileri yönet"
@@ -55,6 +81,7 @@ export function HomeScreen({ data, onOpenCategories }: { data: AppData; onOpenCa
         >
           <Text style={styles.manageText}>☰ Kategoriler</Text>
         </Pressable>
+        </View>
       </View>
 
       <ScrollView
@@ -128,6 +155,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   appTitle: { color: '#fff', fontSize: 26, fontWeight: '800' },
+  topBtns: { flexDirection: 'row', gap: 8 },
   manageBtn: {
     backgroundColor: 'rgba(255,255,255,0.2)',
     paddingHorizontal: 14,

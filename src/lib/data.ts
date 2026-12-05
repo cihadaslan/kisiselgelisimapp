@@ -17,6 +17,7 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     categories: [...saved.categories, ...added],
     userItems: Array.isArray(saved.userItems) ? saved.userItems : [],
     deletedBuiltInIds: [...deleted],
+    reminders: { ...defaults.reminders, ...(saved.reminders ?? {}) },
   };
 }
 
