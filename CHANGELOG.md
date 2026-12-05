@@ -3,6 +3,22 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-05
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **21 günlük yolculuklar:** 8 kategorinin her biri için 21 günlük program. Her gün küçük bir görev ve bir düşünce; her takvim günü yeni gün açılır, tamamladığın günleri işaretlersin, ilerlemen görünür. Aynı anda birden çok yolculuk yürütülebilir.
+- **Günün sözü widget'ı (Android):** Ana ekrana eklenebilen açık mavi widget. Her gün yeni bir söz ya da olumlama gösterir; “↻ Yenile” ile başka bir söz getirir, dokununca uygulamayı açar. Kendi eklediğin sözler de gelir.
+- Widget ekleme: ana ekranda boş bir yere basılı tut → Widget'lar → İlham.
+
+### 🇬🇧 English
+
+**Added**
+- **21-day journeys:** a 21-day program for each of the 8 categories. Each day has a small task and a thought; a new day unlocks every calendar day, you tick off completed days and see your progress. Several journeys can run at once.
+- **Quote of the day widget (Android):** a light-blue home-screen widget showing a new quote or affirmation every day; “↻ Yenile” (refresh) shows another one, tapping opens the app. Your own quotes are included.
+- Add it via: long-press the home screen → Widgets → İlham.
+
 ## [0.4.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -121,6 +137,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.5.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.0
 [0.4.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.4.0
 [0.3.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.3.0
 [0.2.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.2.0

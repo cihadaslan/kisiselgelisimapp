@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { toggleFavorite } from './src/lib/journal';
 import { onNotificationTap, rescheduleReminders } from './src/lib/notifications';
 import { useAppData } from './src/lib/useAppData';
+import { refreshWidget } from './src/widget/updateWidget';
 import { BackupScreen } from './src/screens/BackupScreen';
 import { BreathScreen } from './src/screens/BreathScreen';
 import { DreamsScreen } from './src/screens/DreamsScreen';
@@ -14,6 +15,7 @@ import { EvidenceScreen } from './src/screens/EvidenceScreen';
 import { FavoritesScreen } from './src/screens/FavoritesScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { IntentionScreen } from './src/screens/IntentionScreen';
+import { JourneysScreen } from './src/screens/JourneysScreen';
 import { MenuScreen, type SheetName } from './src/screens/MenuScreen';
 import { RemindersScreen } from './src/screens/RemindersScreen';
 
@@ -38,7 +40,10 @@ export default function App() {
     : '';
   useEffect(() => {
     if (!data) return;
-    const t = setTimeout(() => rescheduleReminders(data).catch(() => undefined), 800);
+    const t = setTimeout(() => {
+      rescheduleReminders(data).catch(() => undefined);
+      refreshWidget(data);
+    }, 800);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planKey]);
@@ -75,6 +80,8 @@ export default function App() {
         return (
           <FrequencyScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} onBreath={() => setSheet('breath')} />
         );
+      case 'journeys':
+        return <JourneysScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'dreams':
         return <DreamsScreen data={data} update={update} onClose={close} onBack={back} />;
       default:

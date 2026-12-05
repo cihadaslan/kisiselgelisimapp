@@ -23,6 +23,7 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     evidence: Array.isArray(saved.evidence) ? saved.evidence : [],
     moods: Array.isArray(saved.moods) ? saved.moods : [],
     dreams: Array.isArray(saved.dreams) ? saved.dreams : [],
+    journeys: saved.journeys && typeof saved.journeys === 'object' ? saved.journeys : {},
   };
 }
 

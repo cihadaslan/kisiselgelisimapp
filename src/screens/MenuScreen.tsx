@@ -11,6 +11,7 @@ export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: Sheet
   const intention = todayIntention(data);
   const items: { key: SheetName; icon: string; title: string; sub: string }[] = [
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
+    { key: 'journeys', icon: '🗺️', title: '21 günlük yolculuklar', sub: `${Object.keys(data.journeys).length} aktif yolculuk` },
     { key: 'frequency', icon: '🎚️', title: 'Frekans kontrolü', sub: 'Şu an nasıl hissediyorsun? Bir basamak yüksel' },
     { key: 'breath', icon: '🌬️', title: 'Nefes molası', sub: '1, 3 ya da 5 dakikalık sakinleşme' },
     { key: 'dreams', icon: '🌠', title: 'Hayal panosu', sub: `${data.dreams.length} hayal` },

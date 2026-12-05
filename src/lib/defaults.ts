@@ -22,6 +22,7 @@ export function defaultAppData(): AppData {
     evidence: [],
     moods: [],
     dreams: [],
+    journeys: {},
   };
 }
 

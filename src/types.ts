@@ -58,7 +58,11 @@ export type AppData = {
   moods: MoodEntry[];
   /** Hayal panosu. */
   dreams: Dream[];
+  /** 21 günlük yolculuklar: kategori kimliği → ilerleme. */
+  journeys: Record<string, JourneyProgress>;
 };
+
+export type JourneyProgress = { start: string; done: number[] };
 
 export type MoodEntry = { at: string; level: number };
 export type Dream = { id: string; text: string; imageUri?: string; createdAt: string };

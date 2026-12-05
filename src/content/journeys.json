@@ -1,0 +1,732 @@
+{
+ "journeys": [
+  {
+   "categoryId": "rezonans-kanunu",
+   "title": "21 günde frekansını yükselt",
+   "intro": "Her gün küçük bir adımla yaydığın enerjiyi fark edip yumuşatacaksın.",
+   "days": [
+    {
+     "task": "Sabah ilk 5 dakika telefona bakma; sadece nefesini izle.",
+     "thought": "Güne nasıl başladığın, günün tonunu belirler."
+    },
+    {
+     "task": "Bugün üç kez ses tonunu bilinçli olarak yumuşat.",
+     "thought": "Ses tonun, sözlerinden önce ulaşır."
+    },
+    {
+     "task": "Seni iyi hissettiren bir şarkıyı dinle ve tamamen ona odaklan.",
+     "thought": "Müzik, frekansı değiştirmenin en hızlı yollarından biri."
+    },
+    {
+     "task": "Bir kişiye içtenlikle gülümse ve gözlerine bak.",
+     "thought": "Gülümseme, karşılığını bulan bir rezonanstır."
+    },
+    {
+     "task": "Bugün şikâyet ettiğini fark ettiğin anda cümleyi bir isteğe çevir.",
+     "thought": "“Hep geç kalıyor” yerine “Zamanında olmasını istiyorum.”"
+    },
+    {
+     "task": "10 dakika doğada ya da açık havada yürü.",
+     "thought": "Doğanın ritmi, senin ritmini de dengeler."
+    },
+    {
+     "task": "Enerjini düşüren bir haber ya da içerikten bugün uzak dur.",
+     "thought": "Neyi içeri aldığını seçmek, frekansını korumaktır."
+    },
+    {
+     "task": "Bir haftalık ilk değerlendirme: En çok hangi an seni yükseltti? Yaz.",
+     "thought": "Fark ettiğin şeyi çoğaltabilirsin."
+    },
+    {
+     "task": "Bugün birine beklenmedik bir iyilik yap.",
+     "thought": "İyilik, hem vereni hem alanı yükseltir."
+    },
+    {
+     "task": "Evinde bir köşeyi düzenle ve ferahlat.",
+     "thought": "Dış düzen, iç düzeni destekler."
+    },
+    {
+     "task": "Gün içinde 3 kez dur ve kendine sor: Şu an ne hissediyorum?",
+     "thought": "Farkındalık, değişimin ilk adımıdır."
+    },
+    {
+     "task": "Seni yoran bir düşünceyi kâğıda yaz, sonra yırt.",
+     "thought": "Bırakmak da bir eylemdir."
+    },
+    {
+     "task": "Bugün sadece çözüm konuşulan sohbetlere katıl.",
+     "thought": "Konuştuğun şey büyür."
+    },
+    {
+     "task": "Bir mumu ya da güzel bir kokuyu yak; 5 dakika sadece kokla.",
+     "thought": "Duyular, şimdiye dönmenin kapısıdır."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Çevrende neler değişti? Yaz.",
+     "thought": "Sen değiştikçe yansıma da değişir."
+    },
+    {
+     "task": "Bugün “hayır” demen gereken bir şeye nazikçe hayır de.",
+     "thought": "Sınırlar, enerjini korur."
+    },
+    {
+     "task": "Sevdiğin birine sesli mesajla ne kadar değerli olduğunu söyle.",
+     "thought": "Sevgi, en yüksek frekanslardan biridir."
+    },
+    {
+     "task": "Dans et; tek bir şarkı bile yeter.",
+     "thought": "Beden hareket edince duygu da hareket eder."
+    },
+    {
+     "task": "Bugün yediğin her öğüne bir an şükrederek başla.",
+     "thought": "Şükür, frekansı anında yükseltir."
+    },
+    {
+     "task": "Yarın için tek bir niyet cümlesi yaz ve yatağının yanına koy.",
+     "thought": "Uykudan önce son düşüncen, sabahın ilk tohumu olur."
+    },
+    {
+     "task": "Yolculuğun sonu: 21 günde sende en çok ne değişti? Kendine bir teşekkür mektubu yaz.",
+     "thought": "Tebrikler! Bu yeni ritim artık senin."
+    }
+   ]
+  },
+  {
+   "categoryId": "varolus-secimi",
+   "title": "21 günde hayatının yazarı ol",
+   "intro": "Her gün küçük bir seçimle hikâyenin kalemini eline alacaksın.",
+   "days": [
+    {
+     "task": "Bugün “zorundayım” dediğin bir şeyi “seçiyorum” diye yeniden söyle.",
+     "thought": "Seçtiğini fark ettiğinde güç sana döner."
+    },
+    {
+     "task": "Hayatında değerli bulduğun 5 şeyi yaz.",
+     "thought": "Değerlerin, seçimlerinin pusulasıdır."
+    },
+    {
+     "task": "Bugün bir kararı 10 saniye bekleyip bilinçli ver.",
+     "thought": "Uyaran ile tepki arasındaki boşluk senin alanın."
+    },
+    {
+     "task": "Bir alışkanlığını gözlemle: Onu sen mi seçiyorsun, o mu seni?",
+     "thought": "Farkındalık, otomatik pilotu kapatır."
+    },
+    {
+     "task": "5 yıl sonraki halinden bugüne kısa bir mektup yaz.",
+     "thought": "Gelecekteki sen, bugünkü seçimlerinle şekilleniyor."
+    },
+    {
+     "task": "Bugün ertelediğin küçük bir işi bitir.",
+     "thought": "Küçük tamamlamalar büyük güven doğurur."
+    },
+    {
+     "task": "Bir hafta değerlendirmesi: Hangi seçimin seni en çok sen yaptı?",
+     "thought": "Kendini seçimlerinde tanırsın."
+    },
+    {
+     "task": "Bugün birine gerçekten ne düşündüğünü nazikçe söyle.",
+     "thought": "Otantik olmak, varoluşun cesaretidir."
+    },
+    {
+     "task": "Seni tanımlayan bir etiketi (ör. “ben utangacım”) bugün sorgula.",
+     "thought": "Etiketler hikâyedir; hikâyeler değişebilir."
+    },
+    {
+     "task": "Anlam bulduğun bir anı hatırla ve onu neyin anlamlı kıldığını yaz.",
+     "thought": "Anlam, yaşanan değil, yüklenen şeydir."
+    },
+    {
+     "task": "Bugün bir şeyi ilk kez yap.",
+     "thought": "Yeni deneyim, yeni bir sen demektir."
+    },
+    {
+     "task": "Kontrol edemediğin bir şeyi listele ve bırak; edebildiğin birine odaklan.",
+     "thought": "Özgürlük, kontrol alanını bilmektir."
+    },
+    {
+     "task": "Bugün telefonsuz 30 dakika geçir ve sadece var ol.",
+     "thought": "Varoluş, yapmaktan önce olmaktır."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Hangi eski seçimini bıraktın?",
+     "thought": "Bırakmak da bir seçimdir."
+    },
+    {
+     "task": "Hayatındaki bir zorluğa “Bu bana ne öğretiyor?” diye bak.",
+     "thought": "Frankl: Acıya bile bir anlam yükleyebiliriz."
+    },
+    {
+     "task": "Bugün birine yardım et ve bunun sana nasıl hissettirdiğini fark et.",
+     "thought": "Anlam çoğu zaman başkasına dokunurken bulunur."
+    },
+    {
+     "task": "Hayat misyonunu tek cümleyle yazmayı dene.",
+     "thought": "Mükemmel olması gerekmez; yön vermesi yeter."
+    },
+    {
+     "task": "Bugün bir hatanı sahiplen ve ondan bir ders çıkar.",
+     "thought": "Sorumluluk, özgürlüğün diğer yüzüdür."
+    },
+    {
+     "task": "Seni heyecanlandıran bir hedef için bugün 15 dakika ayır.",
+     "thought": "Hayaller, takvime girince gerçek olur."
+    },
+    {
+     "task": "Ölüm döşeğinde pişman olmayacağın 3 şey yaz.",
+     "thought": "Sonu düşünmek, bugünü netleştirir."
+    },
+    {
+     "task": "Yolculuğun sonu: Hikâyenin bir sonraki bölümünün başlığını yaz.",
+     "thought": "Tebrikler! Kalem artık sende."
+    }
+   ]
+  },
+  {
+   "categoryId": "bereket-bilinci",
+   "title": "21 günde bereketi fark et",
+   "intro": "Her gün küçük bir şükür ve paylaşımla hayatındaki bereketi görünür kılacaksın.",
+   "days": [
+    {
+     "task": "Bugün minnettar olduğun 3 şeyi yaz.",
+     "thought": "Fark ettiğin şey çoğalır."
+    },
+    {
+     "task": "Su içerken bir an dur ve ona şükret.",
+     "thought": "En temel şeyler, en büyük bereketlerdir."
+    },
+    {
+     "task": "Sana iyiliği dokunmuş birine teşekkür mesajı gönder.",
+     "thought": "Teşekkür, bereketin dilidir."
+    },
+    {
+     "task": "Evindeki bir eşyanın hikâyesini düşün: Kimlerin emeği var?",
+     "thought": "Her şeyin ardında görünmez bir emek zinciri vardır."
+    },
+    {
+     "task": "Bugün bir şeyi karşılık beklemeden paylaş.",
+     "thought": "Paylaşınca azalmaz, çoğalır."
+    },
+    {
+     "task": "Bedeninin sana bugün sağladığı 5 şeyi say.",
+     "thought": "Beden, her gün sessizce bereket üretir."
+    },
+    {
+     "task": "Haftalık değerlendirme: En sevdiğin şükür anı hangisiydi?",
+     "thought": "Şükür bir kas gibidir; çalıştıkça güçlenir."
+    },
+    {
+     "task": "Bugün yemeğini yavaş, her lokmanın tadını çıkararak ye.",
+     "thought": "Bereket, acele içinde kaybolur."
+    },
+    {
+     "task": "Zor bir dönemde sana destek olan birini hatırla.",
+     "thought": "Bereket bazen insan kılığında gelir."
+    },
+    {
+     "task": "Bugün israf ettiğin bir şeyi fark et ve azalt.",
+     "thought": "Değer vermek, bereketi korumaktır."
+    },
+    {
+     "task": "Bir doğa öğesine (ağaç, gök, deniz) 5 dakika hayranlıkla bak.",
+     "thought": "Doğa, cömertliğin öğretmenidir."
+    },
+    {
+     "task": "Bugün para harcarken içinden “Bereketle git, bereketle dön” de.",
+     "thought": "Paraya bakışın, onunla ilişkini belirler."
+    },
+    {
+     "task": "Bir bitkiye ya da hayvana özen göster.",
+     "thought": "Özen, bereketin toprağıdır."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Günlük hayatında ne kolaylaştı?",
+     "thought": "Şükrettikçe zorluklar küçülür."
+    },
+    {
+     "task": "Bugün birine içtenlikle iltifat et.",
+     "thought": "Güzel söz de bir sadakadır."
+    },
+    {
+     "task": "Sahip olduğun bir yeteneği yaz ve ona şükret.",
+     "thought": "Yeteneklerin, sana verilmiş hediyelerdir."
+    },
+    {
+     "task": "Bugün bir ihtiyaç sahibine küçük bir katkıda bulun.",
+     "thought": "Verdiğinde, zaten sahip olduğunu kanıtlarsın."
+    },
+    {
+     "task": "Akşam güne dair 5 güzel anı say.",
+     "thought": "Günün sonu, bereketin hasat zamanıdır."
+    },
+    {
+     "task": "Ailenden ya da geçmişinden gelen bir mirasa şükret.",
+     "thought": "Köklerin de bir bereket."
+    },
+    {
+     "task": "Gelecekte şükredeceğin bir şeyi şimdiden şükrederek yaz.",
+     "thought": "Şükür, geleceği de davet eder."
+    },
+    {
+     "task": "Yolculuğun sonu: 21 günün şükür listesine bak ve en sevdiğin 3 tanesini seç.",
+     "thought": "Tebrikler! Bereket artık her yerde."
+    }
+   ]
+  },
+  {
+   "categoryId": "bolluk-bilinci",
+   "title": "21 günde kıtlıktan bolluğa",
+   "intro": "Her gün kıtlık düşüncesini fark edip yerine bolluk bakışını koyacaksın.",
+   "days": [
+    {
+     "task": "Bugün “yetmiyor” dediğin anları say.",
+     "thought": "Fark etmek, dönüşümün başlangıcıdır."
+    },
+    {
+     "task": "Şu an sahip olduğun her şeyin bir listesini yap.",
+     "thought": "Bolluk, zaten olanı görmekle başlar."
+    },
+    {
+     "task": "Bir “yetmez” cümlesini “yeterince var” diye yeniden yaz.",
+     "thought": "Kelimeler, inançları şekillendirir."
+    },
+    {
+     "task": "Bugün bir saatini cömertçe birine ayır.",
+     "thought": "Zaman da bir zenginliktir."
+    },
+    {
+     "task": "Fırsat olarak görebileceğin bir sorunu yaz.",
+     "thought": "Her sorun, gizli bir kapıdır."
+    },
+    {
+     "task": "Bolluk içinde yaşayan birini düşün: Nasıl düşünüyor?",
+     "thought": "Model aldığın düşünce, seni şekillendirir."
+    },
+    {
+     "task": "Haftalık değerlendirme: Kıtlık düşüncesi en çok nerede çıktı?",
+     "thought": "Kalıbı görmek, onu kırmanın yarısıdır."
+    },
+    {
+     "task": "Bugün bir bilgini ya da deneyimini paylaş.",
+     "thought": "Bilgi paylaştıkça büyür."
+    },
+    {
+     "task": "Gelir için yeni bir fikir ya da beceri düşün ve not al.",
+     "thought": "Bolluk, yaratıcılıkla akar."
+    },
+    {
+     "task": "Başkasının başarısını içtenlikle kutla.",
+     "thought": "Başkasının bolluğu, seninkinin kanıtıdır."
+    },
+    {
+     "task": "Bugün kendine küçük ama özel bir şey ısmarla.",
+     "thought": "Kendine değer vermek, bolluğu davet etmektir."
+    },
+    {
+     "task": "Paranla ilgili bir duygunu dürüstçe yaz.",
+     "thought": "Para ile barışmak, ilişkiyi iyileştirir."
+    },
+    {
+     "task": "Bugün “Neyim eksik?” yerine “Ne katabilirim?” diye sor.",
+     "thought": "Katkı, bolluğun kapısıdır."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Nerede daha rahat hissettin?",
+     "thought": "Rahatlık, akışın işaretidir."
+    },
+    {
+     "task": "Bir eşyayı ihtiyacı olana hediye et.",
+     "thought": "Yer açınca yeni şeyler gelir."
+    },
+    {
+     "task": "Bugün “Her şey benim için yolunda gidiyor” cümlesini 10 kez tekrarla.",
+     "thought": "Tekrarlanan cümle, inanca dönüşür."
+    },
+    {
+     "task": "Hayatındaki ilişkilerin zenginliğini düşün: Kimler var?",
+     "thought": "Gerçek zenginlik, insanlardır."
+    },
+    {
+     "task": "Bir hedef için bütçe ya da plan yap.",
+     "thought": "Bolluk, düzenle birleşince büyür."
+    },
+    {
+     "task": "Bugün doğanın bolluğunu gözlemle: yapraklar, yıldızlar, dalgalar.",
+     "thought": "Evren cimri değil, cömerttir."
+    },
+    {
+     "task": "Gelecekteki bolluk dolu bir gününü ayrıntılı yaz.",
+     "thought": "Hayal, yolun haritasıdır."
+    },
+    {
+     "task": "Yolculuğun sonu: Kıtlıktan bolluğa geçtiğin bir anını yaz ve kutla.",
+     "thought": "Tebrikler! Bolluk bir bakış açısıdır ve artık senin."
+    }
+   ]
+  },
+  {
+   "categoryId": "oz-deger",
+   "title": "21 günde değerini hatırla",
+   "intro": "Her gün küçük bir adımla değerinin başarıya değil varlığına bağlı olduğunu deneyimleyeceksin.",
+   "days": [
+    {
+     "task": "Kendinde sevdiğin 3 özelliği yaz.",
+     "thought": "Değerini görmek, onu yaşamanın ilk adımıdır."
+    },
+    {
+     "task": "Bugün bir kez “hayır” de, özür dilemeden.",
+     "thought": "Sınır, kendine saygının dilidir."
+    },
+    {
+     "task": "Aynaya bak ve “Ben değerliyim” de.",
+     "thought": "Garip gelebilir; bu da normal."
+    },
+    {
+     "task": "Başkalarının onayını beklediğin bir şeyi fark et.",
+     "thought": "Değerin oy çokluğuyla belirlenmez."
+    },
+    {
+     "task": "Bugün ihtiyacını açıkça ifade et.",
+     "thought": "İhtiyaçların önemlidir."
+    },
+    {
+     "task": "Geçmişte üstesinden geldiğin bir zorluğu yaz.",
+     "thought": "Sen düşündüğünden daha güçlüsün."
+    },
+    {
+     "task": "Haftalık değerlendirme: Hangi an kendini değerli hissettin?",
+     "thought": "O anı tekrar yaratabilirsin."
+    },
+    {
+     "task": "Bugün sana iyi gelmeyen bir sohbetten nazikçe ayrıl.",
+     "thought": "Enerjini korumak hakkın."
+    },
+    {
+     "task": "Bir iltifatı reddetmeden, sadece “teşekkür ederim” diyerek kabul et.",
+     "thought": "Almak da bir beceridir."
+    },
+    {
+     "task": "Bedenine bugün özenle bak: iyi bir yemek, iyi bir uyku.",
+     "thought": "Bakım, değer vermenin eylemidir."
+    },
+    {
+     "task": "Kendini başkasıyla kıyasladığın anı fark et ve bırak.",
+     "thought": "Senin yolun, senin yolun."
+    },
+    {
+     "task": "Bir başarını, ne kadar küçük olursa olsun, kutla.",
+     "thought": "Kutladığın şey büyür."
+    },
+    {
+     "task": "Bugün kendine bir randevu ver: sadece sana ait 30 dakika.",
+     "thought": "Kendine zaman ayırmak, kendine değer vermektir."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Nerede sınır koymayı başardın?",
+     "thought": "Her sınır, bir öz saygı tuğlasıdır."
+    },
+    {
+     "task": "İçindeki eleştirmenin sesini yaz; sonra şefkatli bir cevap yaz.",
+     "thought": "İç ses değiştirilebilir."
+    },
+    {
+     "task": "Bugün kılık kıyafetine özen göster, sadece kendin için.",
+     "thought": "Dış özen, iç değeri yansıtır."
+    },
+    {
+     "task": "Seni değerli hissettiren insanları düşün; onlara vakit ayır.",
+     "thought": "Çevren, aynandır."
+    },
+    {
+     "task": "Bir hatanı affet ve ondan ne öğrendiğini yaz.",
+     "thought": "Hata yapmak, değerini azaltmaz."
+    },
+    {
+     "task": "Bugün fikrini bir toplantıda ya da sohbette söyle.",
+     "thought": "Sesin önemli."
+    },
+    {
+     "task": "Kendine “Sen yeterlisin” başlıklı bir not yaz.",
+     "thought": "Bunu zor günlerde oku."
+    },
+    {
+     "task": "Yolculuğun sonu: 21 gün önceki sana ne söylemek isterdin?",
+     "thought": "Tebrikler! Değerin hep vardı; şimdi onu görüyorsun."
+    }
+   ]
+  },
+  {
+   "categoryId": "oz-sevgi",
+   "title": "21 günde kendinle dost ol",
+   "intro": "Her gün kendine biraz daha şefkatle davranmayı öğreneceksin.",
+   "days": [
+    {
+     "task": "Bugün kendine en iyi arkadaşına konuşur gibi konuş.",
+     "thought": "Öz şefkat, iç sesi yumuşatmakla başlar."
+    },
+    {
+     "task": "Elini kalbine koy ve 1 dakika nefes al.",
+     "thought": "Dokunuş, sinir sistemini sakinleştirir."
+    },
+    {
+     "task": "Kendine bir sevgi mektubu yaz.",
+     "thought": "Bunu kimse okumayacak; sadece sen."
+    },
+    {
+     "task": "Bugün bir hatanda “İnsanım, hata yapabilirim” de.",
+     "thought": "Mükemmeliyetçilik sevginin önünde bir perdedir."
+    },
+    {
+     "task": "Sevdiğin bir şeyi sadece kendin için yap.",
+     "thought": "Kendini memnun etmek bencillik değildir."
+    },
+    {
+     "task": "Bedenine teşekkür et: seni taşıyan bacaklara, gören gözlere.",
+     "thought": "Beden, en sadık dostundur."
+    },
+    {
+     "task": "Haftalık değerlendirme: Kendine en şefkatli davrandığın an hangisiydi?",
+     "thought": "Şefkat, pratikle büyür."
+    },
+    {
+     "task": "Bugün dinlenmeye izin ver; suçluluk duymadan.",
+     "thought": "Dinlenmek de verimliliğin bir parçasıdır."
+    },
+    {
+     "task": "Çocukluk fotoğrafına bak ve o çocuğa şefkatle bir şey söyle.",
+     "thought": "İçindeki çocuk hâlâ seni dinliyor."
+    },
+    {
+     "task": "Seni yoran bir beklentiyi bırak.",
+     "thought": "Herkesi memnun etmek zorunda değilsin."
+    },
+    {
+     "task": "Bugün en sevdiğin yemeği kendine hazırla.",
+     "thought": "Kendine hizmet etmek, sevginin eylemidir."
+    },
+    {
+     "task": "Kendinde değiştirmek istediğin bir şeyi önce kabul et.",
+     "thought": "Kabul, dönüşümün kapısıdır."
+    },
+    {
+     "task": "Aynada gözlerine bak ve “Seni seviyorum” de.",
+     "thought": "İlk seferde zor gelebilir; devam et."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: İç sesin nasıl değişti?",
+     "thought": "Küçük farklar, büyük dönüşümlerin habercisidir."
+    },
+    {
+     "task": "Zor bir duygu geldiğinde ona “Hoş geldin” de ve izle.",
+     "thought": "Duygulara yer açmak, onları hafifletir."
+    },
+    {
+     "task": "Bugün sosyal medyaya ara ver ve kendinle vakit geçir.",
+     "thought": "Kıyaslama, öz sevginin hırsızıdır."
+    },
+    {
+     "task": "Sana iyi gelen 10 şeyin listesini yap.",
+     "thought": "Zor anlarda bu listeye dön."
+    },
+    {
+     "task": "Bugün bir kez kendini övmeyi dene.",
+     "thought": "Kendini takdir etmek de bir beceridir."
+    },
+    {
+     "task": "Bedenini hareket ettir: esne, yürü, dans et.",
+     "thought": "Sevgi bedende de yaşanır."
+    },
+    {
+     "task": "Gelecekteki kendine şefkatli bir söz ver.",
+     "thought": "Bu söz, iki benliğin arasındaki köprüdür."
+    },
+    {
+     "task": "Yolculuğun sonu: Kendinle ilişkin 21 günde nasıl değişti? Yaz ve kendine sarıl.",
+     "thought": "Tebrikler! Ömür boyu sürecek bir dostluğun başlangıcı."
+    }
+   ]
+  },
+  {
+   "categoryId": "oz-guven",
+   "title": "21 günde güvenini inşa et",
+   "intro": "Her gün kendine verdiğin küçük bir sözü tutarak güvenini tuğla tuğla öreceksin.",
+   "days": [
+    {
+     "task": "Bugün kendine küçük bir söz ver ve tut.",
+     "thought": "Güven, tutulan sözlerle büyür."
+    },
+    {
+     "task": "2 dakika güç duruşunda dur: dik, omuzlar açık.",
+     "thought": "Beden duruşu, zihne mesaj gönderir."
+    },
+    {
+     "task": "Başardığın 10 şeyi yaz.",
+     "thought": "Kanıtlar, şüpheyi susturur."
+    },
+    {
+     "task": "Bugün göz teması kurarak konuş.",
+     "thought": "Küçük cesaretler, büyük güven getirir."
+    },
+    {
+     "task": "Seni korkutan küçük bir şeyi yap.",
+     "thought": "Konfor alanının dışı, büyümenin olduğu yerdir."
+    },
+    {
+     "task": "Bir konuda yeni bir şey öğren: 15 dakika yeter.",
+     "thought": "Yetkinlik, güveni besler."
+    },
+    {
+     "task": "Haftalık değerlendirme: Hangi sözlerini tuttun?",
+     "thought": "Her tutulan söz bir tuğladır."
+    },
+    {
+     "task": "Bugün bir fikrini ilk sen söyle.",
+     "thought": "Sesini duyurmak bir kastır."
+    },
+    {
+     "task": "Mükemmel olmayan bir şeyi paylaş ya da teslim et.",
+     "thought": "İlerleme, mükemmellikten iyidir."
+    },
+    {
+     "task": "Olumsuz bir düşünceyi yakala ve kanıt iste.",
+     "thought": "Düşünceler gerçek değildir."
+    },
+    {
+     "task": "Bugün bir yabancıya selam ver ya da soru sor.",
+     "thought": "Sosyal cesaret de pratikle gelişir."
+    },
+    {
+     "task": "Hayır demekte zorlandığın bir konuda net ol.",
+     "thought": "Netlik, güvenin sesidir."
+    },
+    {
+     "task": "Bir hedefi küçük adımlara böl ve ilkini at.",
+     "thought": "Büyük dağlar, küçük adımlarla aşılır."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Neyi artık daha kolay yapıyorsun?",
+     "thought": "Kolaylaşan şey, güvenin göstergesidir."
+    },
+    {
+     "task": "Başarısız olduğun bir deneyimden 3 ders yaz.",
+     "thought": "Başarısızlık, deneyenlerin madalyasıdır."
+    },
+    {
+     "task": "Bugün yardım iste.",
+     "thought": "Yardım istemek, güçlü olmanın işaretidir."
+    },
+    {
+     "task": "Seni ilham eden birinin cesaret hikâyesini oku ya da izle.",
+     "thought": "Cesaret bulaşıcıdır."
+    },
+    {
+     "task": "Bir konuda uzman olmak istediğin alanı seç ve plan yap.",
+     "thought": "Gelişim zihniyeti: Henüz yapamıyorum."
+    },
+    {
+     "task": "Bugün sesini yükseltmeden ama net bir şekilde fikrini savun.",
+     "thought": "Sakin güç, en ikna edici olanıdır."
+    },
+    {
+     "task": "Gelecekteki güvenli halini canlandır: nasıl yürüyor, nasıl konuşuyor?",
+     "thought": "Hayal ettiğin kişi olmaya başla."
+    },
+    {
+     "task": "Yolculuğun sonu: 21 günde attığın en cesur adımı yaz ve kutla.",
+     "thought": "Tebrikler! Güven bir duygu değil, bir pratiktir."
+    }
+   ]
+  },
+  {
+   "categoryId": "cekim-yasasi",
+   "title": "21 günde niyetini netleştir",
+   "intro": "Her gün dikkatini istediğin hayata verip ona doğru küçük bir adım atacaksın.",
+   "days": [
+    {
+     "task": "İstediğin tek bir şeyi net bir cümleyle yaz.",
+     "thought": "Netlik, çekimin ilk adımıdır."
+    },
+    {
+     "task": "O şeyi zaten yaşıyormuş gibi 1 dakika hayal et.",
+     "thought": "Duygu, niyete güç verir."
+    },
+    {
+     "task": "Bugün istediğin şeye doğru en küçük adımı at.",
+     "thought": "Niyet yönü gösterir, eylem yolu açar."
+    },
+    {
+     "task": "İstemediğin şeyler yerine istediklerine odaklanan bir liste yaz.",
+     "thought": "Neye odaklanırsan onu görürsün."
+    },
+    {
+     "task": "Bugün karşına çıkan küçük işaretleri ve tesadüfleri not et.",
+     "thought": "Fark ettikçe çoğalır."
+    },
+    {
+     "task": "Hedefinle ilgili bir görseli telefonuna arka plan yap.",
+     "thought": "Görsel hatırlatıcılar, dikkatini yönlendirir."
+    },
+    {
+     "task": "Haftalık değerlendirme: Hangi tesadüfler oldu?",
+     "thought": "Zihin, aradığını bulur."
+    },
+    {
+     "task": "Bugün “nasıl olacak” sorusunu bırak; sadece “ne” üzerine kal.",
+     "thought": "Yolu bilmek zorunda değilsin."
+    },
+    {
+     "task": "İstediğin şeye engel olan bir inancı yaz ve yeniden çerçevele.",
+     "thought": "İnançlar, mıknatısın kutuplarıdır."
+    },
+    {
+     "task": "Bugün hissetmek istediğin duyguyu şimdi hissetmenin bir yolunu bul.",
+     "thought": "His, deneyimin önüne geçebilir."
+    },
+    {
+     "task": "Hayalindeki hayatı yaşayan birinden bir şey öğren.",
+     "thought": "Model almak, yolu kısaltır."
+    },
+    {
+     "task": "Yarının ideal gününü saat saat yaz.",
+     "thought": "Plan, niyetin gövdesidir."
+    },
+    {
+     "task": "Bugün şükran listene “gelecek” bir şeyi ekle.",
+     "thought": "Şimdiden şükretmek, inancı güçlendirir."
+    },
+    {
+     "task": "İkinci hafta değerlendirmesi: Hedefine ne kadar yaklaştın?",
+     "thought": "Küçük adımlar da ilerlemedir."
+    },
+    {
+     "task": "Bugün istediğin şey için bir fırsat yarat: bir mesaj, bir başvuru, bir soru.",
+     "thought": "Kapıyı çalmazsan açılmaz."
+    },
+    {
+     "task": "Hayal panosuna bu hedefle ilgili bir görsel ekle.",
+     "thought": "Panon, niyetinin vitrinidir."
+    },
+    {
+     "task": "Olumsuz bir sonuç düşüncesini fark et ve “daha iyisi” ile değiştir.",
+     "thought": "Zihin, tekrar edileni doğru sanır."
+    },
+    {
+     "task": "Bugün birinin hayalini desteklemesine yardım et.",
+     "thought": "Verdiğin, sana döner."
+    },
+    {
+     "task": "İstediğin şey için bugün bir saat ayır.",
+     "thought": "Zaman, gerçek önceliğin kanıtıdır."
+    },
+    {
+     "task": "Yolculuk boyunca olan güzel gelişmeleri kanıt defterine yaz.",
+     "thought": "Kanıtlar, inancı sağlamlaştırır."
+    },
+    {
+     "task": "Yolculuğun sonu: Niyetini güncelle ve bir sonraki 21 gün için yeni bir adım belirle.",
+     "thought": "Tebrikler! Artık nereye baktığını sen seçiyorsun."
+    }
+   ]
+  }
+ ]
+}
