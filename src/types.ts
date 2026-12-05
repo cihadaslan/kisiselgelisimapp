@@ -1,0 +1,49 @@
+export type Category = {
+  id: string;
+  name: string;
+  emoji: string;
+  color: string;
+  keywords: string[];
+  /** Kullanıcı kategoriyi kapatırsa rastgele seçimde kullanılmaz. */
+  enabled: boolean;
+  /** Uygulamayla gelen (varsayılan) kategori mi? */
+  builtIn: boolean;
+};
+
+type BaseItem = {
+  id: string;
+  categoryId: string;
+  /** Kullanıcının uygulama içinden eklediği içerik mi? */
+  userAdded?: boolean;
+};
+
+export type QuoteItem = BaseItem & { type: 'quote'; text: string; author?: string };
+export type TextItem = BaseItem & { type: 'text'; title: string; body: string };
+export type ImageItem = BaseItem & {
+  type: 'image';
+  text: string;
+  /** Görsel için sabit tohum (aynı tohum = aynı görsel). */
+  imageSeed: string;
+  /** Kendi görsel adresiniz (isteğe bağlı). Verilirse imageSeed yerine kullanılır. */
+  imageUrl?: string;
+};
+export type YouTubeItem = BaseItem & {
+  type: 'youtube';
+  videoId: string;
+  title: string;
+  speaker?: string;
+  /** true ise "kısa video" olarak etiketlenir. */
+  short?: boolean;
+};
+/** İnternetten anahtar kelimeyle keşif kartı (içerik olmasa da her kategori için üretilir). */
+export type DiscoverItem = BaseItem & { type: 'discover'; keyword: string; imageSeed: string };
+
+export type ContentItem = QuoteItem | TextItem | ImageItem | YouTubeItem | DiscoverItem;
+
+export type AppData = {
+  schemaVersion: 1;
+  categories: Category[];
+  userItems: ContentItem[];
+  /** Kullanıcının sildiği varsayılan kategoriler (güncellemede geri gelmesin diye). */
+  deletedBuiltInIds: string[];
+};

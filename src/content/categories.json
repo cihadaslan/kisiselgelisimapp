@@ -1,0 +1,61 @@
+{
+  "$comment": "Varsayılan kategoriler. Yeni kategori eklemek için bu listeye bir nesne ekleyin. id benzersiz olmalı (küçük harf, tire). keywords: görsel arama ve 'İnternette keşfet' bağlantıları için kullanılır.",
+  "categories": [
+    {
+      "id": "rezonans-kanunu",
+      "name": "Rezonans kanunu",
+      "emoji": "🎵",
+      "color": "#7C5CFF",
+      "keywords": ["rezonans kanunu", "titreşim", "pozitif enerji", "iç huzur"]
+    },
+    {
+      "id": "varolus-secimi",
+      "name": "Varoluş seçimi",
+      "emoji": "🧭",
+      "color": "#0EA5A4",
+      "keywords": ["anlam arayışı", "seçim özgürlüğü", "sorumluluk", "Viktor Frankl"]
+    },
+    {
+      "id": "bereket-bilinci",
+      "name": "Bereket bilinci",
+      "emoji": "🌾",
+      "color": "#D97706",
+      "keywords": ["bereket", "şükür", "minnettarlık", "paylaşmak"]
+    },
+    {
+      "id": "bolluk-bilinci",
+      "name": "Bolluk bilinci",
+      "emoji": "🌊",
+      "color": "#2563EB",
+      "keywords": ["bolluk bilinci", "abundance mindset", "yeterlilik", "cömertlik"]
+    },
+    {
+      "id": "oz-deger",
+      "name": "Öz değer",
+      "emoji": "💎",
+      "color": "#DB2777",
+      "keywords": ["öz değer", "kendine değer vermek", "sınır koymak", "self worth"]
+    },
+    {
+      "id": "oz-sevgi",
+      "name": "Öz sevgi",
+      "emoji": "💗",
+      "color": "#E11D48",
+      "keywords": ["öz sevgi", "öz şefkat", "self compassion", "kendini kabul"]
+    },
+    {
+      "id": "oz-guven",
+      "name": "Öz güven",
+      "emoji": "🦁",
+      "color": "#EA580C",
+      "keywords": ["öz güven", "cesaret", "self confidence", "gelişim zihniyeti"]
+    },
+    {
+      "id": "cekim-yasasi",
+      "name": "Çekim yasası",
+      "emoji": "🧲",
+      "color": "#9333EA",
+      "keywords": ["çekim yasası", "niyet", "odak", "görselleştirme"]
+    }
+  ]
+}

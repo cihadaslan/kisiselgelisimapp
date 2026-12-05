@@ -1,0 +1,58 @@
+{
+  "$comment": "Varsayılan içerikler. type: quote (alıntı), text (kısa yazı), image (görsel + olumlama), youtube (video; short: true ise kısa video). categoryId, categories.json içindeki bir id olmalı. YouTube videoları yalnızca resmi kanallardan, YouTube oynatıcısıyla gömülerek gösterilir.",
+  "items": [
+    { "id": "rez-q1", "categoryId": "rezonans-kanunu", "type": "quote", "text": "Hayatının kalitesi, düşüncelerinin kalitesine bağlıdır.", "author": "Marcus Aurelius" },
+    { "id": "rez-t1", "categoryId": "rezonans-kanunu", "type": "text", "title": "Hangi frekanstasın?", "body": "Bir diyapazona vurduğunda, aynı notaya akortlu diğer diyapazon da titremeye başlar. İnsan da biraz böyledir: Sakin bir yüz, odadaki gerginliği yumuşatır; bir gülümseme karşılığını bulur. Bugün kendine şunu sor: Ben çevreme hangi notayı çalıyorum? Ses tonunu, sözlerini ve bakışını bir tık daha yumuşak, bir tık daha umutlu seç. Yaydığın, sana yankı olarak döner." },
+    { "id": "rez-a1", "categoryId": "rezonans-kanunu", "type": "image", "text": "Huzuru dışarıda aramıyorum; onu içimde akort ediyorum.", "imageSeed": "resonance-calm-lake" },
+    { "id": "rez-a2", "categoryId": "rezonans-kanunu", "type": "image", "text": "Bugün yaydığım enerji, yarın karşılaştığım dünyadır.", "imageSeed": "resonance-sunrise" },
+    { "id": "rez-y1", "categoryId": "rezonans-kanunu", "type": "youtube", "videoId": "fLJsdqxnZb0", "title": "The happy secret to better work", "speaker": "Shawn Achor · TED" },
+    { "id": "rez-s1", "categoryId": "rezonans-kanunu", "type": "youtube", "videoId": "xmQVy2w3FyQ", "title": "A simple strategy for happiness", "speaker": "TEDx Talks", "short": true },
+
+    { "id": "var-q1", "categoryId": "varolus-secimi", "type": "quote", "text": "Bir insandan her şey alınabilir, bir şey hariç: insan özgürlüklerinin sonuncusu; içinde bulunduğu koşullar ne olursa olsun kendi tavrını seçmek.", "author": "Viktor E. Frankl" },
+    { "id": "var-q2", "categoryId": "varolus-secimi", "type": "quote", "text": "İnsan, kendini nasıl yapıyorsa odur.", "author": "Jean-Paul Sartre" },
+    { "id": "var-q3", "categoryId": "varolus-secimi", "type": "quote", "text": "İnsanları rahatsız eden şeylerin kendisi değil, o şeyler hakkındaki yargılarıdır.", "author": "Epiktetos" },
+    { "id": "var-t1", "categoryId": "varolus-secimi", "type": "text", "title": "Uyaran ile tepki arasındaki boşluk", "body": "Başına gelenleri her zaman seçemezsin; ama onlara nasıl karşılık vereceğini seçebilirsin. Uyaran ile tepki arasında küçük bir boşluk vardır ve özgürlüğün tam orada yaşar. Bugün bir an dur, derin bir nefes al ve kendine sor: Şu an olmak istediğim insan nasıl davranırdı? Sonra o insan gibi davran. Varoluş, her gün yeniden verilen küçük kararlardan örülür." },
+    { "id": "var-a1", "categoryId": "varolus-secimi", "type": "image", "text": "Hikâyemin kalemi bende. Bugün yeni bir cümle yazıyorum.", "imageSeed": "existence-path-forest" },
+    { "id": "var-y1", "categoryId": "varolus-secimi", "type": "youtube", "videoId": "MtSE4rglxbY", "title": "A kinder, gentler philosophy of success", "speaker": "Alain de Botton · TED" },
+    { "id": "var-y2", "categoryId": "varolus-secimi", "type": "youtube", "videoId": "4q1dgn_C0AU", "title": "The surprising science of happiness", "speaker": "Dan Gilbert · TED" },
+
+    { "id": "ber-q1", "categoryId": "bereket-bilinci", "type": "quote", "text": "Minnettarlık yalnızca erdemlerin en büyüğü değil, diğer bütün erdemlerin anasıdır.", "author": "Cicero" },
+    { "id": "ber-t1", "categoryId": "bereket-bilinci", "type": "text", "title": "Üç küçük şükür", "body": "Bereket bazen büyük kazançlarda değil, fark edilmeyi bekleyen küçük şeylerdedir: Sıcak bir çay, bir dostun mesajı, sabah ışığının pencereden süzülüşü. Bu akşam yatmadan önce bugün için minnettar olduğun üç şeyi yaz. Ne kadar küçük olurlarsa o kadar iyi. Fark ettiğin şey çoğalır; şükrettiğin şey derinleşir." },
+    { "id": "ber-a1", "categoryId": "bereket-bilinci", "type": "image", "text": "Elimdekinin kıymetini bildikçe, hayatım bereketleniyor.", "imageSeed": "gratitude-golden-field" },
+    { "id": "ber-a2", "categoryId": "bereket-bilinci", "type": "image", "text": "Paylaştıkça artan bir kalbim var.", "imageSeed": "gratitude-warm-light" },
+    { "id": "ber-y1", "categoryId": "bereket-bilinci", "type": "youtube", "videoId": "UtBsl3j0YRQ", "title": "Want to be happy? Be grateful", "speaker": "David Steindl-Rast · TED" },
+
+    { "id": "bol-q1", "categoryId": "bolluk-bilinci", "type": "quote", "text": "Bin millik bir yolculuk, tek bir adımla başlar.", "author": "Lao Tzu" },
+    { "id": "bol-t1", "categoryId": "bolluk-bilinci", "type": "text", "title": "Kıtlık değil, yeterlilik", "body": "Kıtlık zihni hep eksik olanı sayar: yeterince zaman yok, yeterince para yok, yeterince iyi değilim. Bolluk bilinci ise şunu hatırlatır: Şu an elimde olanla atabileceğim bir adım mutlaka var. Bugün bir şeyi cömertçe paylaş; bir bilgi, bir iltifat, bir saat zaman. Verdiğinde, aslında zaten sahip olduğunu kendine kanıtlarsın." },
+    { "id": "bol-a1", "categoryId": "bolluk-bilinci", "type": "image", "text": "Hayat bana sürekli yeni fırsatlar sunuyor ve ben onları görmeye açığım.", "imageSeed": "abundance-ocean-wide" },
+    { "id": "bol-a2", "categoryId": "bolluk-bilinci", "type": "image", "text": "Yeterince sahibim, yeterince yapıyorum, yeterliyim.", "imageSeed": "abundance-mountains" },
+    { "id": "bol-y1", "categoryId": "bolluk-bilinci", "type": "youtube", "videoId": "tMQ0D4sfEys", "title": "An abundance mindset isn't about money. It's a choice", "speaker": "TEDx Talks" },
+    { "id": "bol-s1", "categoryId": "bolluk-bilinci", "type": "youtube", "videoId": "dRLW7XlB318", "title": "My philosophy for a happy life", "speaker": "TEDx Talks", "short": true },
+
+    { "id": "ozd-q1", "categoryId": "oz-deger", "type": "quote", "text": "Değerin, başkalarının seni görememesiyle azalmaz.", "author": "" },
+    { "id": "ozd-t1", "categoryId": "oz-deger", "type": "text", "title": "Değerin bir performans değil", "body": "Öz değer, başardıklarınla kazandığın bir ödül değildir; zaten sahip olduğun bir gerçekliktir. Kötü bir günde, bir hata yaptığında ya da biri seni anlamadığında da değerlisin. Bugün bir sınır koy: Sana iyi gelmeyen bir şeye nazikçe ama net bir şekilde 'hayır' de. Her sağlıklı sınır, kendine 'sen önemlisin' demenin bir yoludur." },
+    { "id": "ozd-a1", "categoryId": "oz-deger", "type": "image", "text": "Değerimi kimseye kanıtlamak zorunda değilim.", "imageSeed": "worth-diamond-light" },
+    { "id": "ozd-y1", "categoryId": "oz-deger", "type": "youtube", "videoId": "iCvmsMzlF7o", "title": "The power of vulnerability", "speaker": "Brené Brown · TED" },
+    { "id": "ozd-y2", "categoryId": "oz-deger", "type": "youtube", "videoId": "F2hc2FLOdhI", "title": "How to practice emotional first aid", "speaker": "Guy Winch · TED" },
+
+    { "id": "ozs-q1", "categoryId": "oz-sevgi", "type": "quote", "text": "Kendini sevmek, ömür boyu sürecek bir aşkın başlangıcıdır.", "author": "Oscar Wilde" },
+    { "id": "ozs-t1", "categoryId": "oz-sevgi", "type": "text", "title": "En iyi arkadaşınla konuşur gibi", "body": "Zor bir anda içindeki ses sana ne söylüyor? Çoğumuz kendimize, en sevdiğimiz insana asla söylemeyeceğimiz sözler söyleriz. Bugün bir deneme yap: Kendini eleştirdiğini fark ettiğinde dur ve aynı durumdaki en iyi arkadaşına ne söylerdin, onu kendine söyle. Öz şefkat bir zayıflık değil; yeniden ayağa kalkmanın en sağlam zeminidir." },
+    { "id": "ozs-a1", "categoryId": "oz-sevgi", "type": "image", "text": "Kendime, sevdiğim birine davrandığım şefkatle davranıyorum.", "imageSeed": "selflove-pink-sky" },
+    { "id": "ozs-a2", "categoryId": "oz-sevgi", "type": "image", "text": "Olduğum gibi yeterliyim; büyürken de seviliyorum.", "imageSeed": "selflove-flowers" },
+    { "id": "ozs-y1", "categoryId": "oz-sevgi", "type": "youtube", "videoId": "IvtZBUSplr4", "title": "The space between self-esteem and self-compassion", "speaker": "Kristin Neff · TEDx" },
+    { "id": "ozs-y2", "categoryId": "oz-sevgi", "type": "youtube", "videoId": "l2nxXGDNR3Q", "title": "How self-compassion transforms the world around us", "speaker": "Claudia Cardozo · TEDx" },
+
+    { "id": "ozg-q1", "categoryId": "oz-guven", "type": "quote", "text": "Cesaret korkunun yokluğu değil, korkuya rağmen harekete geçmektir.", "author": "" },
+    { "id": "ozg-t1", "categoryId": "oz-guven", "type": "text", "title": "Güven, tutulan sözlerle büyür", "body": "Öz güven, kendine verdiğin küçük sözleri tuttukça büyür. 'Yarın 10 dakika yürüyeceğim' dedin ve yürüdün mü? İşte beynin buna 'bu kişiye güvenilir' diye not düşer. Bugün kendine gerçekten tutabileceğin küçük bir söz ver ve onu tut. Büyük güven, küçük ve tutarlı adımların toplamıdır." },
+    { "id": "ozg-a1", "categoryId": "oz-guven", "type": "image", "text": "Bilmediğim şeyleri öğrenebilirim. Bu yolda her adım beni güçlendiriyor.", "imageSeed": "confidence-summit" },
+    { "id": "ozg-y1", "categoryId": "oz-guven", "type": "youtube", "videoId": "Ks-_Mh1QhMc", "title": "Your body language may shape who you are", "speaker": "Amy Cuddy · TED" },
+    { "id": "ozg-y2", "categoryId": "oz-guven", "type": "youtube", "videoId": "_X0mgOOSpLU", "title": "The power of believing that you can improve", "speaker": "Carol Dweck · TED" },
+    { "id": "ozg-s1", "categoryId": "oz-guven", "type": "youtube", "videoId": "l_NYrWqUR40", "title": "3 tips to boost your confidence", "speaker": "TED-Ed", "short": true },
+
+    { "id": "cek-q1", "categoryId": "cekim-yasasi", "type": "quote", "text": "Bugün ne isek, dünkü düşüncelerimizden geldik; yarınki hayatımızı bugünkü düşüncelerimiz kuracak.", "author": "Dhammapada" },
+    { "id": "cek-t1", "categoryId": "cekim-yasasi", "type": "text", "title": "Niyet + odak + adım", "body": "Neye odaklanırsan onu daha çok görürsün: Yeni bir araba almayı düşündüğünde yolda hep o modeli fark etmeye başlarsın. Zihnin, önemli bulduğun şeyi aramaya ayarlanır. Bu gücü bilinçli kullan: Bugün istediğin şeyi tek bir net cümleyle yaz, onu yaşadığını birkaç saniye hayal et ve ona doğru atabileceğin en küçük adımı hemen at. Niyet yönü gösterir, eylem yolu açar." },
+    { "id": "cek-a1", "categoryId": "cekim-yasasi", "type": "image", "text": "Dikkatimi istediğim hayata veriyorum ve her gün ona bir adım yaklaşıyorum.", "imageSeed": "attraction-stars" },
+    { "id": "cek-a2", "categoryId": "cekim-yasasi", "type": "image", "text": "Güzel şeyler bana doğru geliyor; ben de onlara doğru yürüyorum.", "imageSeed": "attraction-road-light" },
+    { "id": "cek-y1", "categoryId": "cekim-yasasi", "type": "youtube", "videoId": "Lp7E973zozc", "title": "How to stop screwing yourself over", "speaker": "Mel Robbins · TEDxSF" }
+  ]
+}

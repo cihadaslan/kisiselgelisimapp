@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "İlham",
+    "slug": "kisisel-gelisim-ilham",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cihadaslan.ilham"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#6D28D9",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.cihadaslan.ilham"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
