@@ -18,7 +18,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.cihadaslan.ilham"
+      "package": "com.cihadaslan.ilham",
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"

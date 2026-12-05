@@ -19,6 +19,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Kategori yönetimi: kategori ekleme, düzenleme (isim, emoji, renk, anahtar kelimeler), açma/kapama ve silme.
 - Kategorilere kendi içeriğini ekleme: alıntı, yazı, olumlama görseli ve YouTube bağlantısı.
 - Tüm düzenlemeler telefonda saklanır; “Varsayılanlara dön” ile sıfırlanabilir.
+- **Android uygulaması (APK):** Her sürümde otomatik derlenip GitHub Release'e eklenir; telefondan indirip kurulabilir, hesap gerekmez.
 - Geliştiriciler için: içerik dosyaları (`src/content/*.json`), içerik doğrulama komutu, birim testleri ve GitHub Actions CI.
 
 ### 🇬🇧 English
@@ -35,6 +36,7 @@ First release.
 - Category management: add, edit (name, emoji, colour, keywords), enable/disable and delete categories.
 - Add your own content to a category: quote, text, affirmation image and YouTube link.
 - All edits are stored on the phone and can be reset with “Varsayılanlara dön” (Reset to defaults).
+- **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
 [0.1.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.1.0

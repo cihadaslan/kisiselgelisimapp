@@ -17,30 +17,28 @@ short text, affirmation image or YouTube video from personal-growth categories y
 - **Kategori yönetimi (uygulama içinden):** Sağ üstteki **☰ Kategoriler** ile kategori ekle, düzenle, kapat/aç, sil; anahtar kelimeleri değiştir; kendi alıntını, yazını, görselini ya da YouTube bağlantını ekle.
 - Tüm değişiklikler telefonda saklanır. İnternet gerekir (görseller ve videolar için).
 
-## Telefonda deneme (Expo Go)
+## Android telefona kurulum
 
-Kod yazmana gerek yok; bilgisayarda bir komut çalıştırıp telefonla QR kodu okutman yeterli.
+Bilgisayar ya da hesap gerekmez; her şey telefondan yapılır.
 
-1. **Telefona Expo Go'yu kur:**
-   [iPhone (App Store)](https://apps.apple.com/app/expo-go/id982107779) ·
-   [Android (Google Play)](https://play.google.com/store/apps/details?id=host.exp.exponent)
-2. **Bilgisayara Node.js kur:** [nodejs.org](https://nodejs.org/) → “LTS” sürümünü indir ve kur.
-3. **Projeyi indir:** Bu sayfada yeşil **Code** → **Download ZIP**. ZIP'i aç.
-   (Ya da Git biliyorsan: `git clone https://github.com/cihadaslan/kisiselgelisimapp.git`)
-4. **Terminali aç ve proje klasörüne gir:**
-   - Windows: klasörü aç, adres çubuğuna `cmd` yazıp Enter'a bas.
-   - Mac: Terminal'i aç, `cd ` yazıp klasörü pencereye sürükle, Enter'a bas.
-5. **Şu iki komutu sırayla çalıştır:**
-   ```bash
-   npm install
-   npx expo start
-   ```
-6. Ekranda bir **QR kod** çıkacak.
-   - **iPhone:** Kamera uygulamasıyla QR kodu okut → “Expo Go'da aç”.
-   - **Android:** Expo Go'yu aç → **Scan QR code**.
-7. Telefon ve bilgisayar **aynı Wi-Fi ağında** olmalı. Bağlanamazsa `npx expo start --tunnel` dene.
+1. Telefonundan [Releases sayfasını](https://github.com/cihadaslan/kisiselgelisimapp/releases/latest) aç (GitHub hesabınla giriş yapmış olmalısın).
+2. **Assets** bölümündeki **Ilham-vX.Y.Z.apk** dosyasına dokun ve indir.
+3. İndirme bitince bildirime ya da **Dosyalar → İndirilenler** içindeki APK'ya dokun.
+4. Telefon “Bilinmeyen uygulamalar” uyarısı verirse **Ayarlar**'a dokun, tarayıcın (ör. Chrome) için **Bu kaynaktan izin ver**'i aç, geri dön.
+5. **Yükle**'ye dokun. Google Play Protect uyarı verirse **Yine de yükle**'yi seç (uygulama mağazadan gelmediği için bu uyarı normaldir).
+6. Ana ekrandaki **İlham** simgesiyle uygulamayı aç.
 
-> Not: Expo Go'nun telefondaki sürümü, projenin Expo SDK sürümünü (şu an **SDK 58**) desteklemelidir. Expo Go'yu mağazadan güncel tut.
+Yeni sürüm çıktığında aynı adımlarla yenisini kurman yeterli; eski sürümün üzerine yüklenir, ayarların korunur.
+
+> iPhone için: Apple, mağaza dışından uygulama kurmaya izin vermez. iPhone sürümü için yıllık ücretli bir Apple Geliştirici hesabı ve App Store / TestFlight gerekir.
+
+APK, `main` dalına her gönderimde GitHub Actions tarafından otomatik derlenir ve Release'e eklenir ([.github/workflows/android-apk.yml](.github/workflows/android-apk.yml)).
+
+## Geliştirirken deneme (Expo Go, bilgisayar gerekir)
+
+1. Telefona Expo Go'yu kur: [iPhone](https://apps.apple.com/app/expo-go/id982107779) · [Android](https://play.google.com/store/apps/details?id=host.exp.exponent)
+2. Bilgisayarda [Node.js LTS](https://nodejs.org/) kurulu olsun; proje klasöründe `npm install` ve `npx expo start` çalıştır.
+3. Çıkan QR kodu telefonla okut (aynı Wi-Fi ağında olmalısınız).
 
 ## İçerikleri ve kategorileri düzenleme
 
