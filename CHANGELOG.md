@@ -8,13 +8,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 ### 🇹🇷 Türkçe
 
 **Değişenler**
-- Uygulamaya özel yeni logo: **“Yükselen ışık”**, yani mor zemin üzerinde yukarı yükselen bir şekil ve tepesinde parlayan bir yıldız. Kişisel gelişimi ve ilhamı simgeler.
+- Uygulamaya özel yeni logo: **“Yükselen ışık”**, yani açık mavi zemin üzerinde yukarı yükselen bir şekil ve tepesinde parlayan bir yıldız. Kişisel gelişimi ve ilhamı simgeler.
 - Android uyarlanabilir simge ve tek renkli (temalı) simge de yeni logoyla güncellendi.
 
 ### 🇬🇧 English
 
 **Changed**
-- New app-specific logo: **“Rising light”**, an upward shape with a glowing star on top on a purple background, symbolising personal growth and inspiration.
+- New app-specific logo: **“Rising light”**, an upward shape with a glowing star on top on a light blue background, symbolising personal growth and inspiration.
 - Android adaptive icon and monochrome (themed) icon updated with the new logo.
 
 ## [0.1.0] - 2026-12-05
