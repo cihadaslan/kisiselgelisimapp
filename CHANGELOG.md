@@ -3,6 +3,22 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-06
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Karın nefesi (sesli, gözler kapalı):** Nefes molasında yeni seans. Ekrana bakmadan, sadece sesle takip edilir: derin, aşağıya doğru dolan bir alış sesi, tepede tutmadan kısa yumuşak bir geçiş, ardından uzun ve yavaşça sönen, süzülerek bırakılan bir veriş sesi. Varsayılan ritim 4 sn alış · 1 sn geçiş · 6 sn veriş (dakikada yaklaşık 5,5 nefes).
+- Alış (3–6 sn) ve veriş (4–8 sn) süreleri ayarlanabilir; süre 10, 20 ya da 30 dakika (varsayılan 30). Ayarlar hatırlanır.
+- Başta ve sonda yumuşak bir çan. Seans sırasında ekran kararır; ekran kapansa ya da telefon kilitlense de ses devam eder.
+
+### 🇬🇧 English
+
+**Added**
+- **Belly breathing (audio, eyes closed):** a new breathing session followed by sound only: a deep inhale sound that fills downwards, a short soft turn at the top without holding, then a long, slowly fading exhale. Default rhythm 4 s in · 1 s turn · 6 s out (about 5.5 breaths per minute).
+- Adjustable inhale (3–6 s) and exhale (4–8 s); duration 10, 20 or 30 minutes (default 30). Settings are remembered.
+- A soft bell at the start and the end. The screen dims during the session; audio keeps playing with the screen off or the phone locked.
+
 ## [0.6.0] - 2026-12-05
 
 ### 🇹🇷 Türkçe
@@ -165,6 +181,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.7.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.7.0
 [0.6.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.6.0
 [0.5.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.1
 [0.5.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.0

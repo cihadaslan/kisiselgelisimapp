@@ -3,10 +3,17 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { BellyBreath } from './BellyBreath';
 
 type Pattern = { key: string; name: string; desc: string; phases: { label: string; sec: number; scale: number }[] };
 
 const PATTERNS: Pattern[] = [
+  {
+    key: 'karin',
+    name: '🎧 Karın nefesi',
+    desc: '',
+    phases: [{ label: '', sec: 1, scale: 1 }],
+  },
   {
     key: 'kutu',
     name: 'Kutu nefesi',
@@ -49,7 +56,8 @@ const CLOSINGS = [
 
 export function BreathScreen({ onClose, onBack }: { onClose: () => void; onBack: () => void }) {
   const insets = useSafeAreaInsets();
-  const [pattern, setPattern] = useState(PATTERNS[0]);
+  const [pattern, setPattern] = useState(PATTERNS[1]);
+  const [bellyRunning, setBellyRunning] = useState(false);
   const [minutes, setMinutes] = useState(1);
   const [running, setRunning] = useState(false);
   const [phase, setPhase] = useState(0);
@@ -103,6 +111,34 @@ export function BreathScreen({ onClose, onBack }: { onClose: () => void; onBack:
   };
 
   const p = pattern.phases[phase];
+  const chips = (
+    <View style={styles.wrap}>
+      {PATTERNS.map((x) => (
+        <Pressable key={x.key} onPress={() => setPattern(x)} style={[styles.chip, pattern.key === x.key && styles.chipOn]}>
+          <Text style={[styles.chipText, pattern.key === x.key && styles.chipTextOn]}>{x.name}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+
+  if (pattern.key === 'karin') {
+    return (
+      <LinearGradient colors={['#0EA5E9', '#0C4A6E']} style={{ flex: 1 }}>
+        {bellyRunning ? null : (
+          <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+            <Pressable onPress={onBack} style={styles.hb}><Text style={styles.hbt}>‹ Menü</Text></Pressable>
+            <Text style={styles.title}>Nefes molası</Text>
+            <Pressable onPress={onClose} style={styles.hb}><Text style={styles.hbt}>Bitti</Text></Pressable>
+          </View>
+        )}
+        <View style={{ flex: 1, paddingHorizontal: bellyRunning ? 0 : 20, paddingBottom: bellyRunning ? 0 : insets.bottom + 20, gap: 12 }}>
+          {bellyRunning ? null : chips}
+          <BellyBreath onRunningChange={setBellyRunning} />
+        </View>
+      </LinearGradient>
+    );
+  }
+
   return (
     <LinearGradient colors={['#0EA5E9', '#0C4A6E']} style={{ flex: 1 }}>
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
@@ -121,13 +157,7 @@ export function BreathScreen({ onClose, onBack }: { onClose: () => void; onBack:
 
       {!running ? (
         <View style={[styles.controls, { paddingBottom: insets.bottom + 20 }]}>
-          <View style={styles.wrap}>
-            {PATTERNS.map((x) => (
-              <Pressable key={x.key} onPress={() => setPattern(x)} style={[styles.chip, pattern.key === x.key && styles.chipOn]}>
-                <Text style={[styles.chipText, pattern.key === x.key && styles.chipTextOn]}>{x.name}</Text>
-              </Pressable>
-            ))}
-          </View>
+          {chips}
           <Text style={styles.desc}>{pattern.desc}</Text>
           <View style={styles.wrap}>
             {DURATIONS.map((m) => (
