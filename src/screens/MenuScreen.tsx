@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { Pressable, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
 import { todayIntention } from '../lib/journal';
@@ -6,7 +7,7 @@ import type { AppData } from '../types';
 
 export type SheetName =
   | 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup'
-  | 'breath' | 'frequency' | 'dreams' | 'journeys';
+  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys';
 
 export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: SheetName) => void; onClose: () => void }) {
   const intention = todayIntention(data);
@@ -14,7 +15,8 @@ export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: Sheet
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
     { key: 'journeys', icon: '🗺️', title: '21 günlük yolculuklar', sub: `${Object.keys(data.journeys).length} aktif yolculuk` },
     { key: 'frequency', icon: '🎚️', title: 'Frekans kontrolü', sub: 'Şu an nasıl hissediyorsun? Bir basamak yüksel' },
-    { key: 'breath', icon: '🌬️', title: 'Nefes molası', sub: '1, 3 ya da 5 dakikalık sakinleşme' },
+    { key: 'belly', icon: '🎧', title: 'Karın nefesi', sub: 'Gözler kapalı, sesle 30 dakikalık nefes meditasyonu' },
+    { key: 'breath', icon: '🌬️', title: 'Nefes molası', sub: 'Kutu, 4-7-8 ve sakin nefes' },
     { key: 'dreams', icon: '🌠', title: 'Hayal panosu', sub: `${data.dreams.length} hayal` },
     { key: 'evidence', icon: '📔', title: 'Kanıt defteri', sub: `${data.evidence.length} güzel an biriktirdin` },
     { key: 'favorites', icon: '♥', title: 'Favorilerim', sub: `${data.favorites.length} içerik` },
@@ -42,7 +44,7 @@ export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: Sheet
         </Pressable>
       ))}
       <Text style={[ui.hint, { textAlign: 'center', marginTop: 16, fontSize: 12 }]}>
-        {`${baseItems(data).length} hazır içerik · `}
+        {`İlham v${Constants.expoConfig?.version ?? '?'} · ${baseItems(data).length} hazır içerik · `}
         {data.remote
           ? `içerikler güncellendi: ${new Date(data.remote.fetchedAt).toLocaleDateString('tr-TR')}`
           : 'içerik tablosuna henüz bağlanılmadı'}

@@ -100,6 +100,8 @@ export default function App() {
         return <BackupScreen data={data} replace={(d) => update(() => d)} onClose={close} onBack={back} />;
       case 'breath':
         return <BreathScreen onClose={close} onBack={back} />;
+      case 'belly':
+        return <BreathScreen onClose={close} onBack={back} initial="karin" />;
       case 'frequency':
         return (
           <FrequencyScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} onBreath={() => setSheet('breath')} />
@@ -115,7 +117,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={sheet && sheet !== 'breath' ? 'dark' : 'light'} />
+      <StatusBar style={sheet && sheet !== 'breath' && sheet !== 'belly' ? 'dark' : 'light'} />
       {data ? (
         <>
           <HomeScreen
