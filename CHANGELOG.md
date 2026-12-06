@@ -3,6 +3,20 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-06
+
+### 🇹🇷 Türkçe
+
+**Değişenler**
+- **Karın nefesi** artık Menü'de ayrı bir satır (🎧). Tek dokunuşla açılır; Nefes molası içinde de seçilebilir.
+- Menü'nün en altında uygulamanın sürüm numarası görünür.
+
+### 🇬🇧 English
+
+**Changed**
+- **Belly breathing** now has its own Menu entry (🎧), one tap away; it can still be chosen inside Breathing break.
+- The app version is shown at the bottom of the Menu.
+
 ## [0.7.0] - 2026-12-06
 
 ### 🇹🇷 Türkçe
@@ -181,6 +195,7 @@ First release.
 - **Android app (APK):** Built automatically for every release and attached to the GitHub Release; download and install it from the phone, no account needed.
 - For developers: content files (`src/content/*.json`), a content validation command, unit tests and GitHub Actions CI.
 
+[0.7.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.7.1
 [0.7.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.7.0
 [0.6.0]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.6.0
 [0.5.1]: https://github.com/cihadaslan/kisiselgelisimapp/releases/tag/v0.5.1

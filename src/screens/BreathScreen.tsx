@@ -54,9 +54,9 @@ const CLOSINGS = [
   'Huzur, bir nefes uzağımda.',
 ];
 
-export function BreathScreen({ onClose, onBack }: { onClose: () => void; onBack: () => void }) {
+export function BreathScreen({ onClose, onBack, initial }: { onClose: () => void; onBack: () => void; initial?: string }) {
   const insets = useSafeAreaInsets();
-  const [pattern, setPattern] = useState(PATTERNS[1]);
+  const [pattern, setPattern] = useState(() => PATTERNS.find((x) => x.key === initial) ?? PATTERNS[1]);
   const [bellyRunning, setBellyRunning] = useState(false);
   const [minutes, setMinutes] = useState(1);
   const [running, setRunning] = useState(false);
