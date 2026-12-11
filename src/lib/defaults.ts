@@ -1,6 +1,6 @@
 import categoriesJson from '../content/categories.json';
 import itemsJson from '../content/items.json';
-import type { AppData, Category, ContentItem, ReminderSettings } from '../types';
+import type { AppData, AppSettings, Category, ContentItem, ReminderSettings } from '../types';
 
 type RawCategory = Omit<Category, 'enabled' | 'builtIn'>;
 
@@ -23,7 +23,14 @@ export function defaultAppData(): AppData {
     moods: [],
     dreams: [],
     journeys: {},
+    activity: {},
+    gratitude: [],
+    settings: defaultSettings(),
   };
+}
+
+export function defaultSettings(): AppSettings {
+  return { routineReminders: true, morningTime: '08:00', eveningTime: '21:30', weeklySummary: true };
 }
 
 export function defaultReminders(): ReminderSettings {

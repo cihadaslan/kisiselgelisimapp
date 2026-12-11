@@ -1,4 +1,4 @@
-import type { Category, ContentItem, ReminderSettings } from '../types';
+import type { AppSettings, Category, ContentItem, ReminderSettings } from '../types';
 
 /** "HH:MM" → gün içindeki dakika. Geçersizse null. */
 export function parseTime(t: string): number | null {
@@ -90,4 +90,39 @@ export function notificationText(item: ContentItem, category?: Category): { titl
     default:
       return { title, body: 'Bugün için sana bir ilham var. Açmak için dokun.' };
   }
+}
+
+export type RoutineNotification = { date: Date; title: string; body: string; open: 'sabah' | 'aksam' | 'ozet' };
+
+const MORNING_LINES = [
+  'Güne 2 dakikalık bir niyetle başla.',
+  'Bir nefes, bir niyet, bir olumlama. Hazır mısın?',
+  'Bugünün yönünü sen seç. Sabah rutinin seni bekliyor.',
+];
+const EVENING_LINES = [
+  'Bugün olan güzel şeyleri yazma zamanı.',
+  'Günü şükranla kapat. 2 dakikanı ayır.',
+  'Bugün neyi başardın? Kanıt defterine ekle.',
+];
+
+/** Sabah/akşam rutini ve pazar akşamı haftalık özet bildirimleri. */
+export function routineNotifications(s: AppSettings, now: Date, days = 14): RoutineNotification[] {
+  const out: RoutineNotification[] = [];
+  const at = (d: number, minutes: number) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, Math.floor(minutes / 60), minutes % 60, 0, 0);
+  const morning = parseTime(s.morningTime);
+  const evening = parseTime(s.eveningTime);
+  for (let d = 0; d <= days; d++) {
+    if (s.routineReminders && morning !== null) {
+      out.push({ date: at(d, morning), title: '☀️ Sabah rutini', body: MORNING_LINES[d % MORNING_LINES.length], open: 'sabah' });
+    }
+    if (s.routineReminders && evening !== null) {
+      out.push({ date: at(d, evening), title: '🌙 Akşam rutini', body: EVENING_LINES[d % EVENING_LINES.length], open: 'aksam' });
+    }
+    const date = at(d, 19 * 60);
+    if (s.weeklySummary && date.getDay() === 0) {
+      out.push({ date, title: '📊 Haftalık özetin hazır', body: 'Bu hafta kendin için neler yaptığına bir bak.', open: 'ozet' });
+    }
+  }
+  return out.filter((n) => n.date.getTime() > now.getTime() + 30_000).sort((a, b) => a.date.getTime() - b.date.getTime());
 }

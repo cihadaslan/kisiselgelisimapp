@@ -2,10 +2,10 @@ import type { AppData, Category, ContentItem, Dream } from '../types';
 import { mergeWithDefaults } from './data';
 import { defaultAppData } from './defaults';
 
-/** Yerel tarihe göre "YYYY-MM-DD". */
-export function dayKey(d: Date = new Date()): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+import { logActivity } from './activity';
+import { dayKey } from './dates';
+
+export { dayKey };
 
 const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 /** "2026-12-05" → "5 Aralık 2026" */
@@ -29,7 +29,8 @@ export function setIntention(data: AppData, text: string, now = new Date()): App
   const t = text.trim();
   if (!t) return { ...data, intentions: rest };
   const prev = data.intentions.find((i) => i.date === date);
-  return { ...data, intentions: [{ date, text: t, done: prev?.done ?? false }, ...rest].sort((a, b) => b.date.localeCompare(a.date)) };
+  const next = { ...data, intentions: [{ date, text: t, done: prev?.done ?? false }, ...rest].sort((a, b) => b.date.localeCompare(a.date)) };
+  return prev ? next : logActivity(next, 'niyet', now);
 }
 
 export function toggleIntentionDone(data: AppData, date: string): AppData {
@@ -39,7 +40,7 @@ export function toggleIntentionDone(data: AppData, date: string): AppData {
 export function addEvidence(data: AppData, text: string, now = new Date()): AppData {
   const t = text.trim();
   if (!t) return data;
-  return { ...data, evidence: [{ id: `ev-${now.getTime().toString(36)}`, at: now.toISOString(), text: t }, ...data.evidence] };
+  return logActivity({ ...data, evidence: [{ id: `ev-${now.getTime().toString(36)}`, at: now.toISOString(), text: t }, ...data.evidence] }, 'kanit', now);
 }
 
 export function removeEvidence(data: AppData, id: string): AppData {

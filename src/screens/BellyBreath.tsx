@@ -13,7 +13,7 @@ type Settings = { inhale: number; exhale: number; minutes: number };
 const DEFAULTS: Settings = { inhale: 4, exhale: 6, minutes: 30 };
 
 /** Karın nefesi: gözler kapalı, sadece sesle takip edilen nefes meditasyonu. */
-export function BellyBreath({ onRunningChange }: { onRunningChange: (running: boolean) => void }) {
+export function BellyBreath({ onRunningChange, onComplete }: { onRunningChange: (running: boolean) => void; onComplete?: () => void }) {
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -60,6 +60,7 @@ export function BellyBreath({ onRunningChange }: { onRunningChange: (running: bo
     if (completed) ringBell();
     setRunning(false);
     setDone(completed);
+    if (completed) onComplete?.();
     onRunningChange(false);
   };
   const finishRef = useRef(finish);

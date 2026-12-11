@@ -19,6 +19,12 @@ import { IntentionScreen } from './src/screens/IntentionScreen';
 import { JourneysScreen } from './src/screens/JourneysScreen';
 import { MenuScreen, type SheetName } from './src/screens/MenuScreen';
 import { RemindersScreen } from './src/screens/RemindersScreen';
+import { RoutineScreen } from './src/screens/RoutineScreen';
+import { StatsScreen } from './src/screens/StatsScreen';
+import { UpdateScreen } from './src/screens/UpdateScreen';
+import { logActivity } from './src/lib/activity';
+import { CHECK_EVERY_MS, type UpdateInfo } from './src/lib/updateCheck';
+import { checkForUpdate } from './src/lib/updater';
 
 export default function App() {
   const { data, update, reset } = useAppData();
@@ -27,13 +33,31 @@ export default function App() {
   const dataRef = useRef(data);
   dataRef.current = data;
 
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  const lastUpdateCheck = useRef(0);
+
   const openItem = (itemId: string) => {
     setSheet(null);
     setOpenRequest({ itemId, at: Date.now() });
   };
 
-  // Bildirime dokunulunca o içeriği göster.
-  useEffect(() => onNotificationTap(openItem), []);
+  // Bildirime dokunulunca o içeriği ya da bölümü (rutin, haftalık özet) göster.
+  useEffect(
+    () =>
+      onNotificationTap(({ itemId, open }) => {
+        if (open === 'sabah' || open === 'aksam' || open === 'ozet') setSheet(open);
+        else if (itemId) openItem(itemId);
+      }),
+    [],
+  );
+
+  // GitHub'da yeni sürüm var mı? (açılışta ve öne gelince, en fazla 6 saatte bir)
+  const checkUpdate = () => {
+    if (Date.now() - lastUpdateCheck.current < CHECK_EVERY_MS) return;
+    lastUpdateCheck.current = Date.now();
+    checkForUpdate().then((i) => i && setUpdateInfo(i));
+  };
+  const visibleUpdate = updateInfo && data?.settings.skippedVersion !== updateInfo.version ? updateInfo : null;
 
   // Ayarlar ya da içerikler değişince hatırlatıcıları yeniden planla (kısa gecikmeyle).
   const planKey = data
@@ -65,7 +89,10 @@ export default function App() {
   };
   const loaded = data !== null;
   useEffect(() => {
-    if (loaded) syncRemote();
+    if (loaded) {
+      syncRemote();
+      checkUpdate();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
 
@@ -75,6 +102,7 @@ export default function App() {
       if (s !== 'active' || !dataRef.current) return;
       rescheduleReminders(dataRef.current).catch(() => undefined);
       syncRemote();
+      checkUpdate();
     });
     return () => sub.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,6 +110,7 @@ export default function App() {
 
   const close = () => setSheet(null);
   const back = () => setSheet('menu');
+  const logBreath = () => update((d) => logActivity(d, 'nefes'));
 
   const renderSheet = () => {
     if (!data) return null;
@@ -99,9 +128,16 @@ export default function App() {
       case 'backup':
         return <BackupScreen data={data} replace={(d) => update(() => d)} onClose={close} onBack={back} />;
       case 'breath':
-        return <BreathScreen onClose={close} onBack={back} />;
+        return <BreathScreen onClose={close} onBack={back} onComplete={logBreath} />;
       case 'belly':
-        return <BreathScreen onClose={close} onBack={back} initial="karin" />;
+        return <BreathScreen onClose={close} onBack={back} initial="karin" onComplete={logBreath} />;
+      case 'sabah':
+      case 'aksam':
+        return <RoutineScreen key={sheet} kind={sheet} data={data} update={update} onClose={close} onBack={back} />;
+      case 'ozet':
+        return <StatsScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'guncelleme':
+        return <UpdateScreen info={updateInfo} setInfo={setUpdateInfo} onClose={close} onBack={back} />;
       case 'frequency':
         return (
           <FrequencyScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} onBreath={() => setSheet('breath')} />
@@ -111,7 +147,7 @@ export default function App() {
       case 'dreams':
         return <DreamsScreen data={data} update={update} onClose={close} onBack={back} />;
       default:
-        return <MenuScreen data={data} go={setSheet} onClose={close} />;
+        return <MenuScreen data={data} go={setSheet} onClose={close} hasUpdate={!!updateInfo} />;
     }
   };
 
@@ -126,6 +162,14 @@ export default function App() {
             onOpenIntention={() => setSheet('intention')}
             onToggleFavorite={(id) => update((d) => toggleFavorite(d, id))}
             openRequest={openRequest}
+            onOpenRoutine={(k) => setSheet(k)}
+            onOpenStats={() => setSheet('ozet')}
+            update={visibleUpdate}
+            onOpenUpdate={() => setSheet('guncelleme')}
+            onDismissUpdate={() =>
+              updateInfo && update((d) => ({ ...d, settings: { ...d.settings, skippedVersion: updateInfo.version } }))
+            }
+            onInspired={() => update((d) => logActivity(d, 'ilham'))}
           />
           <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(sheet === 'menu' ? null : 'menu')}>
             <SafeAreaProvider>{renderSheet()}</SafeAreaProvider>
