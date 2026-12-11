@@ -25,6 +25,7 @@ export function defaultAppData(): AppData {
     journeys: {},
     activity: {},
     gratitude: [],
+    series: {},
     settings: defaultSettings(),
   };
 }

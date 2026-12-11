@@ -76,8 +76,29 @@ export function parseCategories(csv: string): RemoteCategory[] {
   return out;
 }
 
+/** Tekrar ayıklama anahtarı: büyük/küçük harf, noktalama ve boşluk farkı gözetmez. */
+export function dedupeKey(item: ContentItem): string {
+  const norm = (t: string) =>
+    t
+      .toLocaleLowerCase('tr')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  switch (item.type) {
+    case 'youtube':
+      return `v:${item.videoId}`;
+    case 'text':
+      return `t:${norm(item.title)}|${norm(item.body).slice(0, 80)}`;
+    case 'quote':
+    case 'image':
+      return `m:${norm(item.text)}`;
+    default:
+      return `x:${item.id}`;
+  }
+}
+
 export function parseItems(csv: string): ContentItem[] {
   const seen = new Set<string>();
+  const seenContent = new Set<string>();
   const out: ContentItem[] = [];
   for (const r of toRecords(csv)) {
     const id = r.id;
@@ -111,6 +132,10 @@ export function parseItems(csv: string): ContentItem[] {
       }
     }
     if (item) {
+      // Aynı içerik (ör. otomatik eklenen bir tekrar) ikinci kez gösterilmez.
+      const key = dedupeKey(item);
+      if (seenContent.has(key)) continue;
+      seenContent.add(key);
       seen.add(id);
       out.push(item);
     }
@@ -162,4 +187,15 @@ export async function fetchRemote(now = new Date()): Promise<RemoteContent | nul
   } catch {
     return null;
   }
+}
+
+/** Çevrimdışı kullanım için olumlama görsellerinin adreslerini verir (en fazla `max`). */
+export function imageUrlsToCache(items: ContentItem[], max = 60): string[] {
+  const urls: string[] = [];
+  for (const i of items) {
+    if (i.type !== 'image') continue;
+    urls.push(i.imageUrl || `https://picsum.photos/seed/${encodeURIComponent(i.imageSeed)}/900/1200`);
+    if (urls.length >= max) break;
+  }
+  return urls;
 }

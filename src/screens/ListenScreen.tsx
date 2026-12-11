@@ -84,7 +84,7 @@ export function ListenScreen({ data, onClose, onBack, onComplete }: Props) {
   return (
     <Sheet title="Sesli dinle" onClose={onClose} onBack={onBack}>
       {done ? (
-        <View style={[ui.card, { backgroundColor: '#ECFDF5' }]}>
+        <View style={[ui.card, ui.successCard]}>
           <Text style={ui.title}>✓ Seans tamamlandı</Text>
           <Text style={ui.hint}>Kendine ayırdığın bu zaman için teşekkürler.</Text>
         </View>
