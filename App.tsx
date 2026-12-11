@@ -23,6 +23,13 @@ import { RoutineScreen } from './src/screens/RoutineScreen';
 import { StatsScreen } from './src/screens/StatsScreen';
 import { UpdateScreen } from './src/screens/UpdateScreen';
 import { logActivity } from './src/lib/activity';
+import { pickRandom } from './src/lib/random';
+import { baseItems } from './src/lib/remote';
+import { speak } from './src/lib/speech';
+import { ListenScreen } from './src/screens/ListenScreen';
+import { MoodScreen } from './src/screens/MoodScreen';
+import { OnboardingScreen } from './src/screens/OnboardingScreen';
+import { SleepScreen } from './src/screens/SleepScreen';
 import { CHECK_EVERY_MS, type UpdateInfo } from './src/lib/updateCheck';
 import { checkForUpdate } from './src/lib/updater';
 
@@ -111,6 +118,13 @@ export default function App() {
   const close = () => setSheet(null);
   const back = () => setSheet('menu');
   const logBreath = () => update((d) => logActivity(d, 'nefes'));
+  const logMood = (level: number) =>
+    update((d) => logActivity({ ...d, moods: [{ at: new Date().toISOString(), level }, ...d.moods].slice(0, 400) }, 'frekans'));
+  const suggestFrom = (categoryId: string) => {
+    if (!data) return;
+    const p = pickRandom({ categories: data.categories, builtInItems: baseItems(data), userItems: data.userItems, focusId: categoryId });
+    if (p) openItem(p.item.id);
+  };
 
   const renderSheet = () => {
     if (!data) return null;
@@ -133,7 +147,17 @@ export default function App() {
         return <BreathScreen onClose={close} onBack={back} initial="karin" onComplete={logBreath} />;
       case 'sabah':
       case 'aksam':
-        return <RoutineScreen key={sheet} kind={sheet} data={data} update={update} onClose={close} onBack={back} />;
+        return <RoutineScreen key={sheet} kind={sheet} data={data} update={update} onClose={close} onBack={back} speak={(t) => speak(t)} />;
+      case 'dinle':
+        return <ListenScreen data={data} onClose={close} onBack={back} onComplete={() => update((d) => logActivity(d, 'dinle'))} />;
+      case 'uyku':
+        return <SleepScreen onClose={close} onComplete={() => update((d) => logActivity(d, 'uyku'))} />;
+      case 'ruhhali':
+        return (
+          <MoodScreen data={data} onPick={logMood} onClose={close} onBack={back} onFrequency={() => setSheet('frequency')} onSuggest={suggestFrom} />
+        );
+      case 'tercihler':
+        return <OnboardingScreen data={data} update={update} onDone={back} />;
       case 'ozet':
         return <StatsScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'guncelleme':
@@ -153,7 +177,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={sheet && sheet !== 'breath' && sheet !== 'belly' ? 'dark' : 'light'} />
+      <StatusBar style={sheet && !['breath', 'belly', 'uyku', 'tercihler'].includes(sheet) ? 'dark' : 'light'} />
       {data ? (
         <>
           <HomeScreen
@@ -170,7 +194,14 @@ export default function App() {
               updateInfo && update((d) => ({ ...d, settings: { ...d.settings, skippedVersion: updateInfo.version } }))
             }
             onInspired={() => update((d) => logActivity(d, 'ilham'))}
+            onMood={logMood}
+            onSpoken={() => undefined}
           />
+          <Modal visible={!data.profile && sheet === null} animationType="fade" onRequestClose={() => undefined}>
+            <SafeAreaProvider>
+              <OnboardingScreen data={data} update={update} onDone={() => undefined} />
+            </SafeAreaProvider>
+          </Modal>
           <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(sheet === 'menu' ? null : 'menu')}>
             <SafeAreaProvider>{renderSheet()}</SafeAreaProvider>
           </Modal>
