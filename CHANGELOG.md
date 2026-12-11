@@ -3,6 +3,28 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2026-12-11
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Sesli içerik:** Ana ekrandaki söz, yazı ve olumlamalar 🔊 Dinle ile telefonun Türkçe sesiyle okunur.
+- **Sesli dinle bölümü:** 5, 10 ya da 20 olumlamalık sesli seans (aralarda tekrar etmen için sessizlik) ve 4 kısa meditasyon: Şimdiye dön, Öz değer, Bolluk ve şükran, Kaygıyı yumuşat. Sabah rutinindeki olumlama da sesli dinlenebilir.
+- **Kişiye özel akış:** İlk açılışta 3 soru (odak alanların, sevdiğin içerik türleri, rutin zamanın). Ana sayfa seçtiğin kategorileri ve türleri daha sık getirir. Menü › Tercihlerim'den değiştirilebilir.
+- **Ruh hali takibi:** Ana ekranda günde bir kez “Bugün nasılsın?” emojileri. Seçince ruh haline iyi gelecek bir içerik açılır ve o gün o yönde içerikler biraz daha sık gelir. Menü › Ruh hali'nde 7 ve 30 günlük grafik ve yorum.
+- **Uyku modu:** Simsiyah ekran, 4 sn al · 8 sn ver yavaş nefes sesi, başta isteğe bağlı sesli gevşeme rehberi, son 3 dakikada yavaşça kısılan ses ve 10–45 dakika sonra otomatik kapanma. Ekran kapalıyken de çalışır.
+- Haftalık özete sesli seans ve uyku modu sayıları eklendi.
+
+### 🇬🇧 English
+
+**Added**
+- **Audio content:** quotes, texts and affirmations on the home screen can be read aloud with 🔊 Listen using the phone's Turkish voice.
+- **Listen section:** audio sessions of 5, 10 or 20 affirmations (with silence to repeat them) and 4 short meditations. The morning routine's affirmation can be listened to as well.
+- **Personal feed:** 3 questions on first launch (focus areas, favourite content types, routine time). The home feed shows your chosen categories and types more often. Editable in Menu › My preferences.
+- **Mood tracking:** “How are you today?” emojis on the home screen once a day. Picking one opens content that helps and tilts that day's feed. Menu › Mood shows a 7- and 30-day chart with a short insight.
+- **Sleep mode:** pitch-black screen, slow breathing sound (4 s in · 8 s out), optional spoken relaxation guide, volume fading over the last 3 minutes and auto stop after 10–45 minutes. Works with the screen off.
+- Weekly summary now counts audio sessions and sleep mode.
+
 ## [0.8.0] - 2026-12-11
 
 ### 🇹🇷 Türkçe

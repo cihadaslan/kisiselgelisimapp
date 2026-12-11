@@ -32,6 +32,7 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
         : backfillActivity(saved.evidence ?? [], saved.intentions ?? [], saved.moods ?? []),
     gratitude: Array.isArray(saved.gratitude) ? saved.gratitude : [],
     settings: { ...defaults.settings, ...(saved.settings ?? {}) },
+    ...(saved.profile && Array.isArray(saved.profile.focus) ? { profile: saved.profile } : {}),
   };
 }
 

@@ -68,9 +68,22 @@ export type AppData = {
   gratitude: Gratitude[];
   /** Sabah/akşam rutini, haftalık özet ve güncelleme ayarları. */
   settings: AppSettings;
+  /** İlk açılıştaki sorulara göre kişisel tercihler. Yoksa sorular gösterilir. */
+  profile?: Profile;
 };
 
-export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam';
+export type ContentPref = 'yazi' | 'gorsel' | 'video';
+export type Profile = {
+  /** Öne çıkarılacak kategoriler. */
+  focus: string[];
+  /** Tercih edilen içerik türleri (boşsa hepsi eşit). */
+  types: ContentPref[];
+  /** Kullanıcı soruları atladıysa true. */
+  skipped?: boolean;
+  at: string;
+};
+
+export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam' | 'dinle' | 'uyku';
 export type DayActivity = Partial<Record<ActivityKind, number>>;
 
 export type Gratitude = { date: string; items: string[] };
@@ -78,6 +91,8 @@ export type Gratitude = { date: string; items: string[] };
 export type AppSettings = {
   /** Sabah ve akşam rutini hatırlatıcıları. */
   routineReminders: boolean;
+  /** Hangi rutinler hatırlatılsın (varsayılan ikisi). */
+  routineWhich?: 'sabah' | 'aksam' | 'ikisi';
   morningTime: string;
   eveningTime: string;
   /** Pazar akşamı haftalık özet bildirimi. */

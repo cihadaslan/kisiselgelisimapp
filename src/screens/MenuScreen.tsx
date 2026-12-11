@@ -9,7 +9,7 @@ import type { AppData } from '../types';
 
 export type SheetName =
   | 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup'
-  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys' | 'sabah' | 'aksam' | 'ozet' | 'guncelleme';
+  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys' | 'sabah' | 'aksam' | 'ozet' | 'guncelleme' | 'dinle' | 'uyku' | 'ruhhali' | 'tercihler';
 
 export function MenuScreen({
   data,
@@ -27,6 +27,9 @@ export function MenuScreen({
   const items: { key: SheetName; icon: string; title: string; sub: string }[] = [
     { key: 'sabah', icon: '☀️', title: 'Sabah rutini', sub: `Nefes, niyet, olumlama · 2 dk${routineDone(data, 'sabah') ? ' · bugün ✓' : ''}` },
     { key: 'aksam', icon: '🌙', title: 'Akşam rutini', sub: `Kanıt defteri ve şükran · 2 dk${routineDone(data, 'aksam') ? ' · bugün ✓' : ''}` },
+    { key: 'dinle', icon: '🔊', title: 'Sesli dinle', sub: 'Sesli olumlamalar ve kısa meditasyonlar' },
+    { key: 'ruhhali', icon: '😊', title: 'Ruh hali', sub: 'Günde bir emoji, zaman içinde grafiğin' },
+    { key: 'uyku', icon: '😴', title: 'Uyku modu', sub: 'Karanlık ekran, yavaş nefes, kendiliğinden kapanır' },
     { key: 'ozet', icon: '🔥', title: 'Seri ve haftalık özet', sub: `${streak} günlük seri` },
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
     { key: 'journeys', icon: '🗺️', title: '21 günlük yolculuklar', sub: `${Object.keys(data.journeys).length} aktif yolculuk` },
@@ -39,6 +42,7 @@ export function MenuScreen({
     { key: 'reminders', icon: '🔔', title: 'Hatırlatıcılar', sub: data.reminders.enabled ? 'Açık' : 'Kapalı' },
     { key: 'categories', icon: '🗂️', title: 'Kategoriler', sub: `${data.categories.filter((c) => c.enabled).length} açık kategori` },
     { key: 'backup', icon: '💾', title: 'Yedekleme', sub: 'Verilerini dosyaya kaydet ya da geri yükle' },
+    { key: 'tercihler', icon: '🧭', title: 'Tercihlerim', sub: 'Odak alanların ve içerik türlerin' },
     { key: 'guncelleme', icon: '⬆️', title: 'Güncelleme', sub: hasUpdate ? '🎉 Yeni sürüm hazır' : 'Yeni sürümü denetle' },
   ];
   return (

@@ -113,10 +113,11 @@ export function routineNotifications(s: AppSettings, now: Date, days = 14): Rout
   const morning = parseTime(s.morningTime);
   const evening = parseTime(s.eveningTime);
   for (let d = 0; d <= days; d++) {
-    if (s.routineReminders && morning !== null) {
+    const which = s.routineWhich ?? 'ikisi';
+    if (s.routineReminders && which !== 'aksam' && morning !== null) {
       out.push({ date: at(d, morning), title: '☀️ Sabah rutini', body: MORNING_LINES[d % MORNING_LINES.length], open: 'sabah' });
     }
-    if (s.routineReminders && evening !== null) {
+    if (s.routineReminders && which !== 'sabah' && evening !== null) {
       out.push({ date: at(d, evening), title: '🌙 Akşam rutini', body: EVENING_LINES[d % EVENING_LINES.length], open: 'aksam' });
     }
     const date = at(d, 19 * 60);
