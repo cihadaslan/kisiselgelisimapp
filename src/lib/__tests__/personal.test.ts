@@ -1,12 +1,11 @@
 import { describe, expect, it, jest } from '@jest/globals';
-
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
-
 import { builtInCategories, builtInItems } from '../defaults';
 import { QUICK_MOODS, moodEmoji, moodInsight, moodSeries, moodToday } from '../mood';
 import { pickWeights, prefOf } from '../personal';
 import { pickRandom } from '../random';
 import { cleanForSpeech, speechTextFor } from '../speech';
+
+jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 
 const at = (s: string) => new Date(s);
 

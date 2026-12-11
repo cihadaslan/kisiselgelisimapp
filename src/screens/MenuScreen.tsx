@@ -9,7 +9,7 @@ import type { AppData } from '../types';
 
 export type SheetName =
   | 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup'
-  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys' | 'sabah' | 'aksam' | 'ozet' | 'guncelleme' | 'dinle' | 'uyku' | 'ruhhali' | 'tercihler';
+  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys' | 'sabah' | 'aksam' | 'ozet' | 'guncelleme' | 'dinle' | 'uyku' | 'ruhhali' | 'tercihler' | 'seriler' | 'gorunum';
 
 export function MenuScreen({
   data,
@@ -32,6 +32,7 @@ export function MenuScreen({
     { key: 'uyku', icon: '😴', title: 'Uyku modu', sub: 'Karanlık ekran, yavaş nefes, kendiliğinden kapanır' },
     { key: 'ozet', icon: '🔥', title: 'Seri ve haftalık özet', sub: `${streak} günlük seri` },
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
+    { key: 'seriler', icon: '📚', title: 'Mini seriler', sub: 'Günde bir bölüm: Öz değer haftası ve daha fazlası' },
     { key: 'journeys', icon: '🗺️', title: '21 günlük yolculuklar', sub: `${Object.keys(data.journeys).length} aktif yolculuk` },
     { key: 'frequency', icon: '🎚️', title: 'Frekans kontrolü', sub: 'Şu an nasıl hissediyorsun? Bir basamak yüksel' },
     { key: 'belly', icon: '🎧', title: 'Karın nefesi', sub: 'Gözler kapalı, sesle 30 dakikalık nefes meditasyonu' },
@@ -42,6 +43,7 @@ export function MenuScreen({
     { key: 'reminders', icon: '🔔', title: 'Hatırlatıcılar', sub: data.reminders.enabled ? 'Açık' : 'Kapalı' },
     { key: 'categories', icon: '🗂️', title: 'Kategoriler', sub: `${data.categories.filter((c) => c.enabled).length} açık kategori` },
     { key: 'backup', icon: '💾', title: 'Yedekleme', sub: 'Verilerini dosyaya kaydet ya da geri yükle' },
+    { key: 'gorunum', icon: '🔠', title: 'Görünüm', sub: 'Yazı boyutu ve koyu tema' },
     { key: 'tercihler', icon: '🧭', title: 'Tercihlerim', sub: 'Odak alanların ve içerik türlerin' },
     { key: 'guncelleme', icon: '⬆️', title: 'Güncelleme', sub: hasUpdate ? '🎉 Yeni sürüm hazır' : 'Yeni sürümü denetle' },
   ];

@@ -3,6 +3,28 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] - 2026-12-11
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Mini seriler:** 5–7 bölümlük kısa okuma dizileri: Öz değer haftası, Bolluk bilinci: 5 gün, Kaygıdan sakinliğe, Kendine şefkat: 5 gün. Her bölümde kısa bir yazı ve o günün küçük uygulaması var; günde bir bölüm açılır, sesli de dinlenebilir.
+- **Görünüm (erişilebilirlik):** Yazı boyutu (Normal, Büyük, Çok büyük) ve tema (Açık, Koyu, Telefona göre). Düğmeler ekran okuyucu (TalkBack) için etiketlendi.
+- **Çevrimdışı görseller:** Olumlama görselleri telefona kaydedilir; internet yokken de görselleriyle açılır, tekrar açılışlar daha hızlıdır.
+
+**Değişenler**
+- **İçerik kalitesi:** Otomatik eklenen içerikler artık önce “taslak” olarak bekler. Yeni içerikler sohbette sana listelenir; “onay” yazınca yayına girer (yanıt verilmezse 4 gün sonra kendiliğinden). Aynı metnin tekrarları uygulamada otomatik ayıklanır.
+
+### 🇬🇧 English
+
+**Added**
+- **Mini series:** short 5–7 part reading series (Self-worth week, Abundance: 5 days, From anxiety to calm, Self-compassion: 5 days). Each part has a short text and a small exercise; one part unlocks per day and can be listened to.
+- **Appearance (accessibility):** text size (Normal, Large, Extra large) and theme (Light, Dark, Follow phone). Buttons are labelled for screen readers (TalkBack).
+- **Offline images:** affirmation images are stored on the phone, so they open offline and load faster.
+
+**Changed**
+- **Content quality:** automatically added content now waits as a draft and is listed to you in the chat; it goes live when you reply “onay” (or automatically after 4 days). Duplicate texts are filtered out in the app.
+
 ## [0.9.0] - 2026-12-11
 
 ### 🇹🇷 Türkçe

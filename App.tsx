@@ -1,12 +1,16 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Modal, View } from 'react-native';
+import { ActivityIndicator, AppState, Modal, View, useColorScheme } from 'react-native';
+import { applyAppearance } from './src/components/Sheet';
+import { AppearanceScreen } from './src/screens/AppearanceScreen';
+import { SeriesScreen } from './src/screens/SeriesScreen';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { toggleFavorite } from './src/lib/journal';
 import { onNotificationTap, rescheduleReminders } from './src/lib/notifications';
 import { useAppData } from './src/lib/useAppData';
 import { refreshWidget } from './src/widget/updateWidget';
-import { applyRemote, fetchRemote, needsRefresh } from './src/lib/remote';
+import { Image } from 'expo-image';
+import { applyRemote, fetchRemote, imageUrlsToCache, needsRefresh } from './src/lib/remote';
 import { BackupScreen } from './src/screens/BackupScreen';
 import { BreathScreen } from './src/screens/BreathScreen';
 import { DreamsScreen } from './src/screens/DreamsScreen';
@@ -35,6 +39,12 @@ import { checkForUpdate } from './src/lib/updater';
 
 export default function App() {
   const { data, update, reset } = useAppData();
+  const scheme = useColorScheme();
+  const themePref = data?.settings.theme ?? 'acik';
+  const dark = themePref === 'koyu' || (themePref === 'sistem' && scheme === 'dark');
+  // Koyu tema ve yazı boyutu: ortak stiller yerinde güncellenir, ekranlar yeniden çizilir.
+  applyAppearance(dark, data?.settings.fontScale ?? 1);
+  const appearanceKey = `${dark}-${data?.settings.fontScale ?? 1}`;
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const [openRequest, setOpenRequest] = useState<{ itemId: string; at: number } | null>(null);
   const dataRef = useRef(data);
@@ -88,7 +98,11 @@ export default function App() {
     syncing.current = true;
     fetchRemote()
       .then((remote) => {
-        if (remote) update((prev) => applyRemote(prev, remote));
+        if (remote) {
+          update((prev) => applyRemote(prev, remote));
+          // Görselleri arka planda diske al: internet yokken de olumlamalar görselleriyle açılır.
+          Image.prefetch(imageUrlsToCache(remote.items), 'disk').catch(() => undefined);
+        }
       })
       .finally(() => {
         syncing.current = false;
@@ -156,6 +170,10 @@ export default function App() {
         return (
           <MoodScreen data={data} onPick={logMood} onClose={close} onBack={back} onFrequency={() => setSheet('frequency')} onSuggest={suggestFrom} />
         );
+      case 'seriler':
+        return <SeriesScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'gorunum':
+        return <AppearanceScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'tercihler':
         return <OnboardingScreen data={data} update={update} onDone={back} />;
       case 'ozet':
@@ -177,7 +195,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={sheet && !['breath', 'belly', 'uyku', 'tercihler'].includes(sheet) ? 'dark' : 'light'} />
+      <StatusBar style={sheet && !dark && !['breath', 'belly', 'uyku', 'tercihler'].includes(sheet) ? 'dark' : 'light'} />
       {data ? (
         <>
           <HomeScreen
@@ -203,7 +221,7 @@ export default function App() {
             </SafeAreaProvider>
           </Modal>
           <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(sheet === 'menu' ? null : 'menu')}>
-            <SafeAreaProvider>{renderSheet()}</SafeAreaProvider>
+            <SafeAreaProvider key={appearanceKey}>{renderSheet()}</SafeAreaProvider>
           </Modal>
         </>
       ) : (

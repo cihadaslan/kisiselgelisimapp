@@ -68,9 +68,13 @@ export type AppData = {
   gratitude: Gratitude[];
   /** Sabah/akşam rutini, haftalık özet ve güncelleme ayarları. */
   settings: AppSettings;
+  /** Mini seriler: seri kimliği → ilerleme. */
+  series: Record<string, SeriesProgress>;
   /** İlk açılıştaki sorulara göre kişisel tercihler. Yoksa sorular gösterilir. */
   profile?: Profile;
 };
+
+export type SeriesProgress = { done: number[]; lastDay?: string };
 
 export type ContentPref = 'yazi' | 'gorsel' | 'video';
 export type Profile = {
@@ -83,7 +87,7 @@ export type Profile = {
   at: string;
 };
 
-export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam' | 'dinle' | 'uyku';
+export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam' | 'dinle' | 'uyku' | 'seri';
 export type DayActivity = Partial<Record<ActivityKind, number>>;
 
 export type Gratitude = { date: string; items: string[] };
@@ -97,6 +101,10 @@ export type AppSettings = {
   eveningTime: string;
   /** Pazar akşamı haftalık özet bildirimi. */
   weeklySummary: boolean;
+  /** Görünüm: yazı boyutu çarpanı (1, 1.15, 1.3). */
+  fontScale?: number;
+  /** Görünüm: açık, koyu ya da telefona göre. */
+  theme?: 'acik' | 'koyu' | 'sistem';
   /** Kullanıcının "şimdilik geç" dediği sürüm. */
   skippedVersion?: string;
 };

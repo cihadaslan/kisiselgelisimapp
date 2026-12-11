@@ -1,7 +1,15 @@
-import { Image, ImageBackground, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { imageUrlFor, webSearchUrl, youtubeSearchUrl } from '../lib/links';
 import type { Category, ContentItem } from '../types';
+import { appearance } from './Sheet';
 import { YouTubePlayer } from './YouTubePlayer';
+
+/** Yazı boyutu ayarına göre ölçeklenmiş yazı stili. */
+const sz = (size: number, line?: number) => {
+  const k = appearance.scale;
+  return k === 1 ? null : { fontSize: Math.round(size * k), ...(line ? { lineHeight: Math.round(line * k) } : {}) };
+};
 
 const TYPE_LABEL: Record<ContentItem['type'], string> = {
   quote: 'Alıntı',
@@ -36,29 +44,31 @@ function Body({ item }: { item: ContentItem }) {
       return (
         <View>
           <Text style={styles.quoteMark}>“</Text>
-          <Text style={styles.quote}>{item.text}</Text>
+          <Text style={[styles.quote, sz(24, 34)]}>{item.text}</Text>
           {item.author ? <Text style={styles.author}>— {item.author}</Text> : null}
         </View>
       );
     case 'text':
       return (
         <View>
-          <Text style={styles.title}>{item.title}</Text>
-          <Text style={styles.body}>{item.body}</Text>
+          <Text style={[styles.title, sz(21)]}>{item.title}</Text>
+          <Text style={[styles.body, sz(17, 26)]}>{item.body}</Text>
         </View>
       );
     case 'image':
       return (
-        <ImageBackground
-          source={{ uri: item.imageUrl || imageUrlFor(item.imageSeed) }}
-          style={styles.image}
-          imageStyle={styles.imageInner}
-          accessibilityLabel={item.text}
-        >
+        <View style={styles.image} accessible accessibilityLabel={item.text}>
+          <Image
+            source={{ uri: item.imageUrl || imageUrlFor(item.imageSeed) }}
+            style={[StyleSheet.absoluteFill, styles.imageInner]}
+            cachePolicy="disk"
+            transition={250}
+            placeholder={{ blurhash: 'L6PZfSi_.AyE_3t7t7R**0o#DgR4' }}
+          />
           <View style={styles.imageShade}>
-            <Text style={styles.imageText}>{item.text}</Text>
+            <Text style={[styles.imageText, sz(22, 30)]}>{item.text}</Text>
           </View>
-        </ImageBackground>
+        </View>
       );
     case 'youtube':
       return (
@@ -71,7 +81,7 @@ function Body({ item }: { item: ContentItem }) {
     case 'discover':
       return (
         <View>
-          <Image source={{ uri: imageUrlFor(item.imageSeed, 900, 600) }} style={styles.discoverImage} />
+          <Image source={{ uri: imageUrlFor(item.imageSeed, 900, 600) }} style={styles.discoverImage} cachePolicy="disk" transition={250} />
           <Text style={styles.title}>“{item.keyword}” üzerine keşfet</Text>
           <Text style={styles.body}>
             Bu konuda internetteki videolara ve yazılara göz at. Bugün seni en çok etkileyen bir

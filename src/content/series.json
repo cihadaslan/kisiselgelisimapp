@@ -1,0 +1,63 @@
+{
+  "$comment": "Mini seriler: 5-7 bölümlük kısa okuma dizileri. Her bölüm bir önceki tamamlanınca ve yeni gün başlayınca açılır.",
+  "series": [
+    {
+      "id": "oz-deger-haftasi",
+      "categoryId": "oz-deger",
+      "emoji": "💎",
+      "title": "Öz değer haftası",
+      "intro": "Yedi gün boyunca değerini dışarıdaki onaylardan değil, kendi içinden hissetmeyi çalışacaksın.",
+      "parts": [
+        { "title": "Değer kazanılmaz, hatırlanır", "body": "Çoğumuz değerli olmak için bir şeyler başarmamız gerektiğine inanarak büyüdük. Oysa bir bebek hiçbir şey yapmadan da sevilmeye layıktır. Sen de o bebeğin büyümüş hâlisin. Değerin, yaptıklarının toplamı değil; varlığının kendisidir.", "exercise": "Aynaya bak ve kendine yüksek sesle “Olduğum hâlimle değerliyim” de. Ne hissettiğini fark et." },
+        { "title": "İç sesini tanı", "body": "Gün içinde kendine nasıl konuştuğunu çoğu zaman fark etmeyiz. “Yine beceremedin” gibi cümleler, tekrarlandıkça inanca dönüşür. İlk adım bu sesi yargılamadan duymaktır. Fark ettiğin anda onu değiştirme gücü de sana geçer.", "exercise": "Bugün kendini eleştirdiğin bir cümleyi yakala ve onu en iyi arkadaşına söyleyeceğin şekilde yeniden yaz." },
+        { "title": "Sınır koymak bir sevgi dilidir", "body": "Her isteğe evet demek, kendi ihtiyaçlarına hayır demek olabilir. Sağlıklı sınırlar, ilişkileri bozmaz; aksine güveni artırır. Kendine değer veren insan, başkalarına da daha içten değer verebilir.", "exercise": "Bugün küçük bir konuda nazik ama net bir “hayır” ya da “şimdi olmaz” de." },
+        { "title": "Kıyaslamanın tuzağı", "body": "Başkalarının vitrinini kendi mutfağınla kıyaslarsan hep eksik hissedersin. Herkesin yolu, hızı ve mevsimi farklıdır. Kıyaslanacak tek kişi dünkü hâlindir.", "exercise": "Bir yıl önceki hâlinle bugünkü hâlini kıyasla ve geliştiğin üç şeyi yaz." },
+        { "title": "Başarılarını say", "body": "Zihin, eksikleri hatırlamaya daha yatkındır. Bu yüzden başardıklarını bilinçli olarak hatırlaman gerekir. Küçük ya da büyük, her adım senin emeğinin kanıtıdır.", "exercise": "Hayatında gurur duyduğun on şeyi listele. Küçük olanları da yaz." },
+        { "title": "Bedenine teşekkür et", "body": "Bedenin her gün senin için sayısız iş yapıyor: nefes alıyor, iyileşiyor, taşıyor. Öz değer, bedene nasıl davrandığımızda da görünür. Ona bir yük gibi değil, bir dost gibi bakabilirsin.", "exercise": "Bugün bedenin için iyi bir şey yap: bir bardak su, kısa bir yürüyüş ya da erken uyku." },
+        { "title": "Kendine söz ver", "body": "Bir haftadır kendinle yeni bir ilişki kuruyorsun. Bu ilişki, her gün verdiğin küçük sözlerle güçlenir. Kendine verdiğin sözü tuttukça, kendine olan güvenin de büyür.", "exercise": "Önümüzdeki hafta her gün tutacağın tek bir küçük söz belirle ve bir yere yaz." }
+      ]
+    },
+    {
+      "id": "bolluk-5-gun",
+      "categoryId": "bolluk-bilinci",
+      "emoji": "🌊",
+      "title": "Bolluk bilinci: 5 gün",
+      "intro": "Eksiklik düşüncesinden yeterlilik ve bolluk hissine geçmek için beş kısa adım.",
+      "parts": [
+        { "title": "Zaten sahip olduklarını gör", "body": "Bolluk, sahip olmadığımız bir şeyi beklemekle değil, sahip olduklarımızı fark etmekle başlar. Bir çatı, bir dost, bir öğün; bunlar sıradan görünür ama bir zamanlar dua ettiğin şeyler olabilir.", "exercise": "Etrafına bak ve şu an sahip olduğun, minnettar olabileceğin yirmi şeyi say." },
+        { "title": "Kıtlık cümlelerini yakala", "body": "“Asla yetmiyor”, “Bana göre değil” gibi cümleler, dikkatimizi hep eksiğe yönlendirir. Bu cümleleri fark etmek, onları değiştirmenin başlangıcıdır.", "exercise": "Bugün söylediğin bir kıtlık cümlesini “Yeni yollar açılıyor” gibi bir olasılık cümlesine çevir." },
+        { "title": "Vermek akışı başlatır", "body": "Bolluk, tutunarak değil paylaşarak çoğalır. Bir tebessüm, bir teşekkür ya da küçük bir yardım da vermektir. Verdiğinde, zaten yeterince sahip olduğunu bedenin de hisseder.", "exercise": "Bugün karşılık beklemeden birine küçük bir iyilik yap." },
+        { "title": "Almayı öğren", "body": "Pek çoğumuz vermekte rahatken almakta zorlanırız. Bir iltifatı geri çevirmek, gelen iyiliğe kapıyı kapatmaktır. Almak da akışın bir parçasıdır.", "exercise": "Bugün sana yapılan bir iltifata ya da yardıma sadece “Teşekkür ederim” diyerek karşılık ver." },
+        { "title": "Bolluğu hayal et", "body": "Zihnin, sık sık düşündüğün şeylere doğru yön bulur. İstediğin hayatı canlı bir şekilde hayal etmek, fırsatları fark etme gücünü artırır.", "exercise": "Bolluk içinde geçen sıradan bir gününü beş dakika boyunca tüm ayrıntılarıyla hayal et ve hissettiklerini yaz." }
+      ]
+    },
+    {
+      "id": "kaygidan-sakinlige",
+      "categoryId": "oz-guven",
+      "emoji": "🕊️",
+      "title": "Kaygıdan sakinliğe",
+      "intro": "Endişeyle daha nazik bir ilişki kurmak için beş günlük kısa bir yol.",
+      "parts": [
+        { "title": "Kaygı bir düşman değil", "body": "Kaygı, seni korumaya çalışan eski bir alarm sistemidir. Bazen gereğinden yüksek sesle çalar. Onu susturmaya çalışmak yerine “Beni korumaya çalıştığın için teşekkürler” demek, sesini kısmaya yardım eder.", "exercise": "Kaygılandığın bir anda elini göğsüne koy ve içinden “Seni duyuyorum, güvendeyim” de." },
+        { "title": "Nefes bir çapadır", "body": "Zihin geleceğe koşarken nefes hep şimdidedir. Verişin alıştan uzun olduğu yavaş bir nefes, bedene güvende olduğunu söyler.", "exercise": "Gün içinde üç kez, dört sayarak al ve altı sayarak ver. Bunu beş tur tekrarla." },
+        { "title": "Kontrol çemberi", "body": "Endişelerimizin çoğu kontrolümüz dışındaki şeylerle ilgilidir. Enerjini kontrol edebildiğin alana yönelttiğinde çaresizlik hissi azalır.", "exercise": "Bir kâğıda iki çember çiz: içine kontrol edebildiklerini, dışına edemediklerini yaz. Bugün içteki bir şeye odaklan." },
+        { "title": "En kötü, en iyi, en olası", "body": "Kaygı genellikle en kötü senaryoyu oynatır. Diğer olasılıkları da düşünmek, zihne daha dengeli bir resim sunar.", "exercise": "Seni endişelendiren bir konu için en kötü, en iyi ve en olası sonucu yaz. En olası olana göre küçük bir adım belirle." },
+        { "title": "Güvende olduğun anlar", "body": "Geçmişte zorlandığın ve sonunda üstesinden geldiğin anlar, bugünkü gücünün kanıtıdır. Zihin bunları unutmaya meyillidir; hatırlatmak senin işin.", "exercise": "Daha önce aştığın üç zorluğu ve sana o anda neyin yardım ettiğini yaz." }
+      ]
+    },
+    {
+      "id": "oz-sevgi-5-gun",
+      "categoryId": "oz-sevgi",
+      "emoji": "💗",
+      "title": "Kendine şefkat: 5 gün",
+      "intro": "Kendine, sevdiğin birine davrandığın gibi davranmayı öğrenmek için beş gün.",
+      "parts": [
+        { "title": "Kendinle arkadaş ol", "body": "Zor bir gün geçiren bir arkadaşına sert sözler söylemezsin. Peki kendine neden söylüyorsun? Öz şefkat, kendine aynı anlayışı göstermektir.", "exercise": "Bugün zorlandığın bir an için kendine sevgi dolu kısa bir mektup yaz." },
+        { "title": "Mükemmel olmak zorunda değilsin", "body": "Mükemmeliyetçilik, hiç bitmeyen bir sınav gibidir. Hata yapmak öğrenmenin doğal bir parçasıdır. “Yeterince iyi” bazen en sağlıklı hedeftir.", "exercise": "Bugün bir işi bilinçli olarak “yeterince iyi” bırak ve nasıl hissettiğini gözlemle." },
+        { "title": "Duygularına alan aç", "body": "Üzüntü, öfke ya da yorgunluk; hepsi bir şey anlatır. Onları bastırmak yerine adını koymak, yoğunluklarını azaltır.", "exercise": "Gün içinde üç kez “Şu an … hissediyorum” cümlesini tamamla." },
+        { "title": "Dinlenmek bir hak", "body": "Dinlenmeyi kazanmamız gereken bir ödül gibi görürüz. Oysa dinlenmek, üretkenliğin de, mutluluğun da temelidir.", "exercise": "Bugün kendine suçluluk duymadan 20 dakikalık bir dinlenme molası ver." },
+        { "title": "Kendine teşekkür et", "body": "Bugüne kadar seni taşıyan, düştüğünde kaldıran hep sendin. Bu yolculuğu kendine teşekkür ederek kapatmak, yeni bir başlangıç için güç verir.", "exercise": "Kendine teşekkür ettiğin beş şeyi yaz ve yüksek sesle oku." }
+      ]
+    }
+  ]
+}
