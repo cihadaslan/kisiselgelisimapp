@@ -62,6 +62,28 @@ export type AppData = {
   journeys: Record<string, JourneyProgress>;
   /** Google E-Tablolar'dan indirilen içerik (son başarılı indirme). */
   remote?: { fetchedAt: string; items: ContentItem[]; categories: Omit<Category, 'enabled' | 'builtIn'>[] };
+  /** Gün başına yapılan etkinlikler (seri sayacı ve haftalık özet için). */
+  activity: Record<string, DayActivity>;
+  /** Şükran listeleri (akşam rutini). */
+  gratitude: Gratitude[];
+  /** Sabah/akşam rutini, haftalık özet ve güncelleme ayarları. */
+  settings: AppSettings;
+};
+
+export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam';
+export type DayActivity = Partial<Record<ActivityKind, number>>;
+
+export type Gratitude = { date: string; items: string[] };
+
+export type AppSettings = {
+  /** Sabah ve akşam rutini hatırlatıcıları. */
+  routineReminders: boolean;
+  morningTime: string;
+  eveningTime: string;
+  /** Pazar akşamı haftalık özet bildirimi. */
+  weeklySummary: boolean;
+  /** Kullanıcının "şimdilik geç" dediği sürüm. */
+  skippedVersion?: string;
 };
 
 export type JourneyProgress = { start: string; done: number[] };

@@ -1,17 +1,33 @@
 import Constants from 'expo-constants';
 import { Pressable, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
+import { currentStreak } from '../lib/activity';
 import { todayIntention } from '../lib/journal';
+import { routineDone } from '../lib/routine';
 import { baseItems } from '../lib/remote';
 import type { AppData } from '../types';
 
 export type SheetName =
   | 'menu' | 'categories' | 'reminders' | 'favorites' | 'intention' | 'evidence' | 'backup'
-  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys';
+  | 'breath' | 'belly' | 'frequency' | 'dreams' | 'journeys' | 'sabah' | 'aksam' | 'ozet' | 'guncelleme';
 
-export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: SheetName) => void; onClose: () => void }) {
+export function MenuScreen({
+  data,
+  go,
+  onClose,
+  hasUpdate,
+}: {
+  data: AppData;
+  go: (s: SheetName) => void;
+  onClose: () => void;
+  hasUpdate?: boolean;
+}) {
   const intention = todayIntention(data);
+  const streak = currentStreak(data.activity);
   const items: { key: SheetName; icon: string; title: string; sub: string }[] = [
+    { key: 'sabah', icon: '☀️', title: 'Sabah rutini', sub: `Nefes, niyet, olumlama · 2 dk${routineDone(data, 'sabah') ? ' · bugün ✓' : ''}` },
+    { key: 'aksam', icon: '🌙', title: 'Akşam rutini', sub: `Kanıt defteri ve şükran · 2 dk${routineDone(data, 'aksam') ? ' · bugün ✓' : ''}` },
+    { key: 'ozet', icon: '🔥', title: 'Seri ve haftalık özet', sub: `${streak} günlük seri` },
     { key: 'intention', icon: '🎯', title: 'Günün niyeti', sub: intention ? intention.text : 'Bugün için bir niyet belirle' },
     { key: 'journeys', icon: '🗺️', title: '21 günlük yolculuklar', sub: `${Object.keys(data.journeys).length} aktif yolculuk` },
     { key: 'frequency', icon: '🎚️', title: 'Frekans kontrolü', sub: 'Şu an nasıl hissediyorsun? Bir basamak yüksel' },
@@ -23,6 +39,7 @@ export function MenuScreen({ data, go, onClose }: { data: AppData; go: (s: Sheet
     { key: 'reminders', icon: '🔔', title: 'Hatırlatıcılar', sub: data.reminders.enabled ? 'Açık' : 'Kapalı' },
     { key: 'categories', icon: '🗂️', title: 'Kategoriler', sub: `${data.categories.filter((c) => c.enabled).length} açık kategori` },
     { key: 'backup', icon: '💾', title: 'Yedekleme', sub: 'Verilerini dosyaya kaydet ya da geri yükle' },
+    { key: 'guncelleme', icon: '⬆️', title: 'Güncelleme', sub: hasUpdate ? '🎉 Yeni sürüm hazır' : 'Yeni sürümü denetle' },
   ];
   return (
     <Sheet title="Menü" onClose={onClose}>

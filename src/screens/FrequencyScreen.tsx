@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Sheet, ui } from '../components/Sheet';
+import { logActivity } from '../lib/activity';
 import { baseItems } from '../lib/remote';
 import { LEVELS, levelOf, nextLevel } from '../lib/frequency';
 import { notifiableItems, rotation } from '../lib/reminders';
@@ -21,7 +22,7 @@ export function FrequencyScreen({ data, update, onClose, onBack, onOpen, onBreat
 
   const choose = (level: number) => {
     setChosen(level);
-    update((d) => ({ ...d, moods: [{ at: new Date().toISOString(), level }, ...d.moods].slice(0, 200) }));
+    update((d) => logActivity({ ...d, moods: [{ at: new Date().toISOString(), level }, ...d.moods].slice(0, 400) }, 'frekans'));
   };
 
   if (chosen !== null) {

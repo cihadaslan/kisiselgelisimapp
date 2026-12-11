@@ -1,4 +1,5 @@
 import type { AppData, Category, ContentItem } from '../types';
+import { backfillActivity } from './activity';
 
 /**
  * Kayıtlı veriyi, uygulamanın yeni sürümüyle gelen varsayılan kategorilerle birleştirir.
@@ -25,6 +26,12 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     dreams: Array.isArray(saved.dreams) ? saved.dreams : [],
     journeys: saved.journeys && typeof saved.journeys === 'object' ? saved.journeys : {},
     ...(saved.remote && Array.isArray(saved.remote.items) ? { remote: saved.remote } : {}),
+    activity:
+      saved.activity && typeof saved.activity === 'object'
+        ? saved.activity
+        : backfillActivity(saved.evidence ?? [], saved.intentions ?? [], saved.moods ?? []),
+    gratitude: Array.isArray(saved.gratitude) ? saved.gratitude : [],
+    settings: { ...defaults.settings, ...(saved.settings ?? {}) },
   };
 }
 

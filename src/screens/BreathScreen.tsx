@@ -54,7 +54,18 @@ const CLOSINGS = [
   'Huzur, bir nefes uzağımda.',
 ];
 
-export function BreathScreen({ onClose, onBack, initial }: { onClose: () => void; onBack: () => void; initial?: string }) {
+export function BreathScreen({
+  onClose,
+  onBack,
+  initial,
+  onComplete,
+}: {
+  onClose: () => void;
+  onBack: () => void;
+  initial?: string;
+  /** Seans tamamlanınca (seri sayacı için) çağrılır. */
+  onComplete?: () => void;
+}) {
   const insets = useSafeAreaInsets();
   const [pattern, setPattern] = useState(() => PATTERNS.find((x) => x.key === initial) ?? PATTERNS[1]);
   const [bellyRunning, setBellyRunning] = useState(false);
@@ -107,6 +118,7 @@ export function BreathScreen({ onClose, onBack, initial }: { onClose: () => void
     if (done) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
       setFinished(CLOSINGS[Math.floor(Math.random() * CLOSINGS.length)]);
+      onComplete?.();
     }
   };
 
@@ -133,7 +145,7 @@ export function BreathScreen({ onClose, onBack, initial }: { onClose: () => void
         )}
         <View style={{ flex: 1, paddingHorizontal: bellyRunning ? 0 : 20, paddingBottom: bellyRunning ? 0 : insets.bottom + 20, gap: 12 }}>
           {bellyRunning ? null : chips}
-          <BellyBreath onRunningChange={setBellyRunning} />
+          <BellyBreath onRunningChange={setBellyRunning} onComplete={onComplete} />
         </View>
       </LinearGradient>
     );

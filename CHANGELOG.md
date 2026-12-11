@@ -3,6 +3,30 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-11
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Uygulama içi güncelleme:** Yeni sürüm çıkınca ana ekranda “Yeni sürüm hazır” yazar. Dokununca APK uygulamanın içinden indirilir ve kurulum ekranı açılır. Menü › Güncelleme'den elle de denetlenebilir. Verilerin silinmez.
+- **Sabah rutini (2 dk):** 3 derin nefes → günün niyeti → günün olumlaması. Adım adım, tek dokunuşla.
+- **Akşam rutini (2 dk):** niyet kontrolü → kanıt defterine bugünün güzel anı → minnettar olduğun 3 şey (şükran).
+- Ana ekranda saate göre sabah ya da akşam rutini düğmesi; tamamlanınca ✓.
+- **Seri sayacı:** Ana ekranda 🔥 ile kaç gündür kesintisiz devam ettiğin görünür. Rutin, nefes, niyet, kanıt, şükran ya da bir ilham içeriği o günü “aktif” sayar.
+- **Haftalık özet:** Son 7 gün, en uzun seri ve “Bu hafta 5 kez nefes aldın, 12 kanıt yazdın” gibi bir rapor. Paylaşılabilir.
+- **Hatırlatıcılar:** Her gün sabah (varsayılan 08:00) ve akşam (21:30) rutin bildirimi, pazar 19:00'da haftalık özet bildirimi. Saatler seçilebilir, kapatılabilir.
+
+### 🇬🇧 English
+
+**Added**
+- **In-app update:** when a new version is released, the home screen shows “New version ready”. One tap downloads the APK inside the app and opens the installer. Can also be checked manually in Menu › Update. Your data is kept.
+- **Morning routine (2 min):** 3 deep breaths → today's intention → today's affirmation, step by step.
+- **Evening routine (2 min):** intention check → today's good moment for the evidence journal → 3 things you are grateful for.
+- A morning or evening routine button on the home screen depending on the time of day; ✓ when done.
+- **Streak counter:** 🔥 on the home screen shows how many days in a row you kept going. A routine, breathing, intention, evidence, gratitude or an inspiration card makes the day count.
+- **Weekly summary:** the last 7 days, best streak and a report like “You breathed 5 times and wrote 12 pieces of evidence this week”. Shareable.
+- **Reminders:** daily morning (default 08:00) and evening (21:30) routine notifications, and a weekly summary on Sunday at 19:00. Times can be changed or turned off.
+
 ## [0.7.1] - 2026-12-06
 
 ### 🇹🇷 Türkçe
