@@ -1,3 +1,5 @@
+import { smartMinutes } from '../lib/smart';
+import { formatTime } from '../lib/reminders';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, Text, TextInput, View } from 'react-native';
@@ -286,12 +288,19 @@ function BreathCircle({ onDone }: { onDone: () => void }) {
   );
 }
 
+function smartHint(usage: number[]): string {
+  const { minutes, learned } = smartMinutes(usage);
+  return learned
+    ? `Uygulamayı en çok ${formatTime(minutes - 15)} civarında açıyorsun. O gün henüz bir şey yapmadıysan ${formatTime(minutes)}'te nazikçe hatırlatırım.`
+    : `Uygulamayı kullandıkça en uygun saatini öğreneceğim. Şimdilik ${formatTime(minutes)}'de, o gün henüz bir şey yapmadıysan hatırlatırım.`;
+}
+
 /** Rutin hatırlatıcı ayarları. */
 export function ReminderSettings({ data, update }: { data: AppData; update: (fn: (d: AppData) => AppData) => void }) {
   const s = data.settings;
   const [note, setNote] = useState('');
   const set = async (patch: Partial<AppData['settings']>) => {
-    if (patch.routineReminders || patch.weeklySummary) {
+    if (patch.routineReminders || patch.weeklySummary || patch.smartReminder) {
       const ok = await ensurePermission();
       setNote(ok ? '' : 'Bildirim izni verilmedi. Telefonun Ayarlar › Uygulamalar › İlham › Bildirimler bölümünden açabilirsin.');
     }
@@ -310,12 +319,14 @@ export function ReminderSettings({ data, update }: { data: AppData; update: (fn:
         </>
       ) : null}
       <Toggle label="Pazar akşamı haftalık özet" value={s.weeklySummary} onChange={(v) => set({ weeklySummary: v })} />
+      <Toggle label="🧠 Akıllı hatırlatıcı" value={!!s.smartReminder} onChange={(v) => set({ smartReminder: v })} />
+      {s.smartReminder ? <Text style={ui.hint}>{smartHint(data.usage)}</Text> : null}
       {note ? <Text style={[ui.hint, { color: '#B45309', marginTop: 6 }]}>{note}</Text> : null}
     </View>
   );
 }
 
-function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
     <Pressable
       onPress={() => onChange(!value)}

@@ -27,11 +27,18 @@ export function defaultAppData(): AppData {
     gratitude: [],
     series: {},
     settings: defaultSettings(),
+    habits: [],
+    goals: [],
+    diary: [],
+    programs: {},
+    folders: [],
+    affirmations: [],
+    usage: new Array(24).fill(0),
   };
 }
 
 export function defaultSettings(): AppSettings {
-  return { routineReminders: true, morningTime: '08:00', eveningTime: '21:30', weeklySummary: true };
+  return { routineReminders: true, morningTime: '08:00', eveningTime: '21:30', weeklySummary: true, smartReminder: true };
 }
 
 export function defaultReminders(): ReminderSettings {

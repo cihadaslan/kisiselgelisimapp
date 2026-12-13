@@ -3,6 +3,46 @@
 Bu proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] - 2026-12-13
+
+### 🇹🇷 Türkçe
+
+**Eklenenler**
+- **Hedefler ve alışkanlıklar:** Su içmek, yürümek, okumak gibi günlük alışkanlıklar ekle; her birinin kendi serisi 🔥, en uzun serisi ve son 7 günlük şeridi var (geçmiş günler de düzeltilebilir). Hedeflerini “neden” notuyla yaz, küçük adımlara böl, ilerleme çubuğuyla takip et.
+- **Günlük:** Her gün değişen bir yönlendirici soru (60'tan fazla soru), serbest yazı alanı, geçmiş yazılar ve arama.
+- **30 günlük programlar:** “30 günde öz değer”, “30 günde bolluk bilinci” ve “30 günde sakin zihin”. Her gün kısa bir yazı (sesli dinlenebilir), bir görev ve cevabını yazabileceğin bir soru. Günde bir gün açılır; bir günü kaçırırsan program bozulmaz, kaldığın yerden devam edersin.
+- **Aylık gelişim karnesi:** Aktif gün, rutinler, ortalama ruh hali, alışkanlık oranı, kanıtlar, günlük yazıları, program günleri ve tamamlanan hedeflerden otomatik oluşan karne; geçen ayla kıyas (▲▼), kısa yorum ve paylaşma.
+- **Akıllı hatırlatıcı:** Uygulamayı en çok hangi saatte açtığını öğrenir ve o gün henüz bir şey yapmadıysan o saatte nazikçe hatırlatır (serin varsa “serini koru”). Hatırlatıcılar bölümünden kapatılabilir.
+- **Favori klasörleri:** Favorilerini “Sabah okumalarım” gibi klasörlere ayır.
+- **Olumlamalarım:** Kendi olumlamalarını yaz, düzenle; tek tek ya da hepsini sesli dinle (her biri 1, 3 ya da 5 kez, aralarda tekrar etmen için sessizlik).
+- **Söz kartı:** Söz ve olumlamaları 6 farklı arka plan ve 4 yazı stiliyle kare görsel olarak Instagram, WhatsApp durum gibi yerlerde paylaş.
+- **Uygulama kilidi:** 4 haneli PIN ve parmak izi / yüz tanıma. Açılışta ve 30 saniyeden uzun arka planda kaldıktan sonra sorulur.
+- **Widget'a nefes düğmesi:** Günün sözü widget'ındaki “🌬️ 1 dk nefes” ile uygulama doğrudan 1 dakikalık sakin nefesi başlatır.
+
+**Değişenler**
+- **Yedekleme:** Yedekte artık günlük, alışkanlıklar, hedefler, programlar, klasörler ve olumlamalar da var. Geri yüklemeden önce yedeğin tarihi ve içindekiler gösterilir; son yedek tarihi takip edilir ve 30 günü geçince uyarılır. PIN yedeğe girmez, geri yüklemede telefondaki kilit korunur.
+- **Menü** “Her gün, Gelişim, Rahatla, İçeriklerim, Ayarlar” başlıklarıyla gruplandı.
+- Ana ekrandaki **↗ Paylaş** artık söz kartını açar (metin olarak paylaşma seçeneği de var).
+
+### 🇬🇧 English
+
+**Added**
+- **Goals and habits:** daily habits with their own streak, best streak and 7-day strip (past days can be corrected); goals with a “why” note, steps and a progress bar.
+- **Journal:** a guiding question that changes every day (60+ questions), free writing, past entries and search.
+- **30-day programmes:** Self-worth, Abundance mindset and Calm mind. Each day has a short text (can be listened to), a task and a question to answer. One day unlocks per day; missing a day doesn't break the programme.
+- **Monthly progress report:** active days, routines, average mood, habit rate, evidence, journal entries, programme days and completed goals, compared with last month, with a short comment and sharing.
+- **Smart reminder:** learns the hour you usually open the app and reminds you then, only if you haven't done anything that day (“keep your streak”). Can be turned off.
+- **Favourite folders.**
+- **My affirmations:** write your own affirmations and listen to them one by one or all together (each 1, 3 or 5 times, with silence to repeat).
+- **Quote card:** share quotes and affirmations as square images with 6 backgrounds and 4 text styles.
+- **App lock:** 4-digit PIN and fingerprint / face unlock, on launch and after 30 seconds in the background.
+- **Breath button on the widget:** “🌬️ 1 min breath” opens a 1-minute calm breathing session directly.
+
+**Changed**
+- **Backup** now includes the journal, habits, goals, programmes, folders and affirmations; shows the backup date and contents before restoring; tracks the last backup date and warns after 30 days. The PIN is never backed up and the current lock is kept on restore.
+- The **menu** is grouped into Daily, Growth, Relax, My content and Settings.
+- **↗ Share** on the home screen now opens the quote card (text sharing is still available).
+
 ## [0.10.0] - 2026-12-11
 
 ### 🇹🇷 Türkçe

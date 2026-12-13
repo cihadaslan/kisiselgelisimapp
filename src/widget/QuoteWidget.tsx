@@ -2,7 +2,10 @@ import { FlexWidget, TextWidget } from 'react-native-android-widget';
 
 export type QuoteWidgetProps = { label: string; text: string; author?: string };
 
-/** Ana ekran widget'ı: Günün sözü. Metne dokununca uygulama açılır, “Yenile” başka bir söz getirir. */
+/**
+ * Ana ekran widget'ı: Günün sözü. Metne dokununca uygulama açılır, “Yenile” başka bir söz getirir,
+ * “1 dk nefes” tek dokunuşla nefes egzersizini başlatır.
+ */
 export function QuoteWidget({ label, text, author }: QuoteWidgetProps) {
   return (
     <FlexWidget
@@ -29,7 +32,16 @@ export function QuoteWidget({ label, text, author }: QuoteWidgetProps) {
         maxLines={5}
         truncate="END"
       />
-      {author ? <TextWidget text={`— ${author}`} style={{ fontSize: 13, color: '#E0F2FE' }} maxLines={1} /> : <TextWidget text=" " style={{ fontSize: 4 }} />}
+      <FlexWidget style={{ flexDirection: 'row', justifyContent: 'space-between', width: 'match_parent', alignItems: 'center' }}>
+        <TextWidget text={author ? `— ${author}` : ' '} style={{ fontSize: 13, color: '#E0F2FE' }} maxLines={1} truncate="END" />
+        <FlexWidget
+          clickAction="OPEN_URI"
+          clickActionData={{ uri: 'ilham://hizli-nefes' }}
+          style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14, backgroundColor: '#FFFFFF' }}
+        >
+          <TextWidget text="🌬️ 1 dk nefes" style={{ fontSize: 13, color: '#0369A1', fontWeight: '700' }} />
+        </FlexWidget>
+      </FlexWidget>
     </FlexWidget>
   );
 }

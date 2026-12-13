@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Modal, View, useColorScheme } from 'react-native';
+import { ActivityIndicator, AppState, Linking, Modal, View, useColorScheme } from 'react-native';
 import { applyAppearance } from './src/components/Sheet';
 import { AppearanceScreen } from './src/screens/AppearanceScreen';
 import { SeriesScreen } from './src/screens/SeriesScreen';
@@ -36,6 +36,18 @@ import { OnboardingScreen } from './src/screens/OnboardingScreen';
 import { SleepScreen } from './src/screens/SleepScreen';
 import { CHECK_EVERY_MS, type UpdateInfo } from './src/lib/updateCheck';
 import { checkForUpdate } from './src/lib/updater';
+import { routeFromUrl } from './src/lib/deeplink';
+import { shouldRelock } from './src/lib/lock';
+import { recordUsage, smartMinutes } from './src/lib/smart';
+import { dayKey } from './src/lib/dates';
+import { AffirmationsScreen } from './src/screens/AffirmationsScreen';
+import { DiaryScreen } from './src/screens/DiaryScreen';
+import { HabitsScreen } from './src/screens/HabitsScreen';
+import { LockScreen } from './src/screens/LockScreen';
+import { ProgramsScreen } from './src/screens/ProgramsScreen';
+import { ReportScreen } from './src/screens/ReportScreen';
+import { SecurityScreen } from './src/screens/SecurityScreen';
+import { ShareCardScreen, type CardRequest } from './src/screens/ShareCardScreen';
 
 export default function App() {
   const { data, update, reset } = useAppData();
@@ -51,6 +63,21 @@ export default function App() {
   dataRef.current = data;
 
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  // Söz kartı: hangi metin, kapatınca hangi sayfaya dönülecek.
+  const [card, setCard] = useState<{ req: CardRequest; back: SheetName | null } | null>(null);
+  const openCard = (req: CardRequest, back: SheetName | null) => {
+    setCard({ req, back });
+    setSheet('kart');
+  };
+  // Uygulama kilidi: açılışta ve 30 sn'den uzun arka planda kaldıktan sonra.
+  const [locked, setLocked] = useState(false);
+  const backgroundAt = useRef<number | null>(null);
+  const lastUsage = useRef<Date | undefined>(undefined);
+  const noteUsage = () => {
+    const now = new Date();
+    update((d) => recordUsage(d, now, lastUsage.current));
+    lastUsage.current = now;
+  };
   const lastUpdateCheck = useRef(0);
 
   const openItem = (itemId: string) => {
@@ -68,6 +95,17 @@ export default function App() {
     [],
   );
 
+  // Widget düğmeleri (ilham://hizli-nefes gibi) ilgili bölümü açar.
+  useEffect(() => {
+    const go = (url: string | null | undefined) => {
+      const r = routeFromUrl(url);
+      if (r) setSheet(r as SheetName);
+    };
+    Linking.getInitialURL().then(go).catch(() => undefined);
+    const sub = Linking.addEventListener('url', (e) => go(e.url));
+    return () => sub.remove();
+  }, []);
+
   // GitHub'da yeni sürüm var mı? (açılışta ve öne gelince, en fazla 6 saatte bir)
   const checkUpdate = () => {
     if (Date.now() - lastUpdateCheck.current < CHECK_EVERY_MS) return;
@@ -78,7 +116,16 @@ export default function App() {
 
   // Ayarlar ya da içerikler değişince hatırlatıcıları yeniden planla (kısa gecikmeyle).
   const planKey = data
-    ? JSON.stringify([data.reminders, data.categories.map((c) => [c.id, c.enabled, c.name, c.emoji]), data.userItems.length, data.remote?.fetchedAt])
+    ? JSON.stringify([
+        data.reminders,
+        data.categories.map((c) => [c.id, c.enabled, c.name, c.emoji]),
+        data.userItems.length,
+        data.remote?.fetchedAt,
+        data.settings.smartReminder,
+        smartMinutes(data.usage).minutes,
+        // Bugün bir şey yapılınca bugünkü akıllı hatırlatıcı iptal edilsin.
+        !!data.activity[dayKey()],
+      ])
     : '';
   useEffect(() => {
     if (!data) return;
@@ -111,6 +158,8 @@ export default function App() {
   const loaded = data !== null;
   useEffect(() => {
     if (loaded) {
+      if (dataRef.current?.settings.lock?.enabled) setLocked(true);
+      noteUsage();
       syncRemote();
       checkUpdate();
     }
@@ -120,7 +169,11 @@ export default function App() {
   // Uygulama öne geldiğinde planı ileriye doğru tazele ve içerikleri güncelle.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background') backgroundAt.current = Date.now();
       if (s !== 'active' || !dataRef.current) return;
+      if (dataRef.current.settings.lock?.enabled && shouldRelock(backgroundAt.current, Date.now())) setLocked(true);
+      backgroundAt.current = null;
+      noteUsage();
       rescheduleReminders(dataRef.current).catch(() => undefined);
       syncRemote();
       checkUpdate();
@@ -148,13 +201,48 @@ export default function App() {
       case 'reminders':
         return <RemindersScreen data={data} update={update} onClose={close} />;
       case 'favorites':
-        return <FavoritesScreen data={data} update={update} onClose={close} onBack={back} onOpen={openItem} />;
+        return (
+          <FavoritesScreen
+            data={data}
+            update={update}
+            onClose={close}
+            onBack={back}
+            onOpen={openItem}
+            onShareCard={(req) => openCard(req, 'favorites')}
+            onAffirmations={() => setSheet('olumlamalar')}
+          />
+        );
+      case 'olumlamalar':
+        return (
+          <AffirmationsScreen
+            data={data}
+            update={update}
+            onClose={close}
+            onBack={back}
+            onListened={() => update((d) => logActivity(d, 'dinle'))}
+            onShareCard={(text) => openCard({ text, label: 'Olumlamam' }, 'olumlamalar')}
+          />
+        );
+      case 'kart':
+        return card ? <ShareCardScreen card={card.req} onClose={close} onBack={() => setSheet(card.back ?? null)} /> : null;
+      case 'hedefler':
+        return <HabitsScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'gunluk':
+        return <DiaryScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'karne':
+        return <ReportScreen data={data} onClose={close} onBack={back} />;
+      case 'programlar':
+        return <ProgramsScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'kilit':
+        return <SecurityScreen data={data} update={update} onClose={close} onBack={back} />;
+      case 'quickbreath':
+        return <BreathScreen onClose={close} onBack={back} initial="sakin" autoStart={!locked} onComplete={logBreath} />;
       case 'intention':
         return <IntentionScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'evidence':
         return <EvidenceScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'backup':
-        return <BackupScreen data={data} replace={(d) => update(() => d)} onClose={close} onBack={back} />;
+        return <BackupScreen data={data} update={update} onClose={close} onBack={back} />;
       case 'breath':
         return <BreathScreen onClose={close} onBack={back} onComplete={logBreath} />;
       case 'belly':
@@ -195,7 +283,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style={sheet && !dark && !['breath', 'belly', 'uyku', 'tercihler'].includes(sheet) ? 'dark' : 'light'} />
+      <StatusBar style={sheet && !dark && !locked && !['breath', 'belly', 'uyku', 'tercihler', 'quickbreath'].includes(sheet) ? 'dark' : 'light'} />
       {data ? (
         <>
           <HomeScreen
@@ -214,6 +302,7 @@ export default function App() {
             onInspired={() => update((d) => logActivity(d, 'ilham'))}
             onMood={logMood}
             onSpoken={() => undefined}
+            onShareCard={(req) => openCard(req, null)}
           />
           <Modal visible={!data.profile && sheet === null} animationType="fade" onRequestClose={() => undefined}>
             <SafeAreaProvider>
@@ -223,6 +312,13 @@ export default function App() {
           <Modal visible={sheet !== null} animationType="slide" onRequestClose={() => setSheet(sheet === 'menu' ? null : 'menu')}>
             <SafeAreaProvider key={appearanceKey}>{renderSheet()}</SafeAreaProvider>
           </Modal>
+          {data.settings.lock?.enabled ? (
+            <Modal visible={locked} animationType="fade" onRequestClose={() => undefined}>
+              <SafeAreaProvider>
+                <LockScreen lock={data.settings.lock} onUnlock={() => setLocked(false)} />
+              </SafeAreaProvider>
+            </Modal>
+          ) : null}
         </>
       ) : (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0EA5E9' }}>

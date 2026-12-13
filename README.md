@@ -22,9 +22,17 @@ short text, affirmation image or YouTube video from personal-growth categories y
 - **Nefes molası:** Kutu nefesi, 4-7-8, sakin nefes (1/3/5 dk) ve **🎧 Karın nefesi**: gözler kapalı, sadece sesle takip edilen 30 dakikalık seans (alış/veriş süresi ayarlanabilir, kilitli ekranda da çalar).
 - **Hayal panosu:** Galeriden görsel ekle, hayalini gerçekleşmiş gibi yaz.
 - **21 günlük yolculuklar:** Her kategori için 21 gün; her gün küçük bir görev ve bir düşünce. Her gün yeni gün açılır.
-- **Günün sözü widget'ı (Android):** Ana ekrana ekle; her gün yeni bir söz, “↻ Yenile” ile başkası.
+- **Günün sözü widget'ı (Android):** Ana ekrana ekle; her gün yeni bir söz, “↻ Yenile” ile başkası, “🌬️ 1 dk nefes” ile tek dokunuşla nefes egzersizi.
+- **Hedefler ve alışkanlıklar:** Günlük alışkanlıklar (her birinin kendi serisi ve haftalık şeridi), adımlara bölünmüş hedefler.
+- **Günlük:** Her gün değişen yönlendirici soru (60+ soru), geçmiş yazılarda arama.
+- **30 günlük programlar:** Öz değer, Bolluk bilinci, Sakin zihin; her gün kısa içerik + görev + soru. Kaçırılan gün programı bozmaz.
+- **Aylık gelişim karnesi:** Aktif gün, rutin, ruh hali, alışkanlık oranı, kanıt ve günlükten otomatik özet; geçen ayla kıyas.
+- **Akıllı hatırlatıcı:** Uygulamayı en çok açtığın saati öğrenir; o gün henüz bir şey yapmadıysan o saatte hatırlatır.
+- **Favori klasörleri ve Olumlamalarım:** Favorileri klasörlere ayır; kendi olumlamalarını yaz ve sesli dinle (1×/3×/5× tekrar).
+- **Söz kartı:** Söz ve olumlamaları 6 arka plan ve 4 yazı stiliyle kare görsel olarak paylaş.
+- **Uygulama kilidi:** 4 haneli PIN ve parmak izi / yüz tanıma.
 - **Kendiliğinden büyüyen içerik:** İçerikler [Google E-Tablolar tablosundan](https://docs.google.com/spreadsheets/d/142MZwj20p5d3y-HhYA8HTxdBejbPbM8UeWZ-X2FuBqE/edit) gelir; tabloya eklenen satırlar yeni APK gerekmeden uygulamada görünür. Tablo her 2 günde bir otomatik büyür.
-- **Yedekleme:** Tüm verini tek dosya olarak dışa aktar, yeni telefonda geri yükle.
+- **Yedekleme:** Tüm verini tek dosya olarak dışa aktar, yeni telefonda geri yükle (geri yüklemeden önce içindekiler gösterilir; son yedek tarihi takip edilir).
 - Tüm değişiklikler telefonda saklanır. İnternet gerekir (görseller ve videolar için).
 
 ## Android telefona kurulum
