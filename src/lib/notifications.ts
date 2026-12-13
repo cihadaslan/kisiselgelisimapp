@@ -2,6 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { AppData } from '../types';
 import { baseItems } from './remote';
+import { smartNotifications } from './smart';
 import { notifiableItems, notificationText, rotation, routineNotifications, upcomingDates } from './reminders';
 
 const CHANNEL = 'ilham-hatirlatici';
@@ -53,6 +54,15 @@ export async function rescheduleReminders(data: AppData): Promise<number> {
   for (const r of routineNotifications(data.settings, now, 14)) {
     await Notifications.scheduleNotificationAsync({
       content: { title: r.title, body: r.body, data: { open: r.open } },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: CHANNEL },
+    });
+    count++;
+  }
+
+  // Akıllı hatırlatıcı: en sık kullandığın saatte, o gün henüz bir şey yapmadıysan.
+  for (const r of smartNotifications(data, now, 14)) {
+    await Notifications.scheduleNotificationAsync({
+      content: { title: r.title, body: r.body, data: { open: 'akilli' } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: CHANNEL },
     });
     count++;

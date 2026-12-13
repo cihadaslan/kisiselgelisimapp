@@ -16,6 +16,8 @@ import { QUICK_MOODS, moodToday } from '../lib/mood';
 import { pickWeights } from '../lib/personal';
 import { speak, speechTextFor, stopSpeaking } from '../lib/speech';
 import type { AppData } from '../types';
+import { cardFor } from './FavoritesScreen';
+import type { CardRequest } from './ShareCardScreen';
 
 const DEFAULT_COLOR = '#0284C7';
 
@@ -48,6 +50,8 @@ type Props = {
   /** Ana ekrandan hızlı ruh hali seçimi. */
   onMood: (level: number) => void;
   onSpoken: () => void;
+  /** Söz, yazı ya da olumlamadan görsel kart. */
+  onShareCard: (card: CardRequest) => void;
 };
 
 export function HomeScreen({
@@ -64,6 +68,7 @@ export function HomeScreen({
   onInspired,
   onMood,
   onSpoken,
+  onShareCard,
 }: Props) {
   const insets = useSafeAreaInsets();
   const [current, setCurrent] = useState<Pick | null>(null);
@@ -241,7 +246,11 @@ export function HomeScreen({
                 </Pressable>
               ) : null}
               <Pressable
-                onPress={() => Share.share({ message: shareText(current.item, current.category) }).catch(() => undefined)}
+                onPress={() => {
+                  const c = cardFor(current.item, `${current.category.emoji} ${current.category.name}`);
+                  if (c) onShareCard({ ...c, color: current.category.color });
+                  else Share.share({ message: shareText(current.item, current.category) }).catch(() => undefined);
+                }}
                 style={styles.actionBtn}
                 accessibilityRole="button"
               >

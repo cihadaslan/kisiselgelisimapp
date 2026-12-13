@@ -59,12 +59,15 @@ export function BreathScreen({
   onBack,
   initial,
   onComplete,
+  autoStart,
 }: {
   onClose: () => void;
   onBack: () => void;
   initial?: string;
   /** Seans tamamlanınca (seri sayacı için) çağrılır. */
   onComplete?: () => void;
+  /** Widget'tan gelince seçilen nefes hemen başlar. */
+  autoStart?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const [pattern, setPattern] = useState(() => PATTERNS.find((x) => x.key === initial) ?? PATTERNS[1]);
@@ -109,6 +112,13 @@ export function BreathScreen({
     scale.setValue(0.55);
     runPhase(0);
   };
+
+  useEffect(() => {
+    if (!autoStart) return;
+    const t = setTimeout(() => start(), 600);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const stop = (done = false) => {
     if (timer.current) clearTimeout(timer.current);

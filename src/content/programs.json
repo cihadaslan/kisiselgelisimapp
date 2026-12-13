@@ -1,0 +1,571 @@
+{
+ "programs": [
+  {
+   "id": "oz-deger-30",
+   "categoryId": "oz-deger",
+   "emoji": "💎",
+   "title": "30 günde öz değer",
+   "intro": "Her gün kısa bir yazı, küçük bir görev ve bir soru. Kendine değer vermeyi alışkanlık haline getir.",
+   "days": [
+    {
+     "title": "Değerin koşulsuz",
+     "text": "Değerin yaptıklarınla, başarılarınla ya da başkalarının onayıyla ölçülmez. Var olduğun için değerlisin.",
+     "task": "Aynaya bak ve kendine yüksek sesle “Olduğum gibi değerliyim” de.",
+     "question": "Değerini en çok neye bağlıyorsun?"
+    },
+    {
+     "title": "İç sesini fark et",
+     "text": "Gün içinde kendinle nasıl konuştuğun, kendini nasıl gördüğünü belirler. Önce fark etmek gerekir.",
+     "task": "Bugün kendini eleştirdiğin üç anı not et.",
+     "question": "İç sesin en çok hangi cümleyi tekrar ediyor?"
+    },
+    {
+     "title": "Eleştiriyi şefkate çevir",
+     "text": "Eleştirel düşünceyi susturmak yerine onu bir arkadaşının sesiyle yeniden söyleyebilirsin.",
+     "task": "Dünkü eleştirilerinden birini nazik bir cümleyle yeniden yaz.",
+     "question": "Bir arkadaşına söyleyeceğin nazik söz ne olurdu?"
+    },
+    {
+     "title": "Güçlü yanların",
+     "text": "Herkesin kendine özgü güçleri vardır; çoğu zaman bunları sıradan sanırız.",
+     "task": "Güçlü yanlarından beşini yaz. Zorlanırsan bir yakınına sor.",
+     "question": "Hangi güçlü yanını en az kullanıyorsun?"
+    },
+    {
+     "title": "Başarı listesi",
+     "text": "Küçük ya da büyük, başardıkların senin kanıtlarındır.",
+     "task": "Hayatında başardığın 10 şeyi listele.",
+     "question": "Bu listeden hangisi seni en çok şaşırttı?"
+    },
+    {
+     "title": "Bedenine teşekkür",
+     "text": "Bedenin her gün senin için çalışıyor. Ona teşekkür etmek öz değerin bir parçası.",
+     "task": "Bedeninin sana sağladığı üç şey için teşekkür et.",
+     "question": "Bedenine en son ne zaman gerçekten iyi baktın?"
+    },
+    {
+     "title": "İlk hafta",
+     "text": "Bir haftadır kendine dönüyorsun. Bu, küçük ama gerçek bir değişim.",
+     "task": "Bu haftayı üç kelimeyle özetle.",
+     "question": "Bu hafta kendinle ilgili neyi fark ettin?"
+    },
+    {
+     "title": "Sınır koymak",
+     "text": "Sınırlar, kendine verdiğin değerin dışa yansımasıdır. “Hayır” demek de bir sevgi dilidir.",
+     "task": "Bugün küçük bir şeye kibarca “hayır” de.",
+     "question": "Hangi durumlarda sınır koymakta zorlanıyorsun?"
+    },
+    {
+     "title": "Karşılaştırmayı bırak",
+     "text": "Başkasının vitriniyle kendi perde arkanı kıyaslamak adil değil.",
+     "task": "Bugün sosyal medyada geçirdiğin süreyi yarıya indir.",
+     "question": "Kendini en çok kiminle kıyaslıyorsun? Neden?"
+    },
+    {
+     "title": "Hata yapma hakkı",
+     "text": "Hatalar değerini azaltmaz; seni öğrenen bir insan yapar.",
+     "task": "Yaptığın bir hatayı yaz ve ondan öğrendiğin şeyi ekle.",
+     "question": "Bir hatanı affetseydin ne hissederdin?"
+    },
+    {
+     "title": "İltifatı kabul et",
+     "text": "Bir iltifatı geri çevirmek, değerini geri çevirmektir. Sadece “Teşekkür ederim” demek yeter.",
+     "task": "Bugün gelen her iltifata yalnızca “Teşekkür ederim” de.",
+     "question": "İltifat almak sana nasıl hissettiriyor?"
+    },
+    {
+     "title": "Değerlerin",
+     "text": "Kendi değerlerine göre yaşamak, iç huzurun temelidir.",
+     "task": "Senin için en önemli 3 değeri seç ve yaz.",
+     "question": "Bugün hangi değerine uygun davrandın?"
+    },
+    {
+     "title": "Kendine söz ver",
+     "text": "Kendine verdiğin küçük sözleri tutmak, kendine güveni büyütür.",
+     "task": "Bugün kendine küçük bir söz ver ve tut.",
+     "question": "Kendine verdiğin sözleri neden zaman zaman ertelersin?"
+    },
+    {
+     "title": "İki hafta",
+     "text": "Yarı yoldasın. Değişim çoğu zaman sessizce olur.",
+     "task": "Program başından beri değişen bir şeyi yaz.",
+     "question": "Kendine bugün ne söylemek istersin?"
+    },
+    {
+     "title": "Kendine zaman ayır",
+     "text": "Kendine ayırdığın zaman, kendine verdiğin değerin göstergesidir.",
+     "task": "Bugün 20 dakikayı yalnızca kendine ayır.",
+     "question": "Seni en çok neyin dinlendirdiğini biliyor musun?"
+    },
+    {
+     "title": "Geçmiş sen",
+     "text": "Geçmişteki sen, o günün bilgisiyle elinden geleni yaptı.",
+     "task": "Geçmişteki sana kısa bir teşekkür mektubu yaz.",
+     "question": "Geçmişteki sana en çok ne söylemek istersin?"
+    },
+    {
+     "title": "Övgüyü içeri al",
+     "text": "Başarılarını kutlamak kibir değil, kendini tanımaktır.",
+     "task": "Bugün yaptığın bir şeyi kendine yüksek sesle öv.",
+     "question": "Kendini övmek sana neden zor geliyor olabilir?"
+    },
+    {
+     "title": "Enerji hırsızları",
+     "text": "Bazı alışkanlıklar ve ilişkiler değerini sessizce aşındırır.",
+     "task": "Enerjini düşüren bir şeyi bugün azalt.",
+     "question": "Hayatındaki enerji hırsızları neler?"
+    },
+    {
+     "title": "Kendine şefkat",
+     "text": "Zor anlarda kendine sarılmak, en güçlü öz bakım biçimidir.",
+     "task": "Elini kalbine koy ve “Bu an zor, ama ben yanımdayım” de.",
+     "question": "Zor anlarda kendine nasıl davranıyorsun?"
+    },
+    {
+     "title": "Görünür ol",
+     "text": "Fikirlerini, isteklerini ve sesini göstermek değerini onaylar.",
+     "task": "Bugün bir toplantıda ya da sohbette fikrini açıkça söyle.",
+     "question": "Görünür olmaktan neden çekiniyorsun?"
+    },
+    {
+     "title": "Üç hafta",
+     "text": "Üç haftadır kendine yatırım yapıyorsun. Bu emeği gör.",
+     "task": "Bu üç haftada kendine dair öğrendiğin en önemli şeyi yaz.",
+     "question": "Hangi gün seni en çok değiştirdi?"
+    },
+    {
+     "title": "Kendi tanımın",
+     "text": "Başkalarının etiketleri değil, kendi tanımın önemli.",
+     "task": "“Ben … biriyim” cümlesini 5 farklı şekilde tamamla.",
+     "question": "Kendini bir cümleyle nasıl tanımlarsın?"
+    },
+    {
+     "title": "İstediğini iste",
+     "text": "Değerli hissetmek, ihtiyaçlarını dile getirebilmektir.",
+     "task": "Bugün birinden açıkça bir şey iste.",
+     "question": "İhtiyaçlarını söylemek sana nasıl hissettiriyor?"
+    },
+    {
+     "title": "Kendinle randevu",
+     "text": "En uzun ilişkin kendinle. Ona da özen göster.",
+     "task": "Kendinle küçük bir randevuya çık: kahve, yürüyüş ya da müze.",
+     "question": "Kendinle geçirdiğin zaman nasıl hissettirdi?"
+    },
+    {
+     "title": "Yeterlisin",
+     "text": "Daha fazlası olmak zorunda değilsin. Şu an da yeterlisin.",
+     "task": "Gün boyu üç kez “Ben yeterliyim” diye tekrar et.",
+     "question": "“Yeterli” olmak senin için ne demek?"
+    },
+    {
+     "title": "İyilik yay",
+     "text": "Kendine değer veren biri, başkalarına da değer verir.",
+     "task": "Birine içten bir iltifat et.",
+     "question": "Bugün birine iyilik yapmak sana ne hissettirdi?"
+    },
+    {
+     "title": "Gelecekteki sen",
+     "text": "Kendine değer veren gelecekteki sen nasıl yaşıyor?",
+     "task": "Bir yıl sonraki seni hayal et ve bir gününü anlat.",
+     "question": "Gelecekteki sen bugün sana ne tavsiye ederdi?"
+    },
+    {
+     "title": "Bedenini hareket ettir",
+     "text": "Hareket, bedenine verdiğin sevginin dilidir.",
+     "task": "Bugün 15 dakika sevdiğin bir hareket yap.",
+     "question": "Bedenin hareket edince ruhun nasıl değişiyor?"
+    },
+    {
+     "title": "Kendine mektup",
+     "text": "Yolculuğun sonuna yaklaşırken kendine söyleyeceklerin var.",
+     "task": "Kendine bir sevgi mektubu yaz.",
+     "question": "Mektubu yazarken en çok hangi cümle seni etkiledi?"
+    },
+    {
+     "title": "Kutla",
+     "text": "30 gün boyunca kendine değer verdin. Bu bir kutlamayı hak ediyor!",
+     "task": "Kendini küçük bir şeyle ödüllendir.",
+     "question": "Bu 30 günden yanına alacağın en önemli şey ne?"
+    }
+   ]
+  },
+  {
+   "id": "bolluk-30",
+   "categoryId": "bolluk-bilinci",
+   "emoji": "🌊",
+   "title": "30 günde bolluk bilinci",
+   "intro": "Yokluk düşüncesinden bolluk bakışına: her gün bir farkındalık, bir eylem ve bir soru.",
+   "days": [
+    {
+     "title": "Bolluk bir bakış açısıdır",
+     "text": "Bolluk, sahip olduklarını görmekle başlar. Göz, neye bakarsa onu çoğaltır.",
+     "task": "Sahip olduğun 10 şeyi şükranla yaz.",
+     "question": "Bolluk senin için ne demek?"
+    },
+    {
+     "title": "Para hikâyen",
+     "text": "Çocuklukta duyduğun para cümleleri bugünkü inançlarını şekillendirir.",
+     "task": "Ailende paraya dair duyduğun üç cümleyi yaz.",
+     "question": "Bu cümlelerden hangisine hâlâ inanıyorsun?"
+    },
+    {
+     "title": "İnancı yeniden yaz",
+     "text": "Kısıtlayıcı bir inancı fark ettiğinde onu yeniden yazabilirsin.",
+     "task": "Dünkü cümlelerden birini destekleyici bir cümleye çevir.",
+     "question": "Yeni cümle sana nasıl hissettiriyor?"
+    },
+    {
+     "title": "Şükran yürüyüşü",
+     "text": "Yürürken gördüğün güzelliklere teşekkür etmek bolluk duygusunu büyütür.",
+     "task": "10 dakikalık bir şükran yürüyüşü yap.",
+     "question": "Yürüyüşte neleri fark ettin?"
+    },
+    {
+     "title": "Vermek",
+     "text": "Vermek, sahip olduğunu hissetmenin en hızlı yoludur.",
+     "task": "Bugün karşılık beklemeden bir şey ver: zaman, yardım ya da küçük bir hediye.",
+     "question": "Vermek sana ne hissettirdi?"
+    },
+    {
+     "title": "Almak",
+     "text": "Almayı bilmek de bolluğun parçasıdır.",
+     "task": "Bugün sunulan bir yardımı ya da iltifatı geri çevirme.",
+     "question": "Almakta neden zorlanıyor olabilirsin?"
+    },
+    {
+     "title": "İlk hafta",
+     "text": "Bir haftadır bolluğa odaklanıyorsun. Neler değişti?",
+     "task": "Bu hafta fark ettiğin bir bolluk işaretini yaz.",
+     "question": "En çok hangi gün seni etkiledi?"
+    },
+    {
+     "title": "Yeterince var",
+     "text": "Yokluk düşüncesi “yetmez” der; bolluk ise “yeterince var” der.",
+     "task": "Gün boyu “Yeterince var” cümlesini hatırla.",
+     "question": "Hangi alanda “yetmez” diye düşünüyorsun?"
+    },
+    {
+     "title": "Dağınıklığı bırak",
+     "text": "Fiziksel alan açmak, yeni şeylere yer açmaktır.",
+     "task": "Bir çekmeceyi ya da rafı düzenle, kullanmadıklarını ayır.",
+     "question": "Bırakmak sana nasıl hissettirdi?"
+    },
+    {
+     "title": "Fırsatları gör",
+     "text": "Bolluk bilinci, fırsatları fark etme becerisidir.",
+     "task": "Bugün karşılaştığın üç fırsatı not et.",
+     "question": "Daha önce gözden kaçırdığın bir fırsat var mı?"
+    },
+    {
+     "title": "Bolluk olumlaması",
+     "text": "Sözler, dikkatini yönlendirir.",
+     "task": "“Hayatıma bolluk akıyor” cümlesini sabah ve akşam 5 kez tekrar et.",
+     "question": "Bu cümleyi söylerken içinde ne oluyor?"
+    },
+    {
+     "title": "Değer üret",
+     "text": "Para, ürettiğin değerin bir yansımasıdır.",
+     "task": "Başkalarına sağladığın değeri üç maddede yaz.",
+     "question": "Hangi becerin başkalarına en çok yarar sağlıyor?"
+    },
+    {
+     "title": "Kıskançlık bir pusula",
+     "text": "Kıskandığın şey, aslında istediğin şeyi gösterir.",
+     "task": "Son zamanlarda imrendiğin bir şeyi yaz ve senin için anlamını bul.",
+     "question": "Bu his sana ne istediğini söylüyor?"
+    },
+    {
+     "title": "İki hafta",
+     "text": "Yarı yoldasın. Bolluk bilinci her gün biraz daha yerleşiyor.",
+     "task": "Hayatında “zaten var” dediğin bolluğu yaz.",
+     "question": "Bu iki hafta neyi farklı görmeni sağladı?"
+    },
+    {
+     "title": "Para ile barış",
+     "text": "Paraya duyduğun his, onunla ilişkini belirler.",
+     "task": "Paraya kısa bir teşekkür mektubu yaz.",
+     "question": "Parayla ilişkin bir insan olsaydı nasıl biri olurdu?"
+    },
+    {
+     "title": "Harcamaya şükret",
+     "text": "Ödeme yaparken şükretmek, akışı hissettirir.",
+     "task": "Bugün her ödemede içinden “Teşekkür ederim” de.",
+     "question": "Harcarken genelde ne hissediyorsun?"
+    },
+    {
+     "title": "Zaman bolluğu",
+     "text": "Zaman da bir zenginliktir. Onu nasıl kullandığın önemli.",
+     "task": "Bugün 30 dakikayı tamamen anlamlı bir şeye ayır.",
+     "question": "Zamanını en çok ne çalıyor?"
+    },
+    {
+     "title": "İlişkilerdeki bolluk",
+     "text": "Seni seven insanlar en büyük zenginliğindir.",
+     "task": "Sevdiğin birine onun için minnettar olduğunu söyle.",
+     "question": "Hayatındaki en büyük ilişki zenginliği kim?"
+    },
+    {
+     "title": "Bolluk panosu",
+     "text": "Hayallerini görselleştirmek, yönünü netleştirir.",
+     "task": "Hayal panona bolluğu temsil eden bir görsel ya da cümle ekle.",
+     "question": "Hangi görsel seni en çok heyecanlandırıyor?"
+    },
+    {
+     "title": "Kendine yatırım",
+     "text": "En iyi yatırım, kendine yaptığındır.",
+     "task": "Bugün öğrenmeye 20 dakika ayır: kitap, video ya da kurs.",
+     "question": "Kendine hangi alanda yatırım yapmak istiyorsun?"
+    },
+    {
+     "title": "Üç hafta",
+     "text": "Üç haftadır bolluğa odaklanıyorsun. Kendini kutla.",
+     "task": "Program boyunca gelen beklenmedik bir güzelliği yaz.",
+     "question": "Bu süreçte neyin değiştiğini hissediyorsun?"
+    },
+    {
+     "title": "Doğanın cömertliği",
+     "text": "Doğa hiçbir şeyi biriktirmez ama hiçbir zaman eksik kalmaz.",
+     "task": "Bugün doğada birkaç dakika geçir ve cömertliğini gözle.",
+     "question": "Doğadan bolluk hakkında ne öğrenebilirsin?"
+    },
+    {
+     "title": "Hayır demek",
+     "text": "Her şeye “evet” demek enerjini dağıtır; bolluk odakla gelir.",
+     "task": "Önceliğin olmayan bir şeye bugün “hayır” de.",
+     "question": "Odaklandığında ne değişiyor?"
+    },
+    {
+     "title": "Bolluk dilini konuş",
+     "text": "“Param yok” yerine “Şu an önceliğim değil” demek dikkatini değiştirir.",
+     "task": "Bugün yokluk cümlelerini yakala ve yeniden söyle.",
+     "question": "En sık kullandığın yokluk cümlesi ne?"
+    },
+    {
+     "title": "Hayalin gerçek olmuş gibi",
+     "text": "Hayalindeki bolluğu şimdiden yaşıyormuş gibi hissetmek, yönünü güçlendirir.",
+     "task": "Hayalindeki bir günü şimdiki zamanla yaz.",
+     "question": "Bu günü yaşarken en çok ne hissediyorsun?"
+    },
+    {
+     "title": "Küçük bir adım",
+     "text": "Bolluk, ilham alınmış eylemle büyür.",
+     "task": "Bir hedefin için bugün küçük bir adım at.",
+     "question": "Bu adım seni nasıl hissettirdi?"
+    },
+    {
+     "title": "Şükran mektubu",
+     "text": "Hayatındaki bolluğu fark etmek, onu çoğaltır.",
+     "task": "Hayatına teşekkür eden bir mektup yaz.",
+     "question": "Mektupta en çok neye teşekkür ettin?"
+    },
+    {
+     "title": "Paylaşmak",
+     "text": "Paylaşılan bolluk büyür.",
+     "task": "Bildiğin bir şeyi birine öğret ya da paylaş.",
+     "question": "Paylaştığında ne hissettin?"
+    },
+    {
+     "title": "Bugünün zenginliği",
+     "text": "Şu an, sahip olduğun en büyük hediyedir.",
+     "task": "Bugün yaşadığın en güzel üç anı yaz.",
+     "question": "Şu an neye sahip olduğunu fark ediyorsun?"
+    },
+    {
+     "title": "Kutla",
+     "text": "30 gün boyunca bolluğa açıldın. Bu akış sende kalıcı.",
+     "task": "Kendini küçük bir hediyeyle ödüllendir.",
+     "question": "Bu 30 günden yanına alacağın en önemli şey ne?"
+    }
+   ]
+  },
+  {
+   "id": "sakin-zihin-30",
+   "categoryId": "oz-sevgi",
+   "emoji": "🌿",
+   "title": "30 günde sakin zihin",
+   "intro": "Kaygıyı yumuşatan, nefese ve ana dönen 30 küçük adım.",
+   "days": [
+    {
+     "title": "Nefese dön",
+     "text": "Zihin dağıldığında nefes, her zaman geri dönebileceğin bir limandır.",
+     "task": "Bugün üç kez 1 dakikalık nefes molası ver.",
+     "question": "Nefesine odaklanınca ne değişti?"
+    },
+    {
+     "title": "Şimdi burada",
+     "text": "Kaygı genelde gelecekte, pişmanlık geçmişte yaşar. Sakinlik şimdidedir.",
+     "task": "5-4-3-2-1 egzersizi: 5 şey gör, 4 şey duy, 3 şeye dokun, 2 koku al, 1 tat fark et.",
+     "question": "Şimdiye döndüğünde ne hissettin?"
+    },
+    {
+     "title": "Düşünceler bulut gibi",
+     "text": "Düşüncelerin sen değilsin; gökyüzündeki bulutlar gibi gelip geçerler.",
+     "task": "5 dakika otur ve düşüncelerini sadece izle.",
+     "question": "En sık hangi düşünce geldi?"
+    },
+    {
+     "title": "Yavaşla",
+     "text": "Hız, zihni dağıtır. Yavaşlamak sakinliği davet eder.",
+     "task": "Bugün bir işi bilerek yavaş yap: yemek, yürümek ya da duş.",
+     "question": "Yavaşladığında neyi fark ettin?"
+    },
+    {
+     "title": "Dijital mola",
+     "text": "Bildirimler zihni sürekli böler.",
+     "task": "Bugün bir saat boyunca telefonu sessize al ve uzakta bırak.",
+     "question": "Telefonsuz geçen saat nasıldı?"
+    },
+    {
+     "title": "Bedeni tara",
+     "text": "Gerginlik genelde bedende saklanır.",
+     "task": "Yatmadan önce başından ayağına bedenini tara ve gevşet.",
+     "question": "Bedeninde en çok nerede gerginlik vardı?"
+    },
+    {
+     "title": "İlk hafta",
+     "text": "Bir haftadır sakinliğe yer açıyorsun.",
+     "task": "Bu haftanın en sakin anını yaz.",
+     "question": "Sakin anlarında ortak olan ne?"
+    },
+    {
+     "title": "Kaygıyı yaz",
+     "text": "Kaygıyı kâğıda dökmek onu küçültür.",
+     "task": "10 dakika boyunca kaygılarını filtresiz yaz.",
+     "question": "Yazdıktan sonra ne hissettin?"
+    },
+    {
+     "title": "Kontrol çemberi",
+     "text": "Bazı şeyler kontrolünde, bazıları değil. Enerjini doğru yere ver.",
+     "task": "Bir kaygını “kontrolümde olan/olmayan” diye ikiye ayır.",
+     "question": "Kontrolünde olan kısım için ne yapabilirsin?"
+    },
+    {
+     "title": "Doğa",
+     "text": "Doğa, sinir sistemini yatıştırır.",
+     "task": "Bugün 15 dakika açık havada vakit geçir.",
+     "question": "Doğada en çok neye dikkat ettin?"
+    },
+    {
+     "title": "Tek iş",
+     "text": "Aynı anda birçok iş yapmak zihni yorar.",
+     "task": "Bugün bir saat boyunca tek bir işe odaklan.",
+     "question": "Tek işe odaklanmak nasıl hissettirdi?"
+    },
+    {
+     "title": "Sakinleştirici ritüel",
+     "text": "Küçük ritüeller zihne güvenli bir alan sunar.",
+     "task": "Kendine 5 dakikalık bir akşam ritüeli oluştur (çay, müzik, ışık).",
+     "question": "Ritüelinin hangi parçası sana en iyi geldi?"
+    },
+    {
+     "title": "Şefkatli konuşma",
+     "text": "Kendine sert konuşmak kaygıyı büyütür.",
+     "task": "Bugün zorlandığın bir anda kendine nazik bir cümle söyle.",
+     "question": "Kendine şefkatle konuşunca ne değişti?"
+    },
+    {
+     "title": "İki hafta",
+     "text": "Yarı yoldasın. Zihin, tekrarla sakinleşmeyi öğrenir.",
+     "task": "Sakinliğine en çok iyi gelen alışkanlığı seç ve yarın da yap.",
+     "question": "Bu iki haftada en çok neyi öğrendin?"
+    },
+    {
+     "title": "Uyku düzeni",
+     "text": "İyi uyku, sakin zihnin temelidir.",
+     "task": "Bu gece yatmadan 30 dakika önce ekranı kapat.",
+     "question": "Ekransız uyku öncesi nasıl geçti?"
+    },
+    {
+     "title": "Kabullenmek",
+     "text": "Direndiğimiz şey büyür; kabul ettiğimiz şey yumuşar.",
+     "task": "Bugün değiştiremeyeceğin bir şeyi içtenlikle kabul et.",
+     "question": "Kabul ettiğinde içinde ne gevşedi?"
+    },
+    {
+     "title": "Gülümse",
+     "text": "Yüz ifaden beynine mesaj gönderir.",
+     "task": "Bugün sebepsiz yere üç kez gülümse.",
+     "question": "Gülümsediğinde ruh halin değişti mi?"
+    },
+    {
+     "title": "Su ve beden",
+     "text": "Susuzluk bile huzursuzluk yaratabilir.",
+     "task": "Bugün yeterince su iç ve bedenini dinle.",
+     "question": "Bedenine özen gösterince zihnin nasıl?"
+    },
+    {
+     "title": "Sınırlı haber",
+     "text": "Sürekli haber akışı kaygıyı besler.",
+     "task": "Bugün haberlere yalnızca bir kez, 10 dakika bak.",
+     "question": "Az haberle gün nasıl geçti?"
+    },
+    {
+     "title": "Hareketle rahatla",
+     "text": "Hareket, biriken gerginliği boşaltır.",
+     "task": "Bugün 10 dakika esneme ya da hafif yoga yap.",
+     "question": "Hareketten sonra zihnin nasıldı?"
+    },
+    {
+     "title": "Üç hafta",
+     "text": "Üç haftadır kendine sakinlik hediye ediyorsun.",
+     "task": "Programdan en sevdiğin egzersizi yeniden yap.",
+     "question": "Hangi egzersiz sende kalıcı olacak?"
+    },
+    {
+     "title": "Müzikle sakinleş",
+     "text": "Yavaş müzik kalp ritmini yatıştırır.",
+     "task": "Gözlerin kapalı, 10 dakika sakin bir müzik dinle.",
+     "question": "Müzik sana ne hissettirdi?"
+    },
+    {
+     "title": "Endişe zamanı",
+     "text": "Endişeye gün içinde belirli bir zaman ayırmak, gün boyu yayılmasını önler.",
+     "task": "Bugün endişelerin için 10 dakikalık bir “endişe zamanı” belirle.",
+     "question": "Endişeyi ertelemek işe yaradı mı?"
+    },
+    {
+     "title": "Şükranla kapat",
+     "text": "Şükran, zihnin dikkatini güvenli olana çevirir.",
+     "task": "Yatmadan önce bugün için şükrettiğin üç şeyi yaz.",
+     "question": "Şükran listen sana ne söylüyor?"
+    },
+    {
+     "title": "Mükemmeliyetçiliği bırak",
+     "text": "Her şey kusursuz olmak zorunda değil.",
+     "task": "Bugün bir işi “yeterince iyi” bırak.",
+     "question": "Kusursuz yapmadığında ne oldu?"
+    },
+    {
+     "title": "Sessizlik",
+     "text": "Sessizlik, zihnin dinlendiği yerdir.",
+     "task": "Bugün 10 dakika hiçbir şey yapmadan sessizce otur.",
+     "question": "Sessizlikte neyi duydun?"
+    },
+    {
+     "title": "Destek iste",
+     "text": "Sakinlik bazen bir dostun sesinde saklıdır.",
+     "task": "Güvendiğin biriyle içten bir sohbet et.",
+     "question": "Paylaşmak sana nasıl geldi?"
+    },
+    {
+     "title": "Sakin alan",
+     "text": "Çevren, zihnini etkiler.",
+     "task": "Evinde kendine küçük bir sakinlik köşesi oluştur.",
+     "question": "Bu köşede ne olmalı?"
+    },
+    {
+     "title": "Kendine teşekkür",
+     "text": "Sakinliğe zaman ayırmak bir cesaret işidir.",
+     "task": "Bu süreçte kendine teşekkür eden bir not yaz.",
+     "question": "Kendine en çok neden teşekkür ediyorsun?"
+    },
+    {
+     "title": "Kutla",
+     "text": "30 gün boyunca zihnine sakinlik öğrettin. Bu beceri artık senin.",
+     "task": "Kendine sakin, güzel bir gün hediye et.",
+     "question": "Bu 30 günden yanına alacağın en önemli şey ne?"
+    }
+   ]
+  }
+ ]
+}

@@ -67,8 +67,44 @@ export function shareText(item: ContentItem, category?: Category): string {
 
 export type Backup = { app: 'ilham'; format: 1; exportedAt: string; data: AppData };
 
+/**
+ * Yedek dosyasının içeriği. İnternetten tekrar indirilebilen içerik önbelleği ve
+ * uygulama kilidi (PIN) yedeğe girmez.
+ */
 export function makeBackup(data: AppData, now = new Date()): Backup {
-  return { app: 'ilham', format: 1, exportedAt: now.toISOString(), data };
+  const { remote: _remote, ...rest } = data;
+  const { lock: _lock, ...settings } = data.settings;
+  return { app: 'ilham', format: 1, exportedAt: now.toISOString(), data: { ...rest, settings } as AppData };
+}
+
+/** Geri yüklenen veriye bu telefondaki kilidi, içerik önbelleğini ve kullanım saatlerini korur. */
+export function restoreInto(current: AppData, restored: AppData): AppData {
+  return {
+    ...restored,
+    ...(current.remote ? { remote: current.remote } : {}),
+    settings: { ...restored.settings, lock: current.settings.lock },
+  };
+}
+
+export type BackupSummary = { label: string; count: number }[];
+
+/** Yedekte neler var? (geri yüklemeden önce gösterilir) */
+export function backupSummary(d: AppData): BackupSummary {
+  return [
+    { label: 'Favori', count: d.favorites.length },
+    { label: 'Klasör', count: d.folders.length },
+    { label: 'Eklediğin içerik', count: d.userItems.length },
+    { label: 'Olumlaman', count: d.affirmations.length },
+    { label: 'Günlük yazısı', count: d.diary.length },
+    { label: 'Alışkanlık', count: d.habits.length },
+    { label: 'Hedef', count: d.goals.length },
+    { label: 'Kanıt', count: d.evidence.length },
+    { label: 'Niyet', count: d.intentions.length },
+    { label: 'Hayal', count: d.dreams.length },
+    { label: 'Ruh hali kaydı', count: d.moods.length },
+    { label: 'Aktif gün', count: Object.keys(d.activity).length },
+    { label: 'Program', count: Object.keys(d.programs).length + Object.keys(d.journeys).length },
+  ].filter((x) => x.count > 0);
 }
 
 /** Yedek metnini doğrular ve uygulama verisine çevirir. Hatalıysa açıklayıcı bir hata fırlatır. */
@@ -84,6 +120,16 @@ export function parseBackup(text: string): AppData {
     throw new Error('Bu dosya bir İlham yedeği değil.');
   }
   return mergeWithDefaults({ ...b.data, schemaVersion: 1 } as AppData, defaultAppData());
+}
+
+/** Yedek dosyasındaki tarih (yoksa null). */
+export function backupDate(text: string): string | null {
+  try {
+    const b = JSON.parse(text) as Partial<Backup>;
+    return typeof b.exportedAt === 'string' ? b.exportedAt : null;
+  } catch {
+    return null;
+  }
 }
 
 export function addDream(data: AppData, text: string, imageUri: string | undefined, now = new Date()): AppData {

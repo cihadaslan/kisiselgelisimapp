@@ -72,6 +72,37 @@ export type AppData = {
   series: Record<string, SeriesProgress>;
   /** İlk açılıştaki sorulara göre kişisel tercihler. Yoksa sorular gösterilir. */
   profile?: Profile;
+  /** Alışkanlıklar (günlük işaretlenir, her birinin kendi serisi var). */
+  habits: Habit[];
+  /** Hedefler ve adımları. */
+  goals: Goal[];
+  /** Günlük (journal) yazıları, tarih başına bir tane. */
+  diary: DiaryEntry[];
+  /** 30 günlük programlar: program kimliği → ilerleme. */
+  programs: Record<string, ProgramProgress>;
+  /** Favori klasörleri. */
+  folders: FavoriteFolder[];
+  /** Kullanıcının kendi yazdığı olumlamalar. */
+  affirmations: Affirmation[];
+  /** Uygulamanın hangi saatlerde açıldığı (24 saatlik sayaç; akıllı hatırlatıcı için). */
+  usage: number[];
+};
+
+export type Habit = { id: string; name: string; emoji: string; createdAt: string; days: string[] };
+export type GoalStep = { id: string; text: string; done: boolean };
+export type Goal = { id: string; text: string; why?: string; due?: string; steps: GoalStep[]; doneAt?: string; createdAt: string };
+export type DiaryEntry = { date: string; prompt: string; text: string; at: string };
+export type ProgramProgress = { start: string; done: number[]; answers: Record<string, string>; lastDay?: string };
+export type FavoriteFolder = { id: string; name: string; emoji: string; itemIds: string[] };
+export type Affirmation = { id: string; text: string; createdAt: string };
+
+export type LockSettings = {
+  enabled: boolean;
+  /** PIN'in tuzlu SHA-256 özeti (PIN'in kendisi saklanmaz). */
+  pinHash: string;
+  salt: string;
+  /** Parmak izi / yüz tanıma ile açma. */
+  biometric: boolean;
 };
 
 export type SeriesProgress = { done: number[]; lastDay?: string };
@@ -87,7 +118,7 @@ export type Profile = {
   at: string;
 };
 
-export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam' | 'dinle' | 'uyku' | 'seri';
+export type ActivityKind = 'ilham' | 'nefes' | 'niyet' | 'kanit' | 'sukran' | 'frekans' | 'sabah' | 'aksam' | 'dinle' | 'uyku' | 'seri' | 'gunluk' | 'aliskanlik' | 'program' | 'hedef';
 export type DayActivity = Partial<Record<ActivityKind, number>>;
 
 export type Gratitude = { date: string; items: string[] };
@@ -107,6 +138,12 @@ export type AppSettings = {
   theme?: 'acik' | 'koyu' | 'sistem';
   /** Kullanıcının "şimdilik geç" dediği sürüm. */
   skippedVersion?: string;
+  /** Akıllı hatırlatıcı: en sık kullanılan saatte, o gün henüz bir şey yapılmadıysa. */
+  smartReminder?: boolean;
+  /** Son yedeğin alındığı zaman (ISO). */
+  lastBackupAt?: string;
+  /** Uygulama kilidi (yedeğe girmez). */
+  lock?: LockSettings;
 };
 
 export type JourneyProgress = { start: string; done: number[] };

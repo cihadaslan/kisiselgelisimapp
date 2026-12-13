@@ -61,7 +61,7 @@ export type WeekSummary = {
   message: string;
 };
 
-const KINDS: ActivityKind[] = ['ilham', 'nefes', 'niyet', 'kanit', 'sukran', 'frekans', 'sabah', 'aksam', 'dinle', 'uyku', 'seri'];
+const KINDS: ActivityKind[] = ['ilham', 'nefes', 'niyet', 'kanit', 'sukran', 'frekans', 'sabah', 'aksam', 'dinle', 'uyku', 'seri', 'gunluk', 'aliskanlik', 'program', 'hedef'];
 
 /** Son 7 günün (bugün dahil) özeti. */
 export function weekSummary(activity: Record<string, DayActivity>, now = new Date()): WeekSummary {
@@ -95,6 +95,10 @@ function summaryMessage(activeDays: number, streak: number): string {
 export function summaryLines(t: Record<ActivityKind, number>): string[] {
   const lines: [number, string][] = [
     [t.sabah, `☀️ ${t.sabah} sabah rutini`],
+    [t.program, `📅 ${t.program} program günü tamamladın`],
+    [t.aliskanlik, `✅ ${t.aliskanlik} alışkanlık işaretledin`],
+    [t.hedef, `🏁 ${t.hedef} hedef adımı attın`],
+    [t.gunluk, `✍️ ${t.gunluk} günlük yazdın`],
     [t.aksam, `🌙 ${t.aksam} akşam rutini`],
     [t.nefes, `🌬️ ${t.nefes} kez nefes egzersizi`],
     [t.seri, `📚 ${t.seri} seri bölümü okudun`],

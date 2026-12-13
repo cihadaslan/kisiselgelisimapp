@@ -34,6 +34,13 @@ export function mergeWithDefaults(saved: AppData | null, defaults: AppData): App
     series: saved.series && typeof saved.series === 'object' ? saved.series : {},
     settings: { ...defaults.settings, ...(saved.settings ?? {}) },
     ...(saved.profile && Array.isArray(saved.profile.focus) ? { profile: saved.profile } : {}),
+    habits: Array.isArray(saved.habits) ? saved.habits : [],
+    goals: Array.isArray(saved.goals) ? saved.goals : [],
+    diary: Array.isArray(saved.diary) ? saved.diary : [],
+    programs: saved.programs && typeof saved.programs === 'object' ? saved.programs : {},
+    folders: Array.isArray(saved.folders) ? saved.folders : [],
+    affirmations: Array.isArray(saved.affirmations) ? saved.affirmations : [],
+    usage: Array.isArray(saved.usage) && saved.usage.length === 24 ? saved.usage : new Array(24).fill(0),
   };
 }
 

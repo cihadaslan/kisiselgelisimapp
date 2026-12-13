@@ -3,7 +3,8 @@ import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from '
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ensurePermission, scheduledCount, sendTestNotification } from '../lib/notifications';
 import { dailyMinutes, formatTime, parseTime } from '../lib/reminders';
-import type { AppData, ReminderSettings } from '../types';
+import type { AppData, ReminderSettings as ReminderPrefs } from '../types';
+import { ReminderSettings } from './RoutineScreen';
 
 const ACCENT = '#0284C7';
 const INTERVALS = [0, 1, 2, 3, 4, 6];
@@ -21,7 +22,7 @@ export function RemindersScreen({ data, update, onClose }: Props) {
   const [note, setNote] = useState<string | null>(null);
   const [count, setCount] = useState<number | null>(null);
 
-  const set = (patch: Partial<ReminderSettings>) =>
+  const set = (patch: Partial<ReminderPrefs>) =>
     update((d) => ({ ...d, reminders: { ...d.reminders, ...patch } }));
 
   useEffect(() => {
@@ -69,6 +70,8 @@ export function RemindersScreen({ data, update, onClose }: Props) {
             </Pressable>
           ) : null}
         </View>
+
+        <ReminderSettings data={data} update={update} />
 
         <View style={[styles.card, !r.enabled && styles.dim]}>
           <Text style={styles.title}>Her gün şu saatlerde</Text>

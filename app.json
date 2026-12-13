@@ -2,7 +2,8 @@
   "expo": {
     "name": "İlham",
     "slug": "kisisel-gelisim-ilham",
-    "version": "0.10.0",
+    "scheme": "ilham",
+    "version": "0.11.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,7 +20,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.cihadaslan.ilham",
-      "versionCode": 13,
+      "versionCode": 14,
       "permissions": [
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ]
@@ -43,9 +44,9 @@
             {
               "name": "GununSozu",
               "label": "İlham · Günün sözü",
-              "description": "Her gün yeni bir söz ya da olumlama",
+              "description": "Günün sözü ve tek dokunuşla 1 dakikalık nefes",
               "minWidth": "250dp",
-              "minHeight": "110dp",
+              "minHeight": "120dp",
               "targetCellWidth": 4,
               "targetCellHeight": 2,
               "resizeMode": "horizontal|vertical",
@@ -63,7 +64,13 @@
           "enableBackgroundPlayback": true
         }
       ],
-      "expo-image"
+      "expo-image",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Uygulama kilidini açmak için Face ID kullanılır."
+        }
+      ]
     ]
   }
 }
